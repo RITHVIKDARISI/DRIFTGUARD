@@ -1,6 +1,7 @@
 """
-True RQ3 Explanation Drift Score (EDS) Experiment Runner.
-Evaluates SHAP attribution drift lead time across Scenarios A-D.
+Rebuilt RQ3 Explanation Drift Score (EDS) Experiment Runner (Prompt 6).
+Evaluates SHAP attribution drift and early warning lead times relative to measured persistent performance degradation onset t_deg.
+Allows unconstrained positive and negative lead times.
 Saves raw experiment rows to results/raw/rq3_eds_raw.csv.
 """
 
@@ -13,6 +14,7 @@ from driftguard.benchmark.controlled_drift_generator import ControlledDriftGener
 from driftguard.eds.SHAP_tracker import SHAPExplanationTracker
 from driftguard.models.baseline_models import DomainBaselineModel
 from driftguard.drift.engine import MultiMetricDriftEngine
+from driftguard.evaluation.performance_tracker import WindowPerformanceTracker
 
 
 def run_rq3_experiment(
@@ -31,11 +33,13 @@ def run_rq3_experiment(
         ref_df = gen.generate_base_data(n_samples=500)
         feature_names = [c for c in ref_df.columns if c != "target"]
 
-        model = DomainBaselineModel("Finance")
-        model.fit(ref_df)
+        # 1. Downstream model & performance tracker
+        tracker = WindowPerformanceTracker(task_type="classification", metric_name="f1", degradation_threshold=0.08, random_state=seed)
+        tracker.fit_reference(ref_df[feature_names].values, ref_df["target"].values)
 
-        tracker = SHAPExplanationTracker(model.model, feature_names=feature_names)
-        tracker.set_reference_explanations(ref_df)
+        # 2. SHAP Explanation Tracker
+        shap_tracker = SHAPExplanationTracker(tracker.downstream_model, feature_names=feature_names, sample_size=100)
+        shap_tracker.set_reference_explanations(ref_df)
 
         for scen in scenarios:
             start_idx = 400
@@ -55,35 +59,66 @@ def run_rq3_experiment(
             stride = 20
 
             t_eds_alert = None
-            t_stat_alert = None
+            t_shap_w_alert = None
+            t_rank_alert = None
+            t_ks_alert = None
+            t_psi_alert = None
+
+            window_metrics = []
+            window_ends = []
 
             for i in range(0, len(stream_df) - window_size, stride):
                 w_cur = stream_df.iloc[i : i + window_size]
                 cur_end = i + window_size
+                window_ends.append(cur_end)
 
-                # EDS tracker
-                eds_res = tracker.compute_eds(w_cur)
-                if t_eds_alert is None and eds_res["eds_score"] > 0.15:
+                # Track downstream performance
+                m = tracker.evaluate_window(w_cur[feature_names].values, w_cur["target"].values)
+                window_metrics.append(m)
+
+                # Compute EDS & subcomponents
+                eds_res = shap_tracker.compute_eds(w_cur)
+                eds_score = eds_res["eds_score"]
+                shap_w = eds_res.get("mean_shap_wasserstein", 0.0)
+                rank_instability = 1.0 - eds_res.get("rank_correlation", 1.0)
+
+                if t_eds_alert is None and eds_score > 0.15:
                     t_eds_alert = cur_end
+                if t_shap_w_alert is None and shap_w > 0.08:
+                    t_shap_w_alert = cur_end
+                if t_rank_alert is None and rank_instability > 0.20:
+                    t_rank_alert = cur_end
 
-                # Statistical KS
+                # Statistical KS & PSI
                 vec = engine.compute_drift_vector(ref_df, w_cur)
-                if t_stat_alert is None and vec["mean_ks"] > 0.15:
-                    t_stat_alert = cur_end
+                if t_ks_alert is None and vec["mean_ks"] > 0.15:
+                    t_ks_alert = cur_end
+                if t_psi_alert is None and vec["mean_psi"] > 0.15:
+                    t_psi_alert = cur_end
 
-            degradation_onset = start_idx
-            eds_delay = max(0, t_eds_alert - degradation_onset) if t_eds_alert else (len(stream_df) - degradation_onset)
-            stat_delay = max(0, t_stat_alert - degradation_onset) if t_stat_alert else (len(stream_df) - degradation_onset)
-            eds_lead_time = max(0, stat_delay - eds_delay)
+            # Determine persistent performance degradation onset t_deg (Prompt 6)
+            _, _, t_deg_win = tracker.build_future_degradation_labels(window_metrics, forecast_horizon=1)
+            t_degradation = window_ends[t_deg_win] if t_deg_win is not None else 1000
+
+            # Unconstrained Lead times (positive = alert fires before degradation, negative = alert fires after)
+            lead_eds = (t_degradation - t_eds_alert) if t_eds_alert is not None else (t_degradation - 1000)
+            lead_ks = (t_degradation - t_ks_alert) if t_ks_alert is not None else (t_degradation - 1000)
+            lead_psi = (t_degradation - t_psi_alert) if t_psi_alert is not None else (t_degradation - 1000)
+            lead_shap_w = (t_degradation - t_shap_w_alert) if t_shap_w_alert is not None else (t_degradation - 1000)
+            lead_rank = (t_degradation - t_rank_alert) if t_rank_alert is not None else (t_degradation - 1000)
 
             records.append({
                 "seed": seed,
                 "scenario": scen,
-                "eds_alert_step": t_eds_alert,
-                "statistical_alert_step": t_stat_alert,
-                "eds_delay": eds_delay,
-                "stat_delay": stat_delay,
-                "eds_lead_time_samples": eds_lead_time,
+                "t_degradation_onset": t_degradation,
+                "t_eds_alert": t_eds_alert,
+                "t_ks_alert": t_ks_alert,
+                "t_psi_alert": t_psi_alert,
+                "lead_time_eds": int(lead_eds),
+                "lead_time_ks": int(lead_ks),
+                "lead_time_psi": int(lead_psi),
+                "lead_time_shap_wasserstein": int(lead_shap_w),
+                "lead_time_rank_instability": int(lead_rank),
                 "final_eds_score": float(np.round(eds_res["eds_score"], 4)),
                 "rank_correlation": float(np.round(eds_res["rank_correlation"], 4))
             })

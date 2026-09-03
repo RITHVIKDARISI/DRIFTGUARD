@@ -31,7 +31,7 @@ def test_rq2_runner():
 def test_rq3_runner():
     df = run_rq3_experiment(scenarios=["Scenario_A_Covariate"], seeds=[42], output_csv="tests/temp_rq3.csv")
     assert len(df) > 0
-    assert "eds_delay" in df.columns
+    assert "lead_time_eds" in df.columns
     assert "final_eds_score" in df.columns
     if os.path.exists("tests/temp_rq3.csv"):
         os.remove("tests/temp_rq3.csv")

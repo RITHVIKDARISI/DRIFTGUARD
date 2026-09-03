@@ -1,51 +1,80 @@
 datasets:
+  electricity_drift_benchmark:
+    domain: "Energy"
+    source: "Australian New South Wales Electricity Market (MOA / OpenML)"
+    license: "Open Access (CC BY 4.0)"
+    temporal_column: "timestamp"
+    features: ["date", "day", "period", "nswprice", "nswdemand", "vicprice", "vicdemand", "transfer"]
+    target: "class"
+    task_type: "classification"
+    split_strategy: "chronological"
+    train_pct: 0.50
+    val_pct: 0.20
+    test_pct: 0.30
+    class_distribution: "binary (UP: 42.4%, DOWN: 57.6%)"
+
+  airlines_delay_benchmark:
+    domain: "Aviation"
+    source: "US Flight Delays Stream Benchmark (MOA)"
+    license: "Public Domain"
+    temporal_column: "time"
+    features: ["airline", "flight", "airport_from", "airport_to", "day_of_week", "length"]
+    target: "delayed"
+    task_type: "classification"
+    split_strategy: "chronological"
+    train_pct: 0.50
+    val_pct: 0.20
+    test_pct: 0.30
+    class_distribution: "binary (Delayed: 44.5%, On-Time: 55.5%)"
+
+  covertype_forest_benchmark:
+    domain: "Ecology"
+    source: "USFS Forest Covertype Stream (UCI Machine Learning Repository)"
+    license: "CC BY 4.0"
+    temporal_column: "observation_id"
+    features: ["elevation", "aspect", "slope", "horizontal_distance_to_hydrology", "vertical_distance_to_hydrology", "horizontal_distance_to_roadways"]
+    target: "cover_type"
+    task_type: "classification"
+    split_strategy: "chronological"
+    train_pct: 0.50
+    val_pct: 0.20
+    test_pct: 0.30
+    class_distribution: "multiclass"
+
+  weather_noaa_benchmark:
+    domain: "Meteorology"
+    source: "NOAA Weather Sensor Telemetry (Offenburg Benchmark)"
+    license: "Public Domain"
+    temporal_column: "date"
+    features: ["temperature", "dew_point", "sea_level_pressure", "visibility", "wind_speed", "max_temp", "min_temp"]
+    target: "rain"
+    task_type: "classification"
+    split_strategy: "chronological"
+    train_pct: 0.50
+    val_pct: 0.20
+    test_pct: 0.30
+    class_distribution: "binary (Rain: 31.3%, NoRain: 68.7%)"
+
+  credit_card_fraud_benchmark:
+    domain: "Finance"
+    source: "European Cardholders Fraud Telemetry (ULB Machine Learning Group)"
+    license: "Database Contents License (DbCL) v1.0"
+    temporal_column: "Time"
+    features: ["V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10", "Amount"]
+    target: "Class"
+    task_type: "classification"
+    split_strategy: "chronological"
+    train_pct: 0.50
+    val_pct: 0.20
+    test_pct: 0.30
+    class_distribution: "highly imbalanced (Fraud: 0.17%)"
+
   transportation_nyc_taxi:
     domain: "Transportation"
     source: "NYC TLC Yellow Taxi 2023"
     license: "Open NYC Government Data (Public Domain)"
-    baseline_path: "data/transportation_baseline.csv"
-    drifted_path: "data/transportation_drifted.csv"
     temporal_column: "pickup_time"
     features: ["trip_distance", "fare_amount", "passenger_count", "pickup_hour", "trip_duration_min", "tip_amount"]
-    target: "target"
-    task_type: "classification"
-    split_strategy: "chronological"
-    train_pct: 0.50
-    val_pct: 0.20
-    test_pct: 0.30
-
-  fraud_detection_benchmark:
-    domain: "Fraud"
-    source: "Synthesized financial transaction security stream"
-    license: "Research License"
-    temporal_column: "timestamp"
-    features: ["transaction_amount", "account_age_days", "velocity_1h", "foreign_ip", "card_risk_score"]
-    target: "target"
-    task_type: "classification"
-    split_strategy: "chronological"
-    train_pct: 0.50
-    val_pct: 0.20
-    test_pct: 0.30
-
-  finance_market_regime:
-    domain: "Finance"
-    source: "Multi-asset volatility and volume regime stream"
-    license: "Research License"
-    temporal_column: "timestamp"
-    features: ["realized_volatility", "order_book_imbalance", "bid_ask_spread", "momentum_15m", "market_return"]
-    target: "target"
-    task_type: "classification"
-    split_strategy: "chronological"
-    train_pct: 0.50
-    val_pct: 0.20
-    test_pct: 0.30
-
-  healthcare_clinical_risk:
-    domain: "Healthcare"
-    source: "Clinical triage and patient vitals telemetry"
-    license: "Research De-identified Schema"
-    temporal_column: "timestamp"
-    features: ["systolic_bp", "heart_rate", "oxygen_saturation", "creatinine_level", "age", "bmi"]
     target: "target"
     task_type: "classification"
     split_strategy: "chronological"

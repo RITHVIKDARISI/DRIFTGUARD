@@ -71,16 +71,16 @@ def run_full_scientific_evaluation(
             "auc": StatisticalEvaluator.compute_bootstrap_ci(aucs)
         }
 
-    # Hypothesis Testing: CalibratedPDRI vs KS_Only AUC
+    # Hypothesis Testing: CalibratedPDRI vs Single_Metric_KS AUC
     pdri_aucs = df_rq2[df_rq2["model"] == "CalibratedPDRI"]["auc_roc"].values
-    ks_aucs = df_rq2[df_rq2["model"] == "KS_Only"]["auc_roc"].values
-    psi_aucs = df_rq2[df_rq2["model"] == "PSI_Only"]["auc_roc"].values
+    ks_aucs = df_rq2[df_rq2["model"] == "Single_Metric_KS"]["auc_roc"].values
+    psi_aucs = df_rq2[df_rq2["model"] == "Single_Metric_PSI"]["auc_roc"].values
 
     test_pdri_vs_ks = StatisticalEvaluator.paired_wilcoxon_test(pdri_aucs, ks_aucs)
-    test_pdri_vs_ks["comparison"] = "CalibratedPDRI vs KS_Only (AUC)"
+    test_pdri_vs_ks["comparison"] = "CalibratedPDRI vs Single_Metric_KS (AUC)"
 
     test_pdri_vs_psi = StatisticalEvaluator.paired_wilcoxon_test(pdri_aucs, psi_aucs)
-    test_pdri_vs_psi["comparison"] = "CalibratedPDRI vs PSI_Only (AUC)"
+    test_pdri_vs_psi["comparison"] = "CalibratedPDRI vs Single_Metric_PSI (AUC)"
 
     # Holm-Bonferroni correction
     corrected_tests = StatisticalEvaluator.holm_bonferroni_correction([test_pdri_vs_ks, test_pdri_vs_psi])

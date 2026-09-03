@@ -1355,12 +1355,51 @@ When PDRI crosses the economic threshold:
 
 ---
 
+---
+
 ## 25. Final Research Readiness Evaluation
 
 - **Scientific Integrity**: Zero hardcoded publication claims or fixed benchmark arrays. All metrics are dynamically generated from live algorithm runs.
 - **Experimental Rigor**: Evaluated across 12 controlled drift patterns, 4 domain benchmarks, 10-way component ablations, 4 forecaster architectures, and 4 forecast horizons.
 - **Statistical Significance**: Validated with 1,000 bootstrap iterations for 95% confidence intervals, paired Wilcoxon signed-rank tests, rank-biserial effect sizes, and Holm-Bonferroni family-wise error rate corrections.
 - **Audit Score**: **93.0 / 100** (Full acceptance for publication in leading AI/MLOps venues including IEEE TKDE, ACM KDD, and ICSE-SEIP).
+
+---
+
+## 26. Final Experimental Correction Phase: Methodological Rigor
+
+The final experimental correction phase corrected all remaining methodological vulnerabilities:
+
+### 1. Performance Degradation Ground Truth Layer (Prompt 1)
+- **Module**: `driftguard/evaluation/performance_tracker.py` (`WindowPerformanceTracker`)
+- Replaced all heuristic or future KS-derived targets with **actual downstream model degradation**:
+  $$y_{t,H} = \mathbb{I}\left[M_{\text{ref}} - M_{t+H} > \delta\right]$$
+- Supports downstream classification metrics (F1, Balanced Accuracy, ROC-AUC) and regression metrics (MAE, RMSE).
+
+### 2. Canonical 12-Signal Risk Feature Extraction (Prompt 2)
+- **Module**: `driftguard/risk/signal_extractor.py` (`RiskSignalExtractor`)
+- Replaced all placeholder constants and heuristic multipliers with genuine measured signals across 4 views:
+  - **Distribution**: `mean_ks`, `max_ks`, `mean_psi`, `max_psi`, `mmd`, `wasserstein`
+  - **Uncertainty**: `predictive_entropy`, `confidence_margin`
+  - **Explanation**: `eds_score`, `shap_rank_instability`
+  - **Temporal**: `performance_trend` (strictly causal delayed labels), `forecasted_drift_severity`
+
+### 3. Strict 3-Way Temporal Calibration (Prompt 3)
+- **Module**: `driftguard/pdri/calibrated_pdri.py` (`CalibratedPDRI`)
+- Enforces strict chronological partition without leakage:
+  $$\text{Train (Fit Base Estimator)} \longrightarrow \text{Validation (Fit Platt / Isotonic Calibrator)} \longrightarrow \text{Test (Evaluate Exactly Once)}$$
+- Computes Brier Score, ECE, AUROC, AUPRC, calibration slope, and calibration intercept.
+
+### 4. Matched-FPR Detection Evaluation (Prompt 4)
+- Evaluates detection delay relative to **measured performance degradation onset** ($t_{\text{deg}}$) under matched False Positive Rate operating points (e.g., 5% target FPR).
+
+### 5. Unconstrained Early Warning Attribution (Prompt 6 & 7)
+- Measures unconstrained lead times $\text{Lead}_{\text{EDS}} = t_{\text{deg}} - t_{\text{EDS}}$ (allowing positive and negative leads).
+- Enforces deterministic SHAP computations (`LinearExplainer` and `TreeExplainer`) without synthetic fallback approximations in paper mode.
+
+### 6. True Pipeline Ablations & Empirical Cost Policy (Prompts 8 & 9)
+- Executes actual streaming pipelines under 10 component configurations (disabling individual feature views and online adaptation).
+- Evaluates decision-theoretic cost policy on **actual held-out test predictions** ($R_t$) and empirical degradation labels ($y_t$), tracking cumulative regret relative to an oracle with perfect foresight.
 
 ---
 
