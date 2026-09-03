@@ -21,6 +21,7 @@ from tests.test_pdri_and_components import (
     test_window_stride_emission
 )
 from tests.test_architecture_pipeline import test_kafka_spark_connector_ingestion, test_full_system_architecture_pipeline, test_alert_notification_dispatcher, test_db_persistence_fallback
+from tests.test_benchmark_suite import test_scientific_benchmarks_rq1_rq4
 
 def main():
     print("Running DriftGuard Core Verification Suite...")
@@ -67,7 +68,11 @@ def main():
     test_db_persistence_fallback()
     print("[PASS] test_db_persistence_fallback PASSED")
 
-    print("\nALL CORE DRIFTGUARD UNIT & ARCHITECTURE TESTS PASSED SUCCESSFULLY!")
+    print("\nRunning Scientific RQ1-RQ4 Benchmark Suite Verification...")
+    test_scientific_benchmarks_rq1_rq4()
+    print("[PASS] test_scientific_benchmarks_rq1_rq4 PASSED")
+
+    print("\nALL CORE DRIFTGUARD UNIT, ARCHITECTURE & SCIENTIFIC BENCHMARK TESTS PASSED SUCCESSFULLY!")
 
 if __name__ == "__main__":
     main()
