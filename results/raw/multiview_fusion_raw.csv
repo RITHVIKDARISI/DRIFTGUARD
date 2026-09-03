@@ -1,0 +1,9 @@
+seed,model_architecture,brier_score,auc_roc,dist_view_weight,exp_view_weight,unc_view_weight
+42,MultiView_Gated_Fusion,0.2368,0.7912,0.341,0.3418,0.3172
+42,Flat_Concatenation,0.1098,0.9898,,,
+42,Fixed_Weighted_PDRI,0.1978,0.871,,,
+42,XGBoost_Baseline,0.1325,0.9278,,,
+43,MultiView_Gated_Fusion,0.1986,0.8117,0.3461,0.3216,0.3323
+43,Flat_Concatenation,0.1225,0.9783,,,
+43,Fixed_Weighted_PDRI,0.2058,0.8633,,,
+43,XGBoost_Baseline,0.1652,0.8758,,,

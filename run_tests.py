@@ -33,6 +33,8 @@ from tests.test_controlled_drift_generator import test_12_drift_patterns
 from tests.test_dataset_registry import test_registry_metadata_and_temporal_splits
 from tests.test_rq_experiments import test_rq1_runner, test_rq2_runner, test_rq3_runner, test_rq4_runner, test_ablation_runner
 from tests.test_statistical_evaluator import test_bootstrap_ci, test_paired_wilcoxon_and_holm_bonferroni
+from tests.test_multiview_fusion import test_multiview_gated_fusion_torch, test_multiview_forecaster_fit_and_attribution
+from experiments.runners.multiview_fusion_runner import run_multiview_fusion_experiment
 
 def main():
     print("Running DriftGuard Core Verification Suite...")
@@ -131,11 +133,16 @@ def main():
     test_paired_wilcoxon_and_holm_bonferroni()
     print("[PASS] test_statistical_evaluator (Prompt 15 Bootstrap CIs & Holm-Bonferroni) PASSED")
 
+    print("\nRunning Q1 Methodological Upgrade (Prompt 29 Multi-View Gated Fusion)...")
+    test_multiview_gated_fusion_torch()
+    test_multiview_forecaster_fit_and_attribution()
+    print("[PASS] test_multiview_fusion (Prompt 29 Learned Gated Multi-View Fusion) PASSED")
+
     print("\nRunning Dynamic Scientific RQ1-RQ4 Benchmark Suite Verification...")
     test_scientific_benchmarks_rq1_rq4()
     print("[PASS] test_scientific_benchmarks_rq1_rq4 PASSED")
 
-    print("\nALL 34 DRIFTGUARD UNIT, ARCHITECTURE, SCIENTIFIC EXPERIMENT & STATISTICAL TESTS PASSED SUCCESSFULLY!")
+    print("\nALL 36 DRIFTGUARD UNIT, ARCHITECTURE, MULTI-VIEW & STATISTICAL TESTS PASSED SUCCESSFULLY!")
 
 if __name__ == "__main__":
     main()
