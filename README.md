@@ -2,6 +2,8 @@
 
 DriftGuard is a **proactive, predictive data drift intelligence framework** designed to solve a major challenge in production Machine Learning (ML) systems: **silent performance degradation due to data shift**.
 
+> 📄 **Complete Technical Report**: For an in-depth 10-chapter breakdown of the theoretical derivations, mathematical formulations, benchmarks (RQ1–RQ5), empirical ablation studies, and deployment guide, see the [DriftGuard Full Engineering & Research Report](driftguard_full_report.md).
+
 ---
 
 ## 🎯 Project Aim & Problem Statement
