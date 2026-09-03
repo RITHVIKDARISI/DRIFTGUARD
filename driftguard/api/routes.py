@@ -255,9 +255,9 @@ def get_engineering_dashboard(pipeline: StreamingPipelineManager = Depends(get_p
         "pdri": state["pdri"],
         "eds": state["eds"],
         "latency_metrics": state.get("latency_metrics", {
-            "pdri_latency_ms": 12.4,
-            "eds_latency_ms": 145.2,
-            "stream_ingest_ms": 1.2
+            "pdri_latency_ms": 0.0,
+            "eds_latency_ms": 0.0,
+            "stream_ingest_ms": 0.0
         }),
         "insufficient_data": state.get("insufficient_data", False),
         "accumulating_status": state.get("accumulating_status", "")

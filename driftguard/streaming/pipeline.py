@@ -131,9 +131,9 @@ class StreamingPipelineManager:
                 "reasoning": "System Operating Normally."
             },
             "latency_metrics": {
-                "pdri_latency_ms": 12.4,
-                "eds_latency_ms": 145.2,
-                "stream_ingest_ms": 1.2
+                "pdri_latency_ms": 0.0,
+                "eds_latency_ms": 0.0,
+                "stream_ingest_ms": 0.0
             },
             "last_recalibrated": "Never Recalibrated",
             "insufficient_data": False,

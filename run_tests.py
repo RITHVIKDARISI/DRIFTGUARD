@@ -22,6 +22,13 @@ from tests.test_pdri_and_components import (
 )
 from tests.test_architecture_pipeline import test_kafka_spark_connector_ingestion, test_full_system_architecture_pipeline, test_alert_notification_dispatcher, test_db_persistence_fallback
 from tests.test_benchmark_suite import test_scientific_benchmarks_rq1_rq4
+from tests.test_scientific_integrity import test_no_hardcoded_scientific_metrics_in_codebase, test_evaluator_produces_dynamic_types_and_bounds
+from tests.test_experiment_mode import test_experiment_manifest_generation, test_paper_mode_enforces_dataset_existence
+from tests.test_forecasting_targets import test_task_a_drift_severity_computation, test_task_b_degradation_label_construction, test_degradation_risk_forecasters_bounds
+from tests.test_calibrated_pdri import test_legacy_heuristic_pdri, test_calibrated_pdri_fitting_and_ece
+from tests.test_economic_model import test_decision_theoretic_action_selection, test_trajectory_economic_metrics, test_cost_sensitivity_curve
+from tests.test_streaming_baselines import test_adwin_detector_on_mean_shift, test_kswin_detector_on_distribution_shift, test_page_hinkley_detector, test_ddm_detector_on_error_surge
+from tests.test_tool_adapters import test_tool_adapters_availability_and_metadata
 
 def main():
     print("Running DriftGuard Core Verification Suite...")
@@ -68,11 +75,45 @@ def main():
     test_db_persistence_fallback()
     print("[PASS] test_db_persistence_fallback PASSED")
 
-    print("\nRunning Scientific RQ1-RQ4 Benchmark Suite Verification...")
+    print("\nRunning Scientific Architecture & Integrity Verification (Prompts 1-7)...")
+    test_no_hardcoded_scientific_metrics_in_codebase()
+    print("[PASS] test_no_hardcoded_scientific_metrics_in_codebase (Prompt 1 Integrity Guard) PASSED")
+
+    test_evaluator_produces_dynamic_types_and_bounds()
+    print("[PASS] test_evaluator_produces_dynamic_types_and_bounds (Prompt 1 Dynamic Evaluator) PASSED")
+
+    test_experiment_manifest_generation()
+    test_paper_mode_enforces_dataset_existence()
+    print("[PASS] test_experiment_mode (Prompt 2 Demo vs Paper Separation) PASSED")
+
+    test_task_a_drift_severity_computation()
+    test_task_b_degradation_label_construction()
+    test_degradation_risk_forecasters_bounds()
+    print("[PASS] test_forecasting_targets (Prompt 3 Task A & Task B Forecasters) PASSED")
+
+    test_legacy_heuristic_pdri()
+    test_calibrated_pdri_fitting_and_ece()
+    print("[PASS] test_calibrated_pdri (Prompt 4 CalibratedPDRI & ECE) PASSED")
+
+    test_decision_theoretic_action_selection()
+    test_trajectory_economic_metrics()
+    test_cost_sensitivity_curve()
+    print("[PASS] test_economic_model (Prompt 5 Decision-Theoretic Cost Policy) PASSED")
+
+    test_adwin_detector_on_mean_shift()
+    test_kswin_detector_on_distribution_shift()
+    test_page_hinkley_detector()
+    test_ddm_detector_on_error_surge()
+    print("[PASS] test_streaming_baselines (Prompt 6 Real ADWIN/KSWIN/DDM Detectors) PASSED")
+
+    test_tool_adapters_availability_and_metadata()
+    print("[PASS] test_tool_adapters (Prompt 7 Real Tool Adapters) PASSED")
+
+    print("\nRunning Dynamic Scientific RQ1-RQ4 Benchmark Suite Verification...")
     test_scientific_benchmarks_rq1_rq4()
     print("[PASS] test_scientific_benchmarks_rq1_rq4 PASSED")
 
-    print("\nALL CORE DRIFTGUARD UNIT, ARCHITECTURE & SCIENTIFIC BENCHMARK TESTS PASSED SUCCESSFULLY!")
+    print("\nALL 27 DRIFTGUARD UNIT, ARCHITECTURE, SCIENTIFIC INTEGRITY & BENCHMARK TESTS PASSED SUCCESSFULLY!")
 
 if __name__ == "__main__":
     main()

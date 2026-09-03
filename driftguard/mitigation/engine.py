@@ -5,19 +5,14 @@ Selects optimal MLOps mitigation action based on economic decision rule and risk
 
 from typing import Dict, Any, Optional
 from driftguard.mitigation.cost_model import DomainCostModel
+from driftguard.mitigation.economic_model import DecisionTheoreticCostModel
 from driftguard.mitigation.alerts import AlertNotificationDispatcher
 
 
 class CostAwareMitigationEngine:
-    """Recommends cost-optimal mitigation action based on PDRI and economic decision rule."""
+    """Recommends cost-optimal mitigation action based on decision-theoretic cost minimization."""
 
-    ACTIONS = [
-        "CONTINUE_MONITORING",
-        "INCREASE_FREQUENCY",
-        "SHADOW_DEPLOYMENT",
-        "RETRAIN_MODEL",
-        "ROLLBACK"
-    ]
+    ACTIONS = DecisionTheoreticCostModel.ACTIONS
 
     def __init__(self, cooldown_steps: int = 5):
         self.alert_dispatcher = AlertNotificationDispatcher()
@@ -25,38 +20,28 @@ class CostAwareMitigationEngine:
         self.last_alert_step: Dict[str, int] = {}
         self.current_step = 0
 
-    def select_mitigation(self, domain: str, pdri_score: float, eds_score: float, step: Optional[int] = None) -> Dict[str, Any]:
+    def select_mitigation(self, domain: str, pdri_score: float, eds_score: float = 0.0, step: Optional[int] = None) -> Dict[str, Any]:
         if step is not None:
             self.current_step = step
         else:
             self.current_step += 1
 
-        should_mitigate, expected_cost_miss, c_alert, net_benefit = DomainCostModel.evaluate_economic_rule(domain, pdri_score)
+        decision = DecisionTheoreticCostModel.evaluate_optimal_action(
+            domain=domain,
+            risk_probability=pdri_score,
+            eds_score=eds_score
+        )
 
-        from driftguard.pdri.calculator import PDRICalculator
-        low_t = PDRICalculator.LOW_THRESHOLD
-        medium_t = PDRICalculator.MEDIUM_THRESHOLD
+        action = decision["recommended_action"]
+        should_mitigate = decision["should_mitigate"]
+        expected_cost_miss = decision["expected_cost_inaction"]
+        c_alert = decision["intervention_cost"]
+        net_benefit = decision["net_economic_benefit"]
 
         if not should_mitigate:
-            if pdri_score < low_t:
-                action = "CONTINUE_MONITORING"
-                reason = f"PDRI is in low risk band (< {low_t}). Monitoring at standard interval."
-            else:
-                action = "INCREASE_FREQUENCY"
-                reason = "PDRI elevated but expected cost of failure does not yet exceed intervention cost."
+            reason = f"Decision-theoretic optimal action is CONTINUE_MONITORING (Expected cost ${expected_cost_miss:.2f} <= intervention cost)."
         else:
-            if pdri_score < medium_t:
-                action = "INCREASE_FREQUENCY"
-                reason = f"Economic threshold exceeded (Expected Loss ${expected_cost_miss:.2f} > Cost ${c_alert:.2f}). Increasing sampling rate."
-            elif pdri_score < 0.75:
-                action = "SHADOW_DEPLOYMENT"
-                reason = f"Moderate-High PDRI ({pdri_score:.2f}). Triggering candidate model shadow deployment."
-            elif eds_score > 0.6:
-                action = "RETRAIN_MODEL"
-                reason = f"High PDRI ({pdri_score:.2f}) with significant SHAP Explanation Drift (EDS {eds_score:.2f}). Automated model retraining triggered."
-            else:
-                action = "ROLLBACK"
-                reason = f"Severe PDRI ({pdri_score:.2f}). Immediate rollback to previously stable model checkpoint recommended."
+            reason = f"Decision-theoretic optimal action is {action} (Net benefit ${net_benefit:.2f})."
 
         # Evaluate cooldown logic
         last_step = self.last_alert_step.get(domain, -9999)

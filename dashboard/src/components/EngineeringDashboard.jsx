@@ -25,7 +25,7 @@ export default function EngineeringDashboard({ data, historyData = [] }) {
   const forecast = data.forecast || { forecasted_drift_prob: 0, confidence_interval: 0 };
   const pdri = data.pdri || { pdri_score: 0, risk_band: 'LOW', sub_signals: {} };
   const eds = data.eds || { eds_score: 0, rank_correlation: 1.0, top_drifting_features: [] };
-  const latency_metrics = data.latency_metrics || { pdri_latency_ms: 12.4, eds_latency_ms: 145.2, stream_ingest_ms: 1.2 };
+  const latency_metrics = data.latency_metrics || { pdri_latency_ms: 0.0, eds_latency_ms: 0.0, stream_ingest_ms: 0.0 };
   const sub = pdri.sub_signals || {};
 
   // Radar data for PDRI Sub-signal breakdown

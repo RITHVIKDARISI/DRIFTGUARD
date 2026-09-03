@@ -1,24 +1,17 @@
-"""
-Predictive Drift Reliability Index (PDRI) Calculation Module.
-Combines statistical drift, uncertainty, historical stability, operational cost, and drift forecast into a calibrated risk score in [0, 1].
-"""
-
 from typing import Dict, Any, List, Optional
 import numpy as np
 
+from driftguard.pdri.legacy_heuristic import LegacyHeuristicPDRI
+from driftguard.pdri.calibrated_pdri import CalibratedPDRI
 
-class PDRICalculator:
-    """Computes the Predictive Drift Reliability Index (PDRI)."""
 
-    LOW_THRESHOLD = 0.3
-    MEDIUM_THRESHOLD = 0.6
-
-    DEFAULT_WEIGHTS = np.array([0.15, 0.15, 0.15, 0.10, 0.10, 0.10, 0.10, 0.15])
-
-    def __init__(self, weights: Optional[np.ndarray] = None):
-        self.weights = weights if weights is not None else self.DEFAULT_WEIGHTS
-        # Normalize weights to sum to 1
-        self.weights = self.weights / np.sum(self.weights)
+class PDRICalculator(LegacyHeuristicPDRI):
+    """
+    Predictive Drift Reliability Index Calculator.
+    Inherits from LegacyHeuristicPDRI for backward compatibility,
+    while enabling CalibratedPDRI for scientific research modes.
+    """
+    pass
 
     def compute_pdri(
         self,

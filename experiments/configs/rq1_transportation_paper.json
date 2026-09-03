@@ -1,0 +1,25 @@
+{
+  "experiment_name": "rq1_transportation_drift_lead_time",
+  "mode": "PAPER",
+  "seed": 42,
+  "dataset": {
+    "domain": "Transportation",
+    "source": "real",
+    "baseline_path": "data/transportation_baseline.csv",
+    "drifted_path": "data/transportation_drifted.csv",
+    "temporal_split": true
+  },
+  "window": {
+    "size": 200,
+    "stride": 20
+  },
+  "forecast": {
+    "model_type": "xgboost",
+    "horizon": 1,
+    "sequence_length": 5
+  },
+  "evaluation": {
+    "rq": "RQ1",
+    "metrics": ["detection_delay", "delay_reduction_pct"]
+  }
+}
