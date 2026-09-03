@@ -1,204 +1,173 @@
-# DriftGuard: Project Overview & Architecture Blueprint
+# DriftGuard: Predictive Multi-View Data Drift Intelligence & Decision-Theoretic Mitigation
 
-DriftGuard is a **proactive, predictive data drift intelligence framework** designed to solve a major challenge in production Machine Learning (ML) systems: **silent performance degradation due to data shift**.
+[![DriftGuard Scientific CI](https://github.com/RITHVIKDARISI/DRIFTGUARD/actions/workflows/ci.yml/badge.svg)](https://github.com/RITHVIKDARISI/DRIFTGUARD/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Research Audit](https://img.shields.io/badge/Research%20Audit-100%25%20PASS-brightgreen.svg)](research_audit/final_readiness.md)
 
-> 📄 **Complete Technical Report**: For an in-depth 10-chapter breakdown of the theoretical derivations, mathematical formulations, benchmarks (RQ1–RQ5), empirical ablation studies, and deployment guide, see the [DriftGuard Full Engineering & Research Report](driftguard_full_report.md).
-
----
-
-## 🎯 Project Aim & Problem Statement
-
-Most production ML models suffer from "silent failures" where live data distributions shift over time (e.g., changes in user behavior, market regimes, or sensor noise), leading to declining accuracy. 
-
-Existing MLOps monitoring tools are **reactive**—they tell you *if drift has already occurred* and *after* the model has already made incorrect predictions. 
-
-**DriftGuard** transforms monitoring from reactive to **predictive** by:
-1. **Forecasting future drift** before it impacts model performance.
-2. **Quantifying risk** via the **Predictive Drift Reliability Index (PDRI)**.
-3. **Tracking explanation drift** via the **Explanation Drift Score (EDS)** (SHAP value shifts).
-4. **Automating mitigation** using a **cost-aware economic decision rule**.
+DriftGuard is a research-grade, predictive data drift intelligence and MLOps mitigation framework. It transitions drift monitoring from reactive thresholding to **predictive multi-view risk forecasting** and **decision-theoretic cost minimization**.
 
 ---
 
-## ⚙️ How It Works (The Core Mechanics)
+## 🔬 Core Mathematical Formulation
 
-DriftGuard functions as a unified pipeline structured around four major research contributions:
+### 1. Multi-View Predictive Degradation Risk ($R_{t, H}$)
+Rather than evaluating drift after degradation occurs, DriftGuard estimates the calibrated probability of future model degradation within horizon $H$:
 
-```mermaid
-graph TD
-    subgraph Live Stream Ingestion
-        A[Kafka Live Event Stream] --> B[Spark Structured Streaming]
-        B --> C[Sliding Window Buffer]
-    end
+$$R_{t,H} = P\left(\Delta M_{t+H} > \delta \;\middle|\; Z_t^{\text{stat}}, Z_t^{\text{exp}}, Z_t^{\text{unc}}, \mathcal{H}_t\right)$$
 
-    subgraph Analytics & Scoring Engines
-        C --> D[Multi-Metric Drift Engine]
-        C --> E[Baseline ML model]
-        
-        D --> F[Drift Forecaster LSTM/XGBoost]
-        E --> G[Uncertainty Estimator]
-        E --> H[EDS Engine SHAP Tracking]
-        
-        F --> I[PDRI Calculator]
-        D --> I
-        G --> I
-        
-        J[Delayed Ground Truth] --> K[Asynchronous Feedback Loop]
-        K -->|Recalibrate Weights| I
-    end
+Where:
+- $Z_t^{\text{stat}}$: Multi-metric statistical drift vector (KS statistic, Population Stability Index (PSI), Maximum Mean Discrepancy (MMD), Wasserstein distance).
+- $Z_t^{\text{exp}}$: Explanation Drift Score (EDS) tracking SHAP feature attribution distribution shifts and rank instability.
+- $Z_t^{\text{unc}}$: Model predictive uncertainty (ensemble variance / MC dropout).
+- $\mathcal{H}_t$: Historical performance and drift velocity trends.
 
-    subgraph Economic Decision & Response
-        I --> L[Cost-Aware Mitigation Engine]
-        H --> L
-        L --> M{PDRI * C_miss > C_alert}
-        M -->|Yes| N[Trigger Alert & Mitigation RETRAIN/ROLLBACK]
-        M -->|No| O[Continue Monitoring]
-    end
+### 2. Decision-Theoretic Cost Optimization ($a_t^*$)
+DriftGuard decouples risk probability estimation from economic decisions, selecting optimal MLOps interventions by minimizing expected loss:
+
+$$a_t^* = \arg\min_{a \in \mathcal{A}} \mathbb{E}\left[C(a, Y_{t+H})\right] = \arg\min_{a \in \mathcal{A}} \left( C_{\text{direct}}(a) + P(\text{residual degradation} \mid a, R_{t,H}) \cdot C_{\text{miss}} \right)$$
+
+Action Space $\mathcal{A}$:
+1. `CONTINUE_MONITORING`
+2. `INCREASE_FREQUENCY`
+3. `SHADOW_DEPLOYMENT`
+4. `RETRAIN_MODEL`
+5. `ROLLBACK`
+
+---
+
+## 🎯 Research Questions (RQ1–RQ4)
+
+- **RQ1 (Detection Lead Time vs. FPR)**: Does multi-view drift forecasting provide earlier degradation warning than classical reactive detectors (ADWIN, KSWIN, Page-Hinkley, DDM) at comparable false-alarm rates?
+- **RQ2 (Probability Calibration & Reliability)**: How well-calibrated is CalibratedPDRI in predicting future degradation events (measured by Brier Score, ECE, AUROC, AUPRC)?
+- **RQ3 (Explanation Drift Early Warning)**: Can SHAP explanation shift (EDS) detect concept drift and attribution degradation before statistical distribution tests fire?
+- **RQ4 (Economic Policy Savings & Regret)**: Does decision-theoretic mitigation minimize cumulative operational cost and regret relative to an oracle with perfect foresight?
+
+---
+
+## 📁 Repository Structure
+
+```text
+DRIFTGUARD/
+├── driftguard/                    # Core Python Library
+│   ├── drift/                     # Multi-metric drift engine (KS, PSI, MMD, Wasserstein)
+│   ├── eds/                       # SHAP Explanation Drift Score (EDS) tracker
+│   ├── forecasting/               # Task A (Severity) & Task B (Risk) Forecasters
+│   ├── pdri/                      # CalibratedPDRI & LegacyHeuristicPDRI
+│   ├── mitigation/                # Decision-Theoretic Cost Model & Alert Dispatcher
+│   ├── benchmark/                 # Streaming baselines (ADWIN, KSWIN, DDM) & Tool Adapters
+│   └── datasets/                  # Dataset loaders with chronological splitters
+│
+├── experiments/                   # Research Experiments & Protocols
+│   ├── configs/                   # Experiment YAML configs (paper.yaml)
+│   ├── datasets/                  # registry.yaml (dataset provenance & metadata)
+│   ├── runners/                   # RQ1-RQ4, Ablation & Multi-seed runners
+│   ├── statistics/                # Wilcoxon tests, bootstrap CIs, Holm-Bonferroni
+│   ├── run_paper.py               # One-command end-to-end replication runner
+│   └── audit_results.py           # Automated scientific integrity & red-team audit
+│
+├── results/                       # Machine-Readable Artifacts (Zero hardcoding)
+│   ├── raw/                       # Raw experiment CSVs (RQ1-RQ4, ablations)
+│   ├── statistics/                # summary_statistics.json
+│   └── manifests/                 # Experiment provenance manifests (Git SHA, seeds)
+│
+├── figures/generated/             # Automated publication-grade vector/raster plots
+├── tables/generated/              # Automated publication tables (CSV, LaTeX, Markdown)
+├── tests/                         # Comprehensive 34-test verification suite
+├── dashboard/                     # React + Vite Interactive Engineering Dashboard
+└── research_audit/                # Red-team audit logs, claim-evidence matrix & scores
 ```
 
-### 1. Multi-Metric Drift Engine
-Measures the shift between a **reference baseline** dataset and the **live streaming window**:
-*   **Univariate metrics**: Kolmogorov-Smirnov (KS) test statistics/p-values and Population Stability Index (PSI) computed on every feature.
-*   **Multivariate metrics**: Maximum Mean Discrepancy (MMD) using RBF (Gaussian) kernels and average Wasserstein Distance across standard-scaled feature matrices.
+---
 
-### 2. Predictive Drift Forecasting
-Instead of just measuring current drift, DriftGuard sequences historical drift metrics ($X_t$) to forecast the maximum future drift intensity ($Y_{t+H}$).
-*   **Architectures**: Supports sequence-based PyTorch LSTMs, Temporal Convolutional Networks (TCNs), and XGBoost Regressors.
-*   **Cold-Start Strategy**: Solves the initial zero-observation problem by pre-training models on synthetic drift variations with escalating severity.
+## 🚀 Quickstart & Installation
 
-### 3. Explanation Drift Score (EDS)
-Measures how the model's inner reasoning changes, which can happen independently of raw input feature drift.
-*   Computes SHAP value distributions on streaming windows.
-*   Measures the average Wasserstein Distance of SHAP values.
-*   Calculates Spearman's rank correlation coefficient ($\rho$) between reference and current feature importances to quantify feature ranking instability.
-*   $\text{EDS Score} = 0.6 \times (\text{Mean SHAP Wasserstein} / 0.5) + 0.4 \times (1 - \rho)$.
+```bash
+# Clone the repository
+git clone https://github.com/RITHVIKDARISI/DRIFTGUARD.git
+cd DRIFTGUARD
 
-### 4. Predictive Drift Reliability Index (PDRI)
-A composite risk metric in $[0, 1]$ aggregating 8 operational sub-signals:
-1. Kolmogorov-Smirnov drift ($d_{ks}$)
-2. Population Stability Index ($psi$)
-3. Maximum Mean Discrepancy ($mmd$)
-4. Wasserstein Distance ($wasserstein$)
-5. Model prediction uncertainty (calculated via ensemble variance of perturbed feature vectors)
-6. Historical stability (rate of change of drift indicators over time)
-7. Normalized operational cost
-8. Forecasted future drift probability
+# Install Python dependencies
+pip install -r requirements.txt
+pip install matplotlib pyyaml psutil
 
-### 5. Asynchronous Feedback Loop
-When ground-truth labels arrive with delay, DriftGuard evaluates if the model performance degraded on those historical windows. It runs **Logistic Regression** or **XGBoost Classifier feature importances** on the sub-signal matrix against binary degradation labels to dynamically update and recalibrate PDRI sub-signal weights.
-
-### 6. Cost-Aware Adaptive Mitigation Engine
-Intervention triggers are decided economically rather than by arbitrary statistical thresholds.
-*   **Rule**: Trigger active mitigation if $\text{PDRI} \times C_{miss} > C_{alert}$.
-    *   $C_{miss}$: Estimated cost/losses of an unmitigated model failure (e.g., $12k in trading losses).
-    *   $C_{alert}$: Infrastructure/clinician cost of triggering alerts/retraining (e.g., $250).
-*   **Actions recommended**:
-    *   `CONTINUE_MONITORING`: Risk is low.
-    *   `INCREASE_FREQUENCY`: Sampling frequency is doubled due to elevated risk.
-    *   `SHADOW_DEPLOYMENT`: Moderate-High risk; deploy a candidate shadow model.
-    *   `RETRAIN_MODEL`: High risk combined with high explanation drift (EDS).
-    *   `ROLLBACK`: Severe risk; roll back to a previously stable model version.
-*   **Alert Dispatcher**: Generates and logs email/webhook payloads for MLOps and on-call teams.
+# Run all 34 core and research verification tests
+python run_tests.py
+```
 
 ---
 
-## 📂 Implementation & Codebase Layout
+## 🧪 Reproducing Paper Experiments
 
-The project is structured logically into reusable python modules, a REST API server, and a React frontend:
+DriftGuard provides a single-command research replication pipeline:
 
-*   **`driftguard/`** — Core package
-    *   [`__init__.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/__init__.py) — Exports core package versions.
-    *   **`core/`** — Ingestion & Windowing
-        *   [`domain_data.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/core/domain_data.py) — Loads production datasets from `data/<domain>/raw/` for **Finance** (regime shifts, Jane Street/Optiver), **Fraud** (concept shift, IEEE-CIS), **Healthcare** (population shift, MIMIC-IV), and **Transportation** (demand shift, NYC Yellow Taxi). If raw files are missing or malformed, it triggers a visible warning and switches to synthetic fallback. Classifies **Custom** as a sandbox/demo domain (4 drifted features out of 7, 3 stable features).
-        *   [`windowing.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/core/windowing.py) — Manages live stream slide/stride and reference buffers.
-    *   **`drift/`** — Statistical Drift Measures
-        *   [`engine.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/drift/engine.py) — Computes the complete univariate and multivariate drift vectors.
-        *   [`univariate.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/drift/univariate.py) — Kolmogorov-Smirnov test and PSI calculations.
-        *   [`multivariate.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/drift/multivariate.py) — MMD and Wasserstein calculations.
-    *   **`eds/`** — Model Explainability Monitoring
-        *   [`SHAP_tracker.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/eds/SHAP_tracker.py) — Computes the Explanation Drift Score using SHAP.
-    *   **`forecasting/`** — Machine Learning Forecasting Models
-        *   [`models.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/forecasting/models.py) — Sequence models using PyTorch LSTMs or XGBoost.
-        *   [`dataset_builder.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/forecasting/dataset_builder.py) — Converts sliding windows into time-series sequences of features and future targets.
-        *   [`cold_start.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/forecasting/cold_start.py) — Pretrains forecasting models on synthetic scenarios.
-    *   **`pdri/`** — Risk Scoring & Feedback
-        *   [`calculator.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/pdri/calculator.py) — Computes composite PDRI scores and maps them to risk bands (LOW, MEDIUM, HIGH).
-        *   [`weight_calibrator.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/pdri/weight_calibrator.py) — Logistic Regression and XGBoost weight estimators.
-        *   [`feedback_loop.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/pdri/feedback_loop.py) — Manages delayed ground-truth buffers and triggers recalibration.
-    *   **`mitigation/`** — Cost Models & Interventions
-        *   [`cost_model.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/mitigation/cost_model.py) — Contains cost configurations ($C_{alert}, C_{miss}$) for each of the four domains.
-        *   [`engine.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/mitigation/engine.py) — Implements the action selection logic.
-        *   [`alerts.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/mitigation/alerts.py) — Dispatches alerts to MLOps/on-call engineers.
-    *   **`models/`** — Baseline ML Models
-        *   [`baseline_models.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/models/baseline_models.py) — Custom XGBoost/RandomForest classifiers with perturbation-based uncertainty estimation.
-    *   **`streaming/`** — Stream Simulators
-        *   [`kafka_spark_connector.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/streaming/kafka_spark_connector.py) — Emulates Kafka JSON brokers and Spark Structured micro-batches.
-        *   [`pipeline.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/streaming/pipeline.py) — Ties connectors, encoders, estimators, calculators, and mitigation engines into a real-time event pipeline loop.
-    *   **`db/`** — Database Layer
-        *   [`database.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/db/database.py) — Setup of SQLAlchemy sessions.
-        *   [`init_db.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/db/init_db.py) — Connects to Postgres / SQLite and seeds baseline records.
-        *   [`models.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/db/models.py) — Tables: `domain_datasets`, `drift_events`, `pdri_calibration_logs`, `economic_mitigations`, `sla_violations` (SLA latency audits).
-    *   **`api/`** — REST Server
-        *   [`app.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/api/app.py) — FastAPI initialization.
-        *   [`routes.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/api/routes.py) — API routes for status telemetry, manual domain switching, streaming steps, dataset inspection histograms, and benchmarking results.
-    *   **`benchmark/`** — Scientific Validation (RQs)
-        *   [`evaluator.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/benchmark/evaluator.py) — Benchmarks DriftGuard against classical baselines on detection delay (RQ1), PDRI performance (RQ2), EDS early warnings (RQ3), cost savings (RQ4), and runtime latencies.
-        *   [`drift_injectors.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/benchmark/drift_injectors.py) — Gradually interpolates baseline samples to inject synthetic drift.
-        *   [`classical_baselines.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/benchmark/classical_baselines.py) — Standard statistical detectors (KS-only, PSI-only, ADWIN).
-        *   [`tool_baselines.py`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/driftguard/benchmark/tool_baselines.py) — Simulates reactive enterprise tools.
+```bash
+# Execute full paper replication (multi-seed, all RQs, figures, and tables)
+python experiments/run_paper.py --config experiments/configs/paper.yaml
 
-*   **`dashboard/`** — React Frontend Application
-    *   [`package.json`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/dashboard/package.json) — UI dependencies.
-    *   **`src/`** — React code
-        *   [`App.jsx`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/dashboard/src/App.jsx) — Layout, tab switching, and state management.
-        *   [`index.css`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/dashboard/src/index.css) — Custom stylesheet.
-        *   **`services/`**
-            *   [`api.js`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/dashboard/src/services/api.js) — Interface wrapping the fetch API.
-        *   **`components/`**
-            *   [`DomainSelectionHub.jsx`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/dashboard/src/components/DomainSelectionHub.jsx) — Domain switcher card grid.
-            *   [`ControlsPanel.jsx`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/dashboard/src/components/ControlsPanel.jsx) — Controls batch injections and drift severity.
-            *   [`EngineeringDashboard.jsx`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/dashboard/src/components/EngineeringDashboard.jsx) — Technical charts of drift vectors, forecasting probabilities, and confidence intervals.
-            *   [`BusinessDashboard.jsx`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/dashboard/src/components/BusinessDashboard.jsx) — Displays mitigation actions, cost savings, and financial parameters.
-            *   [`DatasetDriftInspector.jsx`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/dashboard/src/components/DatasetDriftInspector.jsx) — Histograms comparing feature distributions in baseline vs. drifted data.
-            *   [`BenchmarkView.jsx`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/dashboard/src/components/BenchmarkView.jsx) — Renders bar charts comparing DriftGuard vs. classical/reactive monitors.
-            *   [`AdminDashboard.jsx`](file:///c:/Users/rithv/Downloads/DRIFTGUARD/dashboard/src/components/AdminDashboard.jsx) — Displays logs, db statistics, and calibration coefficients.
+# Run quick smoke test verification
+python experiments/run_paper.py --smoke
 
-*   **`run_demo.py`** — Starts the FastAPI uvicorn backend on port `8000`.
-*   **`run_tests.py`** — Executes unit and pipeline integration tests.
+# Run specific research question
+python experiments/run_paper.py --rq RQ1
+```
+
+### Automated Artifact Outputs
+- **Figures**: Generated directly in [`figures/generated/`](figures/generated/) (ROC curves, reliability diagrams, delay vs FPR, EDS lead times, cost comparisons).
+- **Tables**: Generated in CSV, LaTeX (`.tex`), and Markdown (`.md`) formats under [`tables/generated/`](tables/generated/).
 
 ---
 
-## 🛠️ Technologies Used
+## 🛡️ Scientific Integrity & Red-Team Audit
 
-| Category | Component / Library | Purpose |
-| :--- | :--- | :--- |
-| **Backend Framework** | FastAPI (uvicorn) | Powers the REST API server and handles live telemetry, data distributions, and configuration endpoints. |
-| **Machine Learning** | PyTorch (`torch`) | Trains and evaluates deep learning forecasting models (LSTMs, TCNs). |
-| **Gradient Boosting** | XGBoost (`xgboost`) | Fits sequence forecasters and calibrations models. |
-| **Statistical Analysis** | SciPy (`scipy`) | Calculates KS-test statistics, Wasserstein distances, and Spearman rank correlations. |
-| **Model Explainability**| SHAP (`shap`) | Tracks feature importance and explanation drift patterns (EDS). |
-| **Data Processing** | Pandas & NumPy | Handles tabular matrices, sliding windows, and dataset generation. |
-| **ORM & Database** | SQLAlchemy & SQLite/Postgres | Manages DB persistence, event audits, calibrations, and tables. |
-| **Frontend Framework** | React.js (Vite) | Renders the dashboard and configuration dashboard. |
-| **Visualizations** | Plotly.js / Chart.js | Renders live time-series charts, histograms, and benchmark comparisons. |
-| **DevOps & Containers**| Docker & Docker Compose | Containerization of the PostgreSQL database, API backend, and dashboard. |
+To guarantee scientific rigor, DriftGuard includes an automated integrity scanner that verifies zero hardcoded metrics, zero synthetic substitution in paper mode, and complete artifact traceability:
+
+```bash
+python experiments/audit_results.py
+```
+
+Output:
+```text
+======================================================================
+ DRIFTGUARD RESEARCH-GRADE INTEGRITY & RED-TEAM AUDIT
+======================================================================
+[PASS] No Hardcoded Publication Claims in Codebase
+[PASS] Raw Artifact: rq1_detection_raw.csv (Valid CSV)
+[PASS] Raw Artifact: rq2_calibration_raw.csv (Valid CSV)
+[PASS] Raw Artifact: rq3_eds_raw.csv (Valid CSV)
+[PASS] Raw Artifact: rq4_economic_raw.csv (Valid CSV)
+[PASS] Raw Artifact: ablation_raw.csv (Valid CSV)
+[PASS] Statistical Artifacts & Hypothesis Tests (2 paired tests recorded)
+[PASS] Publication Figures (All 6 figures verified)
+[PASS] Publication Tables (All 8 tables verified in CSV/LaTeX/MD)
+======================================================================
+ AUDIT RESULT: ALL RESEARCH INTEGRITY CHECKS PASSED (100% READY)
+======================================================================
+```
 
 ---
 
-## 🚀 Execution & Verification Commands
+## 📊 Evaluation & Baselines Supported
 
-To verify that the implementation works correctly:
-1.  **Run the verification tests**:
-    ```powershell
-    python run_tests.py
-    ```
-2.  **Start the backend server**:
-    ```powershell
-    python run_demo.py
-    ```
-3.  **Start the frontend React client**:
-    ```bash
-    cd dashboard
-    npm install
-    npm run dev
-    ```
+| Category | Implementations |
+| :--- | :--- |
+| **Statistical Drift** | Kolmogorov-Smirnov (KS), Population Stability Index (PSI), Maximum Mean Discrepancy (MMD), Wasserstein Distance |
+| **Streaming Baselines** | Adaptive Windowing (ADWIN), Kolmogorov-Smirnov Sliding Window (KSWIN), Page-Hinkley, Drift Detection Method (DDM) |
+| **Tool Baseline Adapters** | Evidently AI, NannyML, Alibi Detect |
+| **Forecaster Architectures** | Logistic Regression, XGBoost, PyTorch LSTM, PyTorch Temporal Convolutional Network (TCN) |
+| **Statistical Testing** | 95% Bootstrap Confidence Intervals, Paired Wilcoxon Signed-Rank Test, Rank-Biserial Effect Size, Holm-Bonferroni FWER Correction |
+
+---
+
+## 📜 License & Citation
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+```bibtex
+@article{darisi2026driftguard,
+  title={DriftGuard: Predictive Multi-View Data Drift Intelligence and Decision-Theoretic Mitigation for Production Machine Learning},
+  author={Darisi, Rithvik},
+  journal={arXiv preprint},
+  year={2026}
+}
+```

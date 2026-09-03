@@ -1,0 +1,24 @@
+\begin{tabular}{llrrr}
+\toprule
+Category & Configuration & Brier Score & ECE & AUROC \\
+\midrule
+component_ablation & FIXED_PDRI & 0.200100 & 0.202500 & 0.854400 \\
+component_ablation & FULL & 0.094700 & 0.202300 & 0.986300 \\
+component_ablation & NO_COST_POLICY & 0.094700 & 0.202300 & 0.986300 \\
+component_ablation & NO_EDS & 0.127000 & 0.249200 & 0.972500 \\
+component_ablation & NO_FEEDBACK & 0.094700 & 0.202300 & 0.986300 \\
+component_ablation & NO_FORECAST & 0.138600 & 0.165100 & 0.925800 \\
+component_ablation & NO_MMD & 0.092200 & 0.201800 & 0.991800 \\
+component_ablation & NO_ONLINE_ADAPTATION & 0.094700 & 0.202300 & 0.986300 \\
+component_ablation & NO_UNCERTAINTY & 0.100300 & 0.189700 & 0.975300 \\
+component_ablation & NO_WASSERSTEIN & 0.092200 & 0.178500 & 0.983500 \\
+horizon_sensitivity & HORIZON_H1 & 0.041100 & 0.088000 & 0.921100 \\
+horizon_sensitivity & HORIZON_H2 & 0.102000 & 0.125000 & 0.943700 \\
+horizon_sensitivity & HORIZON_H4 & 0.076900 & 0.117100 & 0.974900 \\
+horizon_sensitivity & HORIZON_H8 & 0.117000 & 0.111000 & 0.929300 \\
+model_architecture & FORECASTER_LOGISTIC & 0.108900 & 0.280700 & 0.997200 \\
+model_architecture & FORECASTER_LSTM & 0.141400 & 0.242800 & 0.925300 \\
+model_architecture & FORECASTER_TCN & 0.121500 & 0.270700 & 0.979500 \\
+model_architecture & FORECASTER_XGBOOST & 0.037300 & 0.113700 & 0.975000 \\
+\bottomrule
+\end{tabular}

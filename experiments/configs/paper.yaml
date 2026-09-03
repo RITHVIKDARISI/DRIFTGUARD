@@ -1,0 +1,26 @@
+experiment_name: "driftguard_research_grade_paper"
+seeds: [42, 43, 44]
+smoke_seeds: [42]
+results_dir: "results"
+figures_dir: "figures/generated"
+tables_dir: "tables/generated"
+dataset_registry: "experiments/datasets/registry.yaml"
+
+domains:
+  - "Finance"
+  - "Fraud"
+  - "Healthcare"
+  - "Transportation"
+
+rq1_settings:
+  drift_types: ["gradual", "abrupt", "covariate", "concept"]
+  severities: [0.5, 1.0, 1.5]
+
+rq2_settings:
+  models: ["CalibratedPDRI", "Logistic_Baseline", "KS_Only", "PSI_Only", "MMD_Only"]
+
+rq3_settings:
+  scenarios: ["Scenario_A_Covariate", "Scenario_B_Concept", "Scenario_C_Attribution_Shift", "Scenario_D_Stationary"]
+
+rq4_settings:
+  cost_ratios: [5.0, 10.0, 20.0, 50.0]

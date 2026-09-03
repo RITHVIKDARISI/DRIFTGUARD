@@ -1,0 +1,20 @@
+| Category | Configuration | Brier Score | ECE | AUROC |
+| --- | --- | --- | --- | --- |
+| component_ablation | FIXED_PDRI | 0.2001 | 0.2025 | 0.8544 |
+| component_ablation | FULL | 0.0947 | 0.2023 | 0.9863 |
+| component_ablation | NO_COST_POLICY | 0.0947 | 0.2023 | 0.9863 |
+| component_ablation | NO_EDS | 0.127 | 0.2492 | 0.9725 |
+| component_ablation | NO_FEEDBACK | 0.0947 | 0.2023 | 0.9863 |
+| component_ablation | NO_FORECAST | 0.1386 | 0.1651 | 0.9258 |
+| component_ablation | NO_MMD | 0.0922 | 0.2018 | 0.9918 |
+| component_ablation | NO_ONLINE_ADAPTATION | 0.0947 | 0.2023 | 0.9863 |
+| component_ablation | NO_UNCERTAINTY | 0.1003 | 0.1897 | 0.9753 |
+| component_ablation | NO_WASSERSTEIN | 0.0922 | 0.1785 | 0.9835 |
+| horizon_sensitivity | HORIZON_H1 | 0.0411 | 0.088 | 0.9211 |
+| horizon_sensitivity | HORIZON_H2 | 0.102 | 0.125 | 0.9437 |
+| horizon_sensitivity | HORIZON_H4 | 0.0769 | 0.1171 | 0.9749 |
+| horizon_sensitivity | HORIZON_H8 | 0.117 | 0.111 | 0.9293 |
+| model_architecture | FORECASTER_LOGISTIC | 0.1089 | 0.2807 | 0.9972 |
+| model_architecture | FORECASTER_LSTM | 0.1414 | 0.2428 | 0.9253 |
+| model_architecture | FORECASTER_TCN | 0.1215 | 0.2707 | 0.9795 |
+| model_architecture | FORECASTER_XGBOOST | 0.0373 | 0.1137 | 0.975 |
