@@ -1,0 +1,54 @@
+datasets:
+  transportation_nyc_taxi:
+    domain: "Transportation"
+    source: "NYC TLC Yellow Taxi 2023"
+    license: "Open NYC Government Data (Public Domain)"
+    baseline_path: "data/transportation_baseline.csv"
+    drifted_path: "data/transportation_drifted.csv"
+    temporal_column: "pickup_time"
+    features: ["trip_distance", "fare_amount", "passenger_count", "pickup_hour", "trip_duration_min", "tip_amount"]
+    target: "target"
+    task_type: "classification"
+    split_strategy: "chronological"
+    train_pct: 0.50
+    val_pct: 0.20
+    test_pct: 0.30
+
+  fraud_detection_benchmark:
+    domain: "Fraud"
+    source: "Synthesized financial transaction security stream"
+    license: "Research License"
+    temporal_column: "timestamp"
+    features: ["transaction_amount", "account_age_days", "velocity_1h", "foreign_ip", "card_risk_score"]
+    target: "target"
+    task_type: "classification"
+    split_strategy: "chronological"
+    train_pct: 0.50
+    val_pct: 0.20
+    test_pct: 0.30
+
+  finance_market_regime:
+    domain: "Finance"
+    source: "Multi-asset volatility and volume regime stream"
+    license: "Research License"
+    temporal_column: "timestamp"
+    features: ["realized_volatility", "order_book_imbalance", "bid_ask_spread", "momentum_15m", "market_return"]
+    target: "target"
+    task_type: "classification"
+    split_strategy: "chronological"
+    train_pct: 0.50
+    val_pct: 0.20
+    test_pct: 0.30
+
+  healthcare_clinical_risk:
+    domain: "Healthcare"
+    source: "Clinical triage and patient vitals telemetry"
+    license: "Research De-identified Schema"
+    temporal_column: "timestamp"
+    features: ["systolic_bp", "heart_rate", "oxygen_saturation", "creatinine_level", "age", "bmi"]
+    target: "target"
+    task_type: "classification"
+    split_strategy: "chronological"
+    train_pct: 0.50
+    val_pct: 0.20
+    test_pct: 0.30

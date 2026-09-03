@@ -1,0 +1,9 @@
+seed,scenario,eds_alert_step,statistical_alert_step,eds_delay,stat_delay,eds_lead_time_samples,final_eds_score,rank_correlation
+42,Scenario_A_Covariate,150,450.0,0,50,50,0.4,0.8
+42,Scenario_B_Concept,150,,0,600,600,0.2579,1.0
+42,Scenario_C_Attribution_Shift,150,,0,600,600,0.1789,1.0
+42,Scenario_D_Stationary,150,,0,600,600,0.322,0.8
+43,Scenario_A_Covariate,150,450.0,0,50,50,0.2486,1.0
+43,Scenario_B_Concept,150,,0,600,600,0.233,1.0
+43,Scenario_C_Attribution_Shift,150,,0,600,600,0.2916,0.8
+43,Scenario_D_Stationary,190,,0,600,600,0.1909,1.0

@@ -1,0 +1,149 @@
+{
+  "evaluation_timestamp": 1788453693.6971729,
+  "total_elapsed_seconds": 78.18,
+  "seeds_evaluated": [
+    42,
+    43
+  ],
+  "rq1_detection_delay_statistics": {
+    "DriftGuard_Forecaster": {
+      "mean": 375.8333,
+      "median": 440.0,
+      "std": 228.7678,
+      "ci_lower": 282.901,
+      "ci_upper": 463.1354
+    },
+    "ADWIN": {
+      "mean": 600.0,
+      "median": 600.0,
+      "std": 0.0,
+      "ci_lower": 600.0,
+      "ci_upper": 600.0
+    },
+    "KSWIN": {
+      "mean": 600.0,
+      "median": 600.0,
+      "std": 0.0,
+      "ci_lower": 600.0,
+      "ci_upper": 600.0
+    },
+    "KS_Only": {
+      "mean": 126.4583,
+      "median": 35.0,
+      "std": 177.8604,
+      "ci_lower": 63.1198,
+      "ci_upper": 198.974
+    },
+    "PSI_Only": {
+      "mean": 156.4583,
+      "median": 95.0,
+      "std": 188.8699,
+      "ci_lower": 83.5313,
+      "ci_upper": 236.2708
+    }
+  },
+  "rq2_calibration_statistics": {
+    "CalibratedPDRI": {
+      "brier": {
+        "mean": 0.2713,
+        "median": 0.265,
+        "std": 0.0503,
+        "ci_lower": 0.2391,
+        "ci_upper": 0.3075
+      },
+      "auc": {
+        "mean": 0.4528,
+        "median": 0.5397,
+        "std": 0.3463,
+        "ci_lower": 0.2121,
+        "ci_upper": 0.6853
+      }
+    },
+    "Logistic_Baseline": {
+      "brier": {
+        "mean": 0.2529,
+        "median": 0.2534,
+        "std": 0.0077,
+        "ci_lower": 0.2471,
+        "ci_upper": 0.2577
+      },
+      "auc": {
+        "mean": 0.3491,
+        "median": 0.3316,
+        "std": 0.2959,
+        "ci_lower": 0.1572,
+        "ci_upper": 0.5669
+      }
+    },
+    "KS_Only": {
+      "brier": {
+        "mean": 0.2742,
+        "median": 0.2602,
+        "std": 0.0298,
+        "ci_lower": 0.2558,
+        "ci_upper": 0.2963
+      },
+      "auc": {
+        "mean": 0.3529,
+        "median": 0.3281,
+        "std": 0.1098,
+        "ci_lower": 0.278,
+        "ci_upper": 0.4337
+      }
+    },
+    "PSI_Only": {
+      "brier": {
+        "mean": 0.4455,
+        "median": 0.4688,
+        "std": 0.0849,
+        "ci_lower": 0.3832,
+        "ci_upper": 0.4923
+      },
+      "auc": {
+        "mean": 0.3828,
+        "median": 0.5,
+        "std": 0.203,
+        "ci_lower": 0.207,
+        "ci_upper": 0.5
+      }
+    },
+    "MMD_Only": {
+      "brier": {
+        "mean": 0.3333,
+        "median": 0.2862,
+        "std": 0.097,
+        "ci_lower": 0.2745,
+        "ci_upper": 0.4138
+      },
+      "auc": {
+        "mean": 0.3892,
+        "median": 0.4249,
+        "std": 0.1296,
+        "ci_lower": 0.2984,
+        "ci_upper": 0.4744
+      }
+    }
+  },
+  "hypothesis_tests": [
+    {
+      "stat": 8.0,
+      "p_value": 0.179688,
+      "effect_size_r": 0.75,
+      "significant_at_05": false,
+      "comparison": "CalibratedPDRI vs PSI_Only (AUC)",
+      "holm_rank": 1,
+      "adjusted_alpha_threshold": 0.025,
+      "holm_significant": false
+    },
+    {
+      "stat": 12.0,
+      "p_value": 0.4375,
+      "effect_size_r": 0.25,
+      "significant_at_05": false,
+      "comparison": "CalibratedPDRI vs KS_Only (AUC)",
+      "holm_rank": 2,
+      "adjusted_alpha_threshold": 0.05,
+      "holm_significant": false
+    }
+  ]
+}

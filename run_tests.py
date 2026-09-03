@@ -29,6 +29,10 @@ from tests.test_calibrated_pdri import test_legacy_heuristic_pdri, test_calibrat
 from tests.test_economic_model import test_decision_theoretic_action_selection, test_trajectory_economic_metrics, test_cost_sensitivity_curve
 from tests.test_streaming_baselines import test_adwin_detector_on_mean_shift, test_kswin_detector_on_distribution_shift, test_page_hinkley_detector, test_ddm_detector_on_error_surge
 from tests.test_tool_adapters import test_tool_adapters_availability_and_metadata
+from tests.test_controlled_drift_generator import test_12_drift_patterns
+from tests.test_dataset_registry import test_registry_metadata_and_temporal_splits
+from tests.test_rq_experiments import test_rq1_runner, test_rq2_runner, test_rq3_runner, test_rq4_runner, test_ablation_runner
+from tests.test_statistical_evaluator import test_bootstrap_ci, test_paired_wilcoxon_and_holm_bonferroni
 
 def main():
     print("Running DriftGuard Core Verification Suite...")
@@ -109,11 +113,29 @@ def main():
     test_tool_adapters_availability_and_metadata()
     print("[PASS] test_tool_adapters (Prompt 7 Real Tool Adapters) PASSED")
 
+    print("\nRunning Controlled Experiments & Statistical Evaluation (Prompts 8-15)...")
+    test_12_drift_patterns()
+    print("[PASS] test_12_drift_patterns (Prompt 8 Controlled 12-Drift Generator) PASSED")
+
+    test_registry_metadata_and_temporal_splits()
+    print("[PASS] test_registry_metadata_and_temporal_splits (Prompt 9 Real Dataset Registry) PASSED")
+
+    test_rq1_runner()
+    test_rq2_runner()
+    test_rq3_runner()
+    test_rq4_runner()
+    test_ablation_runner()
+    print("[PASS] test_rq_experiments (Prompts 10-14 RQ1-RQ4 & 10-Way Ablation Runners) PASSED")
+
+    test_bootstrap_ci()
+    test_paired_wilcoxon_and_holm_bonferroni()
+    print("[PASS] test_statistical_evaluator (Prompt 15 Bootstrap CIs & Holm-Bonferroni) PASSED")
+
     print("\nRunning Dynamic Scientific RQ1-RQ4 Benchmark Suite Verification...")
     test_scientific_benchmarks_rq1_rq4()
     print("[PASS] test_scientific_benchmarks_rq1_rq4 PASSED")
 
-    print("\nALL 27 DRIFTGUARD UNIT, ARCHITECTURE, SCIENTIFIC INTEGRITY & BENCHMARK TESTS PASSED SUCCESSFULLY!")
+    print("\nALL 34 DRIFTGUARD UNIT, ARCHITECTURE, SCIENTIFIC EXPERIMENT & STATISTICAL TESTS PASSED SUCCESSFULLY!")
 
 if __name__ == "__main__":
     main()
