@@ -1,0 +1,3 @@
+# Checksums in the research manifest refer to exact input bytes.
+revision/data/*.csv -text
+results/raw/*.csv -text

@@ -1,4 +1,6 @@
-# Experimental Results
+# Archived experimental results
+
+The revised conference results, per-decision predictions and reproduction commands are in [revision/README.md](revision/README.md). This file describes the earlier evaluation.
 
 This document aggregates the full experimental results, including data characteristics, detector comparisons, calibration metrics, EDS evaluations, and cost savings.
 

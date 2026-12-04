@@ -1,0 +1,153 @@
+{
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "study": "Revised non-overlapping next-block protocol",
+  "project_base": "de216bf6e23cd88ca6844ecc99c2de39a0cd2b18",
+  "stream_repository": "https://github.com/scikit-multiflow/streaming-datasets",
+  "stream_commit": "f1eb9f068c3450233721c3beac6fb0e880e9e7d7",
+  "public_files": [
+    {
+      "filename": "elec.csv",
+      "sha256": "cdf901433885f29eca6911f70c0eeafb50d90596c879c30c5b99f5a2e8e734ff",
+      "rows": 45312
+    },
+    {
+      "filename": "weather.csv",
+      "sha256": "3c38f05bdc5c4cb115f122414c66976e3662c875d96d7199d9e47fc46aff150e",
+      "rows": 18159
+    }
+  ],
+  "synthetic_seeds": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "pilot_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "window_stride_and_horizon_samples": [
+    32,
+    32,
+    32
+  ],
+  "label_delay_blocks": 1,
+  "degradation_f1_drop": 0.08,
+  "calibration_bins": 10,
+  "bootstrap_seed": 771,
+  "bootstrap_replicates": 5000,
+  "historical_artifact_commit": "3f72aad6038fd356d829f0d9db1a93f8b7e733a4",
+  "historical_manifest_head": "10e3761e068e19e6e49306217df122bc2a5a19c1",
+  "historical_csv_sha256": {
+    "ablation_raw.csv": "b28b2a8d7da59f366a4184bceb1ebee4bd7bf4f3356f2374c339dc4b7821366a",
+    "multiview_fusion_raw.csv": "752d9fc4940891296570a2ae28ab7d39d11b1e8f7fec23e68ab127db3a8dbe3f",
+    "rq1_detection_raw.csv": "4564d4e3d969ac92169c7024a491387a13b5958b00b15d74732170af04771e6c",
+    "rq2_calibration_raw.csv": "0e5db36230d0a82912ed4525d9a113087bd90c5e1ee6da6989d983a3ee4f67b3",
+    "rq3_eds_raw.csv": "1a433703f6543e55459540902fb4a03a1b2fb1f6b77f27de3b72954fb5623d88",
+    "rq4_economic_raw.csv": "87a0dc3097b86d56bf3f4a51b894010a46ae9a0c7308a3b8d949700b6264b299"
+  },
+  "historical_recorded_call_parameters": {
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "results_dir": "results"
+  },
+  "historical_discrepancy": "The manifest HEAD precedes the committed experimental correction. The old HEAD used a KS-derived RQ2 target. It cannot reproduce the reported future-F1 protocol. Frozen raw CSVs match the 3f72aad snapshot aside from line endings.",
+  "review_experiments": {
+    "stage_order": [
+      "Distribution",
+      "PlusUncertainty",
+      "PlusTemporal",
+      "PlusExplanation"
+    ],
+    "error_detectors": [
+      "DDM",
+      "Page-Hinkley"
+    ],
+    "calibrators": [
+      "none",
+      "sigmoid",
+      "isotonic",
+      "temperature",
+      "guarded sigmoid",
+      "online residual correction"
+    ],
+    "f1_tolerances": [
+      0.04,
+      0.08,
+      0.12
+    ],
+    "horizons_blocks": [
+      1,
+      2,
+      4
+    ],
+    "direct_cost": [
+      0.1,
+      0.3,
+      0.6
+    ],
+    "miss_loss": [
+      0.5,
+      1,
+      2
+    ],
+    "residual_loss": [
+      0.05,
+      0.3,
+      0.6
+    ],
+    "holm_family": "three nested Brier contrasts across twenty paired seeds"
+  },
+  "historical_taxi_fixture": {
+    "source_file": "data/transportation/raw/yellow_tripdata_2023-01.parquet",
+    "source_sha256": "32df6f67578fa86c484a6b5ef23a5281992ff085521082340b0f9e5889e9a572",
+    "fixture_sha256": "0e7570f60eca25ae89fc0bdb728d74c96fabbe4ffc6d232a7c2023c5ecece1b9",
+    "rows": 1500,
+    "definition": "First 500, last 1000 rows with nonmissing fare and trip distance; seven required source columns.",
+    "reader": "hyparquet git 39f6dc1f407593e366663381d73b49a3fbe954de"
+  }
+}

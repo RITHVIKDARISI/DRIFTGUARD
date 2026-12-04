@@ -1,0 +1,10 @@
+domain,seed,fit_pos,fit_n,validation_pos,validation_n,test_pos,test_n,fallback_active,fallback_mean,fallback_brier
+Fraud,1,0,16,0,8,0,32,True,1.0,1.0
+Fraud,2,0,16,0,8,0,32,True,1.0,1.0
+Fraud,3,0,16,0,8,0,32,True,1.0,1.0
+Healthcare,1,0,16,0,8,0,32,True,0.7225893952804266,0.5237160989070814
+Healthcare,2,0,16,0,8,0,32,True,0.8139084227569642,0.6680830204329936
+Healthcare,3,0,16,0,8,0,32,True,0.8193414022891601,0.6734611951494465
+Transportation,1,16,16,8,8,32,32,True,1.0,0.0
+Transportation,2,16,16,8,8,32,32,True,1.0,0.0
+Transportation,3,16,16,8,8,32,32,True,1.0,0.0

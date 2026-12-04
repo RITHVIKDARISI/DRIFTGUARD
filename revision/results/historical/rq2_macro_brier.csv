@@ -1,0 +1,7 @@
+model,brier_score
+CalibratedPDRI,0.7270833333333333
+Logistic_Regression,0.7123333333333334
+Single_Metric_KS,0.552775
+Single_Metric_MMD,0.4878166666666666
+Single_Metric_PSI,0.8958333333333334
+XGBoost,0.7172833333333334

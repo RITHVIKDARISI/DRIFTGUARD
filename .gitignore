@@ -68,3 +68,9 @@ dashboard/.vite/
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# LaTeX build intermediates
+*.aux
+*.out
+*.toc
+*.synctex.gz

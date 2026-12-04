@@ -1,0 +1,4 @@
+domain,seed,fit_pos,fit_n,validation_pos,validation_n,test_pos,test_n,fallback_active,fallback_mean,fallback_brier
+Transportation,1,0,16,0,8,0,32,True,0.5501519845566176,0.30756063358234054
+Transportation,2,0,16,0,8,0,32,True,0.5501519845566176,0.30756063358234054
+Transportation,3,0,16,0,8,0,32,True,0.5501519845566176,0.30756063358234054
