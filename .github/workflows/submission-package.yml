@@ -1,0 +1,74 @@
+name: DriftGuard submission package
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'revision/paper/DriftGuard_Budget.tex'
+      - 'revision/submission_tables.py'
+      - '.github/workflows/submission-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: driftguard-submission-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: driftguard-budget-evidence
+          run-id: 48750869021
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: revision/results/budget_revision
+      - uses: actions/download-artifact@v4
+        with:
+          name: driftguard-incremental-evidence
+          run-id: 48786604349
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: revision/results/incremental_revision
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.2.3 numpy==2.3.5
+      - run: python revision/submission_tables.py
+      - name: Compile and audit both versions
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-recommended poppler-utils
+          mkdir -p submission
+          cd revision/paper
+          for version in Blind Named; do
+            if [ "$version" = Named ]; then
+              printf '%s\n' '\def\namedversion{1}' '\input{DriftGuard_Budget.tex}' > "DriftGuard_Budget_Named.tex"
+              src=DriftGuard_Budget_Named.tex
+            else
+              src=DriftGuard_Budget.tex
+            fi
+            job=DriftGuard_Budget_$version
+            pdflatex -interaction=nonstopmode -halt-on-error -jobname="$job" "$src"
+            pdflatex -interaction=nonstopmode -halt-on-error -jobname="$job" "$src"
+            if grep -E 'undefined references|Citation .* undefined|Reference .* undefined|Overfull \\hbox' "$job.log"; then
+              echo "Unresolved reference or overfull line in $job"; exit 1
+            fi
+            cp "$job.pdf" "$job.log" ../../submission/
+            pdftotext -layout "$job.pdf" "../../submission/$job.txt"
+            pdfinfo "$job.pdf" > "../../submission/$job-info.txt"
+            pdftoppm -r 110 -png "$job.pdf" "../../submission/$job-page"
+          done
+          grep -q 'Rithvik Darisi' ../../submission/DriftGuard_Budget_Named.txt
+          grep -q 'Syed Haseena' ../../submission/DriftGuard_Budget_Named.txt
+          if grep -Ei 'Rithvik Darisi|Syed Haseena|vitstudent' ../../submission/DriftGuard_Budget_Blind.txt; then exit 1; fi
+          cp ../results/incremental_revision/primary_incremental.tex ../../submission/
+          cp DriftGuard_Budget.tex ../../submission/
+          printf '%s\n' 'Budget evidence: run 48750869021' 'Incremental evidence: run 48786604349' > ../../submission/EVIDENCE.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: driftguard-submission-package
+          path: submission/
+          if-no-files-found: warn
