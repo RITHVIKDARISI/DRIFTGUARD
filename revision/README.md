@@ -185,3 +185,23 @@ updated workflow must complete before its numerical results or generated PDF
 are considered verified. The artifact records per-origin exact-budget flags,
 anchor counts, offline benefit-training time, and policy selection. See the
 manuscript for the remaining limitations.
+
+
+## Submission package (deadline 12 December 2026)
+
+The verified historical budget and incremental artifacts are pinned to Actions
+runs [48750869021](https://github.com/RITHVIKDARISI/DRIFTGUARD/actions/runs/48750869021)
+and [48786604349](https://github.com/RITHVIKDARISI/DRIFTGUARD/actions/runs/48786604349).
+The separate submission-package workflow downloads both, regenerates the incremental
+table and cross-checks the Periodic control's error and update counts across runs.
+It compiles and audits named and blind PDFs and renders each page for inspection.
+Use the artifact from a successful [submission-package workflow](https://github.com/RITHVIKDARISI/DRIFTGUARD/actions/workflows/submission-package.yml),
+not the historical PDF in this folder. These artifacts are subject to GitHub
+retention; keep a durable local copy for submission. The named version uses
+Rithvik Darisi (corresponding author) and Syed Haseena; confirm the author
+metadata, target venue's format/page limits and anonymity requirements.
+
+The new evidence does not establish a uniformly superior adaptive algorithm.
+Frame the paper as an exploratory empirical evaluation of forecast quality
+and adaptation utility; independent confirmation and complete monitoring
+overhead remain limitations. No venue submission has been made.
