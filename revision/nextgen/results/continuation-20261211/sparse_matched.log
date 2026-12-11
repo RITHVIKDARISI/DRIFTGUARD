@@ -1,0 +1,64 @@
+{
+  "scope": "exploratory: previously exposed chronological histories; equal SGD step size; proxy cost not measured parity",
+  "selection": [
+    {
+      "fraction": 0.025,
+      "eta": 0.025,
+      "train_rows": 738,
+      "calibration_rows": 265,
+      "validation_rates": {
+        "sgd": 0.21830357142857143,
+        "sparse": 0.21693295739348373,
+        "periodic_override": 0.21693295739348373
+      },
+      "validation_relative_by_domain": {
+        "BikeSharing": 0.0,
+        "Electricity": 0.018115942028985508,
+        "Weather": 0.0,
+        "Occupancy": 0.0
+      },
+      "sparse_passes_gate": false,
+      "selected": {
+        "sgd": "Spec(interval=8, threshold=0.02, eta=0.025, alpha=10.0, lower=False)",
+        "sparse": "Spec(interval=4, threshold=0.0, eta=0.025, alpha=10.0, lower=False)",
+        "periodic_override": "Spec(interval=32, threshold=0.0, eta=0.025, alpha=10.0, lower=False)"
+      }
+    },
+    {
+      "fraction": 0.125,
+      "eta": 0.025,
+      "train_rows": 738,
+      "calibration_rows": 265,
+      "validation_rates": {
+        "sgd": 0.21830357142857143,
+        "sparse": 0.2175497337092732,
+        "periodic_override": 0.21700148809523812
+      },
+      "validation_relative_by_domain": {
+        "BikeSharing": 0.0,
+        "Electricity": 0.009963768115942028,
+        "Weather": 0.0,
+        "Occupancy": 0.0
+      },
+      "sparse_passes_gate": false,
+      "selected": {
+        "sgd": "Spec(interval=8, threshold=0.02, eta=0.025, alpha=10.0, lower=False)",
+        "sparse": "Spec(interval=16, threshold=0.0, eta=0.025, alpha=10.0, lower=False)",
+        "periodic_override": "Spec(interval=32, threshold=0.0, eta=0.025, alpha=10.0, lower=False)"
+      }
+    }
+  ],
+  "validation": 360,
+  "evaluation": 24,
+  "cap_violations": 0,
+  "means": {
+    "periodic_override": -0.007541478717437224,
+    "sgd": 0.0,
+    "sparse": -0.02195317985475986
+  },
+  "worst": {
+    "periodic_override": -0.0984251968503937,
+    "sgd": 0.0,
+    "sparse": -0.1062992125984252
+  }
+}

@@ -53,3 +53,7 @@ See [E02 report](nextgen/E02_PHASE_A_COMPLETE.md) and [exact replay checks](next
 ## Next-generation four-stream E03/E05 exploratory pilot
 
 125592 offline rows; 48+72 causal checks; 184 validation/72 evaluation trajectories; zero declared charge-cap violations. All learned controllers lose on mean error reduction: fallback -1.81%, LCB -7.56%, point -9.51%. Not full compute parity or confirmation. See [E03/E05 report](nextgen/E03_E05_MULTISTREAM.md), [method](nextgen/method_spec.md), [literature](nextgen/literature_matrix.md) and versioned result tables. No workflow triggered or submission.
+
+## Baseline-reserved sparse and DWM-cap continuation
+
+See [continuation evidence](nextgen/CONTINUATION_EVIDENCE.md). Matched sparse controller -2.1953% average reduction vs tuned SGD, both validation gates fail; DWM-cap ties at higher work. 25 local tests, 384 exact same-machine non-timing trajectory matches and 80 isolated timing runs. No protocol lock, independent confirmation or full measured-cost guarantee. Prior results and manuscript unchanged.

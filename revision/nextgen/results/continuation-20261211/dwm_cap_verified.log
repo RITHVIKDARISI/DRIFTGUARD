@@ -1,0 +1,100 @@
+{
+  "scope": "DWM-inspired delayed block adaptation; original paper not reproduced; previously inspected real histories; conservative declared proxy",
+  "selected": [
+    {
+      "fraction": 0.025,
+      "policy": "Policy(beta=0.1, theta=0.1, period=16, max_experts=2, eta=0.025)"
+    },
+    {
+      "fraction": 0.125,
+      "policy": "Policy(beta=0.1, theta=0.1, period=16, max_experts=2, eta=0.025)"
+    }
+  ],
+  "validation": 96,
+  "evaluation": 16,
+  "causal_checks": 8,
+  "cap_violations": 0,
+  "mean_relative": 0.0,
+  "paired": [
+    {
+      "domain": "BikeSharing",
+      "fraction": 0.025,
+      "dwm": 537,
+      "sgd": 537,
+      "relative": 0.0,
+      "dwm_charge": 249504,
+      "sgd_charge": 158976,
+      "added": 0
+    },
+    {
+      "domain": "BikeSharing",
+      "fraction": 0.125,
+      "dwm": 537,
+      "sgd": 537,
+      "relative": 0.0,
+      "dwm_charge": 249504,
+      "sgd_charge": 158976,
+      "added": 0
+    },
+    {
+      "domain": "Electricity",
+      "fraction": 0.025,
+      "dwm": 2079,
+      "sgd": 2079,
+      "relative": 0.0,
+      "dwm_charge": 364800,
+      "sgd_charge": 192000,
+      "added": 0
+    },
+    {
+      "domain": "Electricity",
+      "fraction": 0.125,
+      "dwm": 2079,
+      "sgd": 2079,
+      "relative": 0.0,
+      "dwm_charge": 364800,
+      "sgd_charge": 192000,
+      "added": 0
+    },
+    {
+      "domain": "Occupancy",
+      "fraction": 0.025,
+      "dwm": 254,
+      "sgd": 254,
+      "relative": 0.0,
+      "dwm_charge": 174720,
+      "sgd_charge": 96768,
+      "added": 0
+    },
+    {
+      "domain": "Occupancy",
+      "fraction": 0.125,
+      "dwm": 254,
+      "sgd": 254,
+      "relative": 0.0,
+      "dwm_charge": 174720,
+      "sgd_charge": 96768,
+      "added": 0
+    },
+    {
+      "domain": "Weather",
+      "fraction": 0.025,
+      "dwm": 757,
+      "sgd": 757,
+      "relative": 0.0,
+      "dwm_charge": 205056,
+      "sgd_charge": 124416,
+      "added": 0
+    },
+    {
+      "domain": "Weather",
+      "fraction": 0.125,
+      "dwm": 757,
+      "sgd": 757,
+      "relative": 0.0,
+      "dwm_charge": 205056,
+      "sgd_charge": 124416,
+      "added": 0
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "scope": "separate fresh Python processes, same machine/input, not independent external reproduction",
+  "trajectories": 384,
+  "non_timing_columns": [
+    "stage",
+    "domain",
+    "fraction",
+    "method",
+    "spec",
+    "eta",
+    "errors",
+    "records",
+    "f1",
+    "charged",
+    "capacity",
+    "monitor_charge",
+    "adapt_charge",
+    "setup_charge",
+    "fulls",
+    "sgds"
+  ],
+  "exact_non_timing_match": true,
+  "exact_paired_csv_match": true,
+  "exact_summary_json_match": true,
+  "paired_sha256": "7d66040dfd38afbbc0d455fa1ff9beba1b4ce4f15cb185b374a3b3983ec459dd"
+}

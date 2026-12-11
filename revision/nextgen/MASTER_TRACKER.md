@@ -6,16 +6,16 @@ Authoritative plan: [DriftGuard_Top_Conference_Master_Revision_Plan.md](DriftGua
 |---|---|---|
 | A | Complete (historical scope) | Five archives verified; 472630 rows audited; all four exact historical candidate replays: 3760 blocks, zero mismatches, 2768 candidate-horizon rows. Age/support/delay figures and validation-transfer diagnostics complete. See E02_PHASE_A_COMPLETE.md. |
 | B | In progress | Formal estimand, scoped propositions, pilot charges/hypotheses, 15-source differential matrix. Full-text method/novelty and faithful comparator audit open. |
-| C | Expanded implementation tested | Per-record variable/missing feedback, nonlinear quadratic learner, token bucket, DDM-style and RCCDA-cap; 17 unit tests and 32 RCCDA-cap causal checks. Full cost/deadline/failure audit open. |
-| D | In progress (larger development evidence) | E04 full 240 histories, 80 evaluation seeds; point +3.918% vs CUSUM but higher work. E06–E08 18-condition sweep, 1088 evaluation trajectories; nominal SGD stronger; RCCDA-cap tested, original comparator audit remains. |
+| C | Expanded implementation tested | Per-record feedback, token bucket, nonlinear learner, sparse baseline-reserved controller, DDM/RCCDA/DWM-cap; 25 unit tests, 32 RCCDA-cap and 8 DWM-cap causal checks. Full actual cost/deadline/failure audit open. |
+| D | In progress; efficacy not established | E04 full 240 histories, E06–E08 1088 evaluation trajectories. Matched sparse vs SGD: -2.1953% mean, fails both validation gates. DWM-cap ties SGD at higher charges; official ARF and original comparator reproduction open. |
 | E | Blocked | Freeze primary algorithm, comparator search, resource cap, data/seeds, outcomes, margins and analysis before any confirmation; never reuse prior locked Bike test. |
-| F | Blocked | One-shot independent confirmation not started; 80 isolated development timing runs completed, full timing gates remain. |
+| F | Blocked | No confirmation; previous 80 and new 80 isolated development timing runs, actual full resource accounting pending. |
 | G | Not started for nextgen | Historical 11-page PDFs exist; new claims and tables require new verified evidence and visual check. |
 | H | Blocked | Clean-machine independent reproduction, venue-specific rules, author approvals; no submission. |
 
 P0: archive and current SHA checked; timestamp reconciled; historical diagnostics complete. Every remaining P0/P1/P2 checkbox in section 9 of the plan stays open until independently supported. G5 previously failed; no superiority claim. E00 reconstructs saved ledgers but does not reproduce training. E02 historical diagnosis complete across all four known histories; new development comparisons remain pending. E01/E03–E11 pending for the nextgen protocol.
 
-Next executable work: Phase B, complete literature/method spec before implementing the new controller. Use all four verified historical streams for development; no fresh holdout exposure. For each new phase record files, commands, outputs, tests and decision; no automatic submission.
+Next executable work: resolve comparator fidelity/dependencies, improve scientific effectiveness on development-only data with practical benefit/downside gates, audit full resource accounting. No fresh holdout exposure until protocol lock. For each new phase record files, commands, outputs, tests and decision; no automatic submission.
 
 ## Immediate local continuation: exploratory E03 pilot and preliminary primitives
 
@@ -36,3 +36,7 @@ See [E04_CONTROLLED_DRIFT.md](E04_CONTROLLED_DRIFT.md). Full 240-history run tim
 ## Implementation continuation
 
 See [IMPLEMENTATION_EVIDENCE.md](IMPLEMENTATION_EVIDENCE.md) and results/implementation-20261211/. Six new Python files, 17 unit tests, completed 240-history E04, 18-condition stress, RCCDA-cap and 80 timing runs. All prior results retained; no algorithm superiority, actual compute parity or confirmation claim. Manuscript intentionally unchanged. Next: resolve strong comparator and real-world effectiveness, then review lock gates. No workflow dispatched.
+
+## Sparse controller and DWM-cap continuation
+
+See [CONTINUATION_EVIDENCE.md](CONTINUATION_EVIDENCE.md), results/continuation-20261211/. 25 tests pass, 384 matched-study records reproduced exactly excluding timing, 112 DWM study trajectories, 80 timing runs. Matched sparse -2.1953% relative error reduction; both practical validation gates reject it. Sparse median monitoring overhead 6.02% relative to SGD, median replay overhead 9.31%. DWM-cap ties SGD at higher proxy charge. River dependency unavailable because DNS/package access fails. No new holdout, workflow, paper change or protocol freeze; gates G2/G4/G5/G6/G7/G8/G10 remain open.
