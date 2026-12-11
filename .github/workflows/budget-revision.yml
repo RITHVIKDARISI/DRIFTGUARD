@@ -5,6 +5,8 @@ on:
     paths:
       - 'revision/budget_retrain.py'
       - 'revision/budget_report.py'
+      - 'revision/occupancy_stream.py'
+      - 'revision/paper/DriftGuard_Budget.tex'
       - '.github/workflows/budget-revision.yml'
   workflow_dispatch:
 permissions:
@@ -26,6 +28,14 @@ jobs:
       - run: python revision/budget_retrain.py --self-test
       - run: python revision/budget_retrain.py
       - run: python revision/budget_report.py
+      - name: Compile anonymous research draft
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-recommended
+          cd revision/paper
+          pdflatex -halt-on-error DriftGuard_Budget.tex
+          pdflatex -halt-on-error DriftGuard_Budget.tex
+          cp DriftGuard_Budget.pdf ../results/budget_revision/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
