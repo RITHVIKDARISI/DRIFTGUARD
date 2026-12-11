@@ -1,0 +1,122 @@
+{
+  "controlled_drift_parallel.py": {
+    "sha256": "51e201e7b56ebf39e51ca8b44b45cedc16fe472ddfea62952686b1d279a7bbe2",
+    "size": 3724
+  },
+  "replay_v2.py": {
+    "sha256": "15a21b5cf16ba708b7bef8e6d5ab62f213556a76c7ab8bd877974b1e7aa2f168",
+    "size": 12943
+  },
+  "test_replay_v2.py": {
+    "sha256": "ea454f1b7885ae41c58fe416693910960a42ef1c3aa6a1fe39cb47fc6a8a6688",
+    "size": 3418
+  },
+  "stress_v2.py": {
+    "sha256": "ab8f2edfbf1fb56f22d9c04c4271961299a1e3fb63a38cef68896af40d9171b3",
+    "size": 5199
+  },
+  "rccda_cap_study.py": {
+    "sha256": "db6b9812fd2c5b80ba975d53e9911de70eebb1120b49d1f98e9446e397c0d537",
+    "size": 2556
+  },
+  "timing_v2.py": {
+    "sha256": "d925db14dbb91838743dda9c3ab5ff2a1059a8dee6c885bb6daf0f094ddb53e7",
+    "size": 3843
+  },
+  "replay_v2_tests.log": {
+    "sha256": "d4429bd024affc5e4959838575903e785eb62173135260c8e8b49a409e60310c",
+    "size": 1501
+  },
+  "synthetic_full_parallel.log": {
+    "sha256": "32ea09a5975f9dd0033b9a641edff71195b25c9fe0d291181853735751ad3c8b",
+    "size": 2159
+  },
+  "stress_v2.log": {
+    "sha256": "0355bc0cfe535a0419a42f3ddd2785ce0ef9b7a68cc2b31bbd78fd25151b6805",
+    "size": 8389
+  },
+  "rccda_cap.log": {
+    "sha256": "63030b42d690362dddb84491efec98d95c0e296a1e93318e068d9eb714b5154e",
+    "size": 1372
+  },
+  "timing_v2.log": {
+    "sha256": "f089b7c84f2e2b3cfc151abb2024a93a044e48e545075e4c7a93695c6a8e7675",
+    "size": 843
+  },
+  "synthetic_full_parallel/benefit_by_seed.csv": {
+    "sha256": "1a556d35010d8c0530bfee6532727782af5506e68f31d6c2be24d1721c4a2fdb",
+    "size": 14626
+  },
+  "synthetic_full_parallel/evaluation.csv": {
+    "sha256": "87d7d0c910b883ee20be250f9a00d83781ff9a31c6ca83898518b66415c412f6",
+    "size": 122097
+  },
+  "synthetic_full_parallel/paired.csv": {
+    "sha256": "8b19257de62fb818fd074375bd6eea1b7642f8c0a23160ce6a105d4a3163b857",
+    "size": 27106
+  },
+  "synthetic_full_parallel/seed_manifest.csv": {
+    "sha256": "a2e6524bbe4abad89ae3e3550b548ecb41da5a2e3d0299a2ac148ed72a69dd6d",
+    "size": 8859
+  },
+  "synthetic_full_parallel/summary.json": {
+    "sha256": "d47266fc69b85d6b07c56a73d7fcae8766e322530a8d94392d6a87152ec4bf1c",
+    "size": 2059
+  },
+  "synthetic_full_parallel/validation.csv": {
+    "sha256": "b7e2177ca42e1f80add503db018d030824f7658f7871305a8c54378a1a30a041",
+    "size": 61133
+  },
+  "stress_v2_results/aggregate.csv": {
+    "sha256": "789b040f972c7fa6a3be0c1f97f56c2debdb3b42b2c204c71da9c2c7b4dcae79",
+    "size": 2812
+  },
+  "stress_v2_results/config.json": {
+    "sha256": "e01f22f27bef3aad70ad8743462d4fe35e71e68807089088f3aca902ba0f711c",
+    "size": 1385
+  },
+  "stress_v2_results/evaluation.csv": {
+    "sha256": "71030da99b54f19bceb4a2c7a21bd0e82e27c03a3e772f0c274be6584727db2e",
+    "size": 196442
+  },
+  "stress_v2_results/paired.csv": {
+    "sha256": "8bc5b9272e5a0db5d3e4acd3a66c06cbb5f4bbc17fcc22ed2999d124d74d3c41",
+    "size": 88993
+  },
+  "stress_v2_results/summary.json": {
+    "sha256": "dfac260b927e4ab49335b3327a93174c0fc3ce65d338f1d07bc9f2a4b6453321",
+    "size": 8072
+  },
+  "stress_v2_results/validation.csv": {
+    "sha256": "0fc9f332e7cb1ecfea630feb48a9319077145e05203ca90538c39ee17e2fbef1",
+    "size": 37524
+  },
+  "rccda_cap_results/aggregate.csv": {
+    "sha256": "d55bb16bc555bc7af7243c897ed3f015be03bded8eea196538f46cd165acba4f",
+    "size": 336
+  },
+  "rccda_cap_results/evaluation.csv": {
+    "sha256": "9cde30cffd2ec2504f0b8434e2a163ae7a3993eea86cdee5c037bcbc1151c170",
+    "size": 27088
+  },
+  "rccda_cap_results/summary.json": {
+    "sha256": "63030b42d690362dddb84491efec98d95c0e296a1e93318e068d9eb714b5154e",
+    "size": 1372
+  },
+  "rccda_cap_results/validation.csv": {
+    "sha256": "7ca353376adeaa4470c811681a8e1ae245c51f01a5b6b91f236d85d4e4e0fb11",
+    "size": 23228
+  },
+  "timing_v2_results/aggregate.csv": {
+    "sha256": "f8ee80cf6cab64174807c6ed4e623641a16a26a52a01d4cabc5478f4ff36474d",
+    "size": 9602
+  },
+  "timing_v2_results/summary.json": {
+    "sha256": "c0c5dff0d7f788f85bcf7b1397c1e3cdf79d4d5f67d5d0bc9c0d369c55e762d3",
+    "size": 731
+  },
+  "timing_v2_results/timings.csv": {
+    "sha256": "cf93c081bfa15250262918e9cf7fb32d11da0a27398b8a4fa3c3a003d8254d2e",
+    "size": 16683
+  }
+}

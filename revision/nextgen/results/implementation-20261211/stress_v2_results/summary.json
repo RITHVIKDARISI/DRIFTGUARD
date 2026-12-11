@@ -1,0 +1,391 @@
+{
+  "scope": "exposed synthetic development seeds, fixed nominal heads for stress transfer; one-factor sweep; quadratic model, not official tree comparator",
+  "validation_trajectories": 224,
+  "evaluation_trajectories": 1088,
+  "conditions": 18,
+  "paired_seed_cases": 288,
+  "reference": {
+    "linear": "sgd",
+    "nonlinear": "sgd"
+  },
+  "training_rows": 16896,
+  "calibration_rows": 8448,
+  "nonlinear_training_rows": 16896,
+  "nonlinear_calibration_rows": 8448,
+  "cap_violations": 0,
+  "nominal": [
+    {
+      "condition": "nominal",
+      "mode": "cusum",
+      "mean": -0.042807693651426414,
+      "min": -0.2782608695652174,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "ddm",
+      "mean": -0.491578071587441,
+      "min": -1.9695652173913043,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "fixed_margin",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "frozen",
+      "mean": -0.5137514826613112,
+      "min": -1.9771739130434782,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "frozen_state",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "lcb",
+      "mean": -0.2930868643314749,
+      "min": -0.8322392414296135,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "live",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "loss",
+      "mean": -0.4934389004495555,
+      "min": -1.9228260869565217,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "no_cost",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "no_explanation",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "no_fallback",
+      "mean": -0.2930868643314749,
+      "min": -0.8322392414296135,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "no_history",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "periodic",
+      "mean": -0.009214200897007743,
+      "min": -0.1801208127402526,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "point",
+      "mean": -0.03584242740081656,
+      "min": -0.31222707423580787,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "random",
+      "mean": -0.04874360816096218,
+      "min": -0.2249208025343189,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "sgd",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    }
+  ],
+  "stress": [
+    {
+      "condition": "block16",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "block16",
+      "mode": "point",
+      "mean": -0.13926366865661827,
+      "min": -0.7191188040912667,
+      "count": 16
+    },
+    {
+      "condition": "block64",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "block64",
+      "mode": "point",
+      "mean": -0.016797436044017428,
+      "min": -0.057692307692307696,
+      "count": 16
+    },
+    {
+      "condition": "cost_high",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "cost_high",
+      "mode": "point",
+      "mean": -0.0360073970477496,
+      "min": -0.31222707423580787,
+      "count": 16
+    },
+    {
+      "condition": "cost_zero",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "cost_zero",
+      "mode": "point",
+      "mean": -0.03593360172612655,
+      "min": -0.31222707423580787,
+      "count": 16
+    },
+    {
+      "condition": "delay2",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "delay2",
+      "mode": "point",
+      "mean": -0.02306877686021571,
+      "min": -0.13404255319148936,
+      "count": 16
+    },
+    {
+      "condition": "delay4",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "delay4",
+      "mode": "point",
+      "mean": -0.02293319867289542,
+      "min": -0.13356890459363957,
+      "count": 16
+    },
+    {
+      "condition": "horizon1",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "horizon1",
+      "mode": "point",
+      "mean": -0.03541466785913,
+      "min": -0.31222707423580787,
+      "count": 16
+    },
+    {
+      "condition": "horizon8",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "horizon8",
+      "mode": "point",
+      "mean": -0.03593360172612655,
+      "min": -0.31222707423580787,
+      "count": 16
+    },
+    {
+      "condition": "imbalance60",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "imbalance60",
+      "mode": "point",
+      "mean": -0.014258237397796723,
+      "min": -0.06950207468879668,
+      "count": 16
+    },
+    {
+      "condition": "known_cap",
+      "mode": "fallback",
+      "mean": 0.03060112016861936,
+      "min": -0.009884678747940691,
+      "count": 16
+    },
+    {
+      "condition": "known_cap",
+      "mode": "point",
+      "mean": -0.05572462924696829,
+      "min": -0.4392819429778247,
+      "count": 16
+    },
+    {
+      "condition": "missing10",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "missing10",
+      "mode": "point",
+      "mean": -0.00374697163832726,
+      "min": -0.11422413793103449,
+      "count": 16
+    },
+    {
+      "condition": "missing30",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "missing30",
+      "mode": "point",
+      "mean": 5.418026444607249e-05,
+      "min": -0.10552763819095477,
+      "count": 16
+    },
+    {
+      "condition": "missing50",
+      "mode": "fallback",
+      "mean": 0.0019374870506114724,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "missing50",
+      "mode": "point",
+      "mean": 0.013722710342189356,
+      "min": -0.05655172413793103,
+      "count": 16
+    },
+    {
+      "condition": "noise10",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "noise10",
+      "mode": "point",
+      "mean": 0.0014069567275668245,
+      "min": -0.0845442536327609,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "nominal",
+      "mode": "point",
+      "mean": -0.03584242740081656,
+      "min": -0.31222707423580787,
+      "count": 16
+    },
+    {
+      "condition": "nonlinear",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "nonlinear",
+      "mode": "point",
+      "mean": 0.005290374684288457,
+      "min": -0.02903225806451613,
+      "count": 16
+    },
+    {
+      "condition": "tight_budget",
+      "mode": "fallback",
+      "mean": -0.0033232934577174626,
+      "min": -0.014277869302580999,
+      "count": 16
+    },
+    {
+      "condition": "tight_budget",
+      "mode": "point",
+      "mean": -0.2365053695895216,
+      "min": -0.8271739130434783,
+      "count": 16
+    },
+    {
+      "condition": "variable",
+      "mode": "fallback",
+      "mean": 0.0,
+      "min": 0.0,
+      "count": 16
+    },
+    {
+      "condition": "variable",
+      "mode": "point",
+      "mean": -0.06351375434091439,
+      "min": -0.48573466476462196,
+      "count": 16
+    }
+  ]
+}

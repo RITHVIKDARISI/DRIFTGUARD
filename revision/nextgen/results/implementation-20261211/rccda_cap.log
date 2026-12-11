@@ -1,0 +1,73 @@
+{
+  "scope": "RCCDA-cap delayed adaptation; not original setting",
+  "validation": 128,
+  "evaluation": 160,
+  "causal_checks": 32,
+  "selected_V": {
+    "0.025": 0.25,
+    "0.125": 0.25
+  },
+  "cap_violations": 0,
+  "results": [
+    {
+      "fraction": 0.025,
+      "mode": "cusum",
+      "errors": 1365.5,
+      "charged": 322944.0
+    },
+    {
+      "fraction": 0.025,
+      "mode": "ddm",
+      "errors": 1905.125,
+      "charged": 312456.0
+    },
+    {
+      "fraction": 0.025,
+      "mode": "periodic",
+      "errors": 1479.625,
+      "charged": 840960.0
+    },
+    {
+      "fraction": 0.025,
+      "mode": "rccda_cap",
+      "errors": 1934.1875,
+      "charged": 311040.0
+    },
+    {
+      "fraction": 0.025,
+      "mode": "sgd",
+      "errors": 1313.9375,
+      "charged": 155520.0
+    },
+    {
+      "fraction": 0.125,
+      "mode": "cusum",
+      "errors": 1365.5,
+      "charged": 322944.0
+    },
+    {
+      "fraction": 0.125,
+      "mode": "ddm",
+      "errors": 1905.125,
+      "charged": 312456.0
+    },
+    {
+      "fraction": 0.125,
+      "mode": "periodic",
+      "errors": 1333.625,
+      "charged": 4035840.0
+    },
+    {
+      "fraction": 0.125,
+      "mode": "rccda_cap",
+      "errors": 1934.1875,
+      "charged": 311040.0
+    },
+    {
+      "fraction": 0.125,
+      "mode": "sgd",
+      "errors": 1313.9375,
+      "charged": 155520.0
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+timed 10 / 80
+timed 20 / 80
+timed 30 / 80
+timed 40 / 80
+timed 50 / 80
+timed 60 / 80
+timed 70 / 80
+timed 80 / 80
+{
+  "scope": "isolated fork children, parent-loaded inputs and trained heads; warm process image, not cold import or complete production I/O",
+  "repetitions": 5,
+  "runs": 80,
+  "cpu_affinity": 0,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "shared_input_loading_and_initial_scaling_ns": 152486123,
+  "offline_training_and_calibration_ns": 8579674617,
+  "training_rows": 16896,
+  "calibration_rows": 8448,
+  "cap_violations": 0,
+  "caution": "RSS includes inherited pages; stage times aggregate over replay; no per-example p95 or deadline guarantee; no independent accuracy replication"
+}

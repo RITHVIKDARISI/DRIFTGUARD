@@ -1,0 +1,88 @@
+{
+  "scope": "development only",
+  "nominal": {
+    "block": 32,
+    "delay": 1,
+    "missing": 0.0,
+    "variable": false,
+    "horizon": 4,
+    "fraction": 0.125,
+    "anytime": true,
+    "nonlinear": false,
+    "noise": 0.0,
+    "imbalance": 0.0,
+    "warmup": 24,
+    "lam": 0.002
+  },
+  "grid": {
+    "nominal": {},
+    "delay2": {
+      "delay": 2
+    },
+    "delay4": {
+      "delay": 4
+    },
+    "variable": {
+      "delay": 4,
+      "variable": true
+    },
+    "missing10": {
+      "missing": 0.1
+    },
+    "missing30": {
+      "missing": 0.3
+    },
+    "missing50": {
+      "missing": 0.5
+    },
+    "noise10": {
+      "noise": 0.1
+    },
+    "imbalance60": {
+      "imbalance": 0.6
+    },
+    "block16": {
+      "block": 16
+    },
+    "block64": {
+      "block": 64
+    },
+    "horizon1": {
+      "horizon": 1
+    },
+    "horizon8": {
+      "horizon": 8
+    },
+    "tight_budget": {
+      "fraction": 0.025
+    },
+    "known_cap": {
+      "anytime": false
+    },
+    "nonlinear": {
+      "nonlinear": true
+    },
+    "cost_high": {
+      "lam": 0.01
+    },
+    "cost_zero": {
+      "lam": 0.0
+    }
+  },
+  "train_seed_offsets": [
+    0,
+    1
+  ],
+  "calibration": [
+    10
+  ],
+  "validation": [
+    15,
+    16
+  ],
+  "evaluation": [
+    20,
+    21
+  ],
+  "stress_note": "fixed nominal heads for transfer, nonlinear heads separately fitted; within-condition caps only"
+}
