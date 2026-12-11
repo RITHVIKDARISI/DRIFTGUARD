@@ -1,0 +1,33 @@
+{
+  "budget": {
+    "sha256": "89fef057485b998640e14428c0bc1d9bf11bc17911ec146d5a15acb4177a162d",
+    "rows": 222034,
+    "quota_groups": 2280,
+    "aggregate_rows": 456,
+    "status": "pass"
+  },
+  "incremental": {
+    "sha256": "34ae3c4a53fa79f1093a87f15f2720ed9fadd99d87df4d0f21916514521f0011",
+    "rows": 70116,
+    "quota_groups": 720,
+    "aggregate_rows": 144,
+    "status": "pass"
+  },
+  "confirmatory": {
+    "sha256": "64153d12a1736d3c343eab3345c95bf601a99b07dbf86edd26c102d3d48aba13",
+    "rows": 180480,
+    "quota_groups": 576,
+    "aggregate_rows": 576,
+    "status": "pass"
+  },
+  "confirmatory-audit": {
+    "sha256": "03c593d41cff5134d05519f5a716aa5779a8b4c367356ba98209c3ec317cf3be",
+    "members": 14,
+    "status": "hash_and_crc_pass"
+  },
+  "complete-manuscript": {
+    "sha256": "47b2a9460630f09fa0186dc861abe2063487411db675fafb7a6385e71a0d416d",
+    "members": 36,
+    "status": "hash_and_crc_pass"
+  }
+}

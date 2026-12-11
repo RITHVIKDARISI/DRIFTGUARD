@@ -1,0 +1,18 @@
+# Master revision execution tracker
+
+Authoritative plan: [DriftGuard_Top_Conference_Master_Revision_Plan.md](DriftGuard_Top_Conference_Master_Revision_Plan.md). Preserve it verbatim; update this tracker with exact evidence. Base main `7a4ca77633fbcc206e7d7fe9eb6bd81d6725c137`. Work on this versioned branch only until reviewed. No failed workflow reruns; do not trigger or merge any workflow without local equivalent preflight, checked dependency/data availability, and explicit confirmation that the run is appropriate. Do not claim a workflow can never fail. Existing main workflows target main and/or manual dispatch; branch creation does not run them.
+
+| Phase | Status | Evidence / exit blocker |
+|---|---|---|
+| A | In progress | Five archives hash/CRC verified, 472630 ledger rows audited, old primary failure reconstructed; class/age/delay diagnostics available from historical_audit.py. Candidate validation/future transfer and plots pending. |
+| B | Not closed | Formal live-state delayed action utility, budget definition, hypotheses, verified prior-art matrix; complete after A. |
+| C | Not started | Clock/action/benefit/uncertainty/budget/replay/test implementation and passing causal/resource checks. |
+| D | Not started | Development E02–E08 including strong equal-resource baselines, ablations and nonlinear learner. |
+| E | Blocked | Freeze primary algorithm, comparator search, resource cap, data/seeds, outcomes, margins and analysis before any confirmation; never reuse prior locked Bike test. |
+| F | Blocked | One-shot independent confirmation and full timing; preserve all results. |
+| G | Not started for nextgen | Historical 11-page PDFs exist; new claims and tables require new verified evidence and visual check. |
+| H | Blocked | Clean-machine independent reproduction, venue-specific rules, author approvals; no submission. |
+
+P0: archive and current SHA checked; timestamp reconciled; diagnostics partially done. Every remaining P0/P1/P2 checkbox in section 9 of the plan stays open until independently supported. G5 previously failed; no superiority claim. E00 reconstructs saved ledgers but does not reproduce training. E02 is a partial observed diagnosis; no action-specific counterfactual evidence yet. E01/E03–E11 pending for the nextgen protocol.
+
+Next executable work: generate age/support/delay plots from the local outputs; add development-only candidate audit (logged validation scores, future retain/SGD/refit predictions and fixed horizons), and verify available source/dataset hashes. Complete literature/method spec before implementing the new controller. For each new phase record files, commands, outputs, tests and decision; no automatic submission. 
