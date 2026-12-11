@@ -1,0 +1,70 @@
+{
+  "scope": "fresh fork children; parent loaded and trained; CPU affinity; no hard measured deadline or CPU cap",
+  "runs": 80,
+  "cpu": 0,
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "input_load_ns": 136031793,
+  "offline_training_ns": 517679757,
+  "cap_violations": 0,
+  "ratios": [
+    {
+      "domain": "BikeSharing",
+      "fraction": 0.025,
+      "monitor_ratio": 1.0731582622643092,
+      "wall_ratio": 1.061133877298169,
+      "cpu_ratio": 1.058614911849598
+    },
+    {
+      "domain": "BikeSharing",
+      "fraction": 0.125,
+      "monitor_ratio": 1.0510376139288928,
+      "wall_ratio": 1.0252266163834767,
+      "cpu_ratio": 1.0262426140615428
+    },
+    {
+      "domain": "Electricity",
+      "fraction": 0.025,
+      "monitor_ratio": 1.091601753584096,
+      "wall_ratio": 1.0849417159664267,
+      "cpu_ratio": 1.0851709383079988
+    },
+    {
+      "domain": "Electricity",
+      "fraction": 0.125,
+      "monitor_ratio": 1.0287433197562401,
+      "wall_ratio": 1.01253951869131,
+      "cpu_ratio": 1.0161107284776736
+    },
+    {
+      "domain": "Occupancy",
+      "fraction": 0.025,
+      "monitor_ratio": 1.066307737269955,
+      "wall_ratio": 1.0233643438266076,
+      "cpu_ratio": 1.0234283242152915
+    },
+    {
+      "domain": "Occupancy",
+      "fraction": 0.125,
+      "monitor_ratio": 1.0446110059196376,
+      "wall_ratio": 1.070899024512201,
+      "cpu_ratio": 1.072168720069773
+    },
+    {
+      "domain": "Weather",
+      "fraction": 0.025,
+      "monitor_ratio": 1.056915975617666,
+      "wall_ratio": 1.052552516011483,
+      "cpu_ratio": 1.052634419021604
+    },
+    {
+      "domain": "Weather",
+      "fraction": 0.125,
+      "monitor_ratio": 1.031825515638699,
+      "wall_ratio": 1.04260255598926,
+      "cpu_ratio": 1.0508173205096694
+    }
+  ],
+  "median_monitor_ratio": 1.0539767947732794,
+  "median_wall_ratio": 1.0475775360003716
+}

@@ -1,0 +1,46 @@
+BikeSharing 100000 sgd direct 547 69 0
+BikeSharing 100000 sgd transaction 547 69 0
+BikeSharing 100000 arf direct 493 69 0
+BikeSharing 100000 arf transaction 499 51 7981978
+BikeSharing 500000 sgd direct 547 69 0
+BikeSharing 500000 sgd transaction 546 68 0
+BikeSharing 500000 arf direct 493 69 0
+BikeSharing 500000 arf transaction 493 69 0
+Electricity 100000 sgd direct 2028 200 0
+Electricity 100000 sgd transaction 2028 200 0
+Electricity 100000 arf direct 1870 200 0
+Electricity 100000 arf transaction 1976 143 49492452
+Electricity 500000 sgd direct 2028 200 0
+Electricity 500000 sgd transaction 2028 200 0
+Electricity 500000 arf direct 1870 200 0
+Electricity 500000 arf transaction 1870 200 0
+Weather 100000 sgd direct 744 72 0
+Weather 100000 sgd transaction 744 72 0
+Weather 100000 arf direct 703 72 0
+Weather 100000 arf transaction 693 56 8381183
+Weather 500000 sgd direct 744 72 0
+Weather 500000 sgd transaction 744 72 0
+Weather 500000 arf direct 703 72 0
+Weather 500000 arf transaction 703 72 0
+Occupancy 100000 sgd direct 216 84 0
+Occupancy 100000 sgd transaction 205 79 0
+Occupancy 100000 arf direct 144 84 0
+Occupancy 100000 arf transaction 150 78 1156312
+Occupancy 500000 sgd direct 216 84 0
+Occupancy 500000 sgd transaction 214 83 0
+Occupancy 500000 arf direct 144 84 0
+Occupancy 500000 arf transaction 144 84 0
+{
+  "scope": "development only; 32 replay trajectories; single timing repetition; measured estimates not hard caps; transaction policy timing-dependent",
+  "dependencies": {
+    "river": "0.27.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "narwhals": "2.28.0"
+  },
+  "shared_input_load_cpu_ns": 118194666,
+  "external_gzip_cpu_ns": 162544717,
+  "run_count": 32,
+  "observed_total_cap_violations": 4,
+  "ledger_sha256": "5645d052d10f4e4a2cba5dcff3f3170a9ec9ced5968d4bdb39f8a96f3648df89"
+}

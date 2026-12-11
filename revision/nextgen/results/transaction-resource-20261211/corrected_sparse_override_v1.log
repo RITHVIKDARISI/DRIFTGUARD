@@ -1,0 +1,126 @@
+0.025 {'sgd': Spec(interval=8, threshold=0.02, eta=0.05, alpha=10.0, lower=False), 'sparse': Spec(interval=16, threshold=0.0, eta=0.1, alpha=10.0, lower=False)}
+0.125 {'sgd': Spec(interval=8, threshold=0.02, eta=0.05, alpha=10.0, lower=False), 'sparse': Spec(interval=16, threshold=0.0, eta=0.1, alpha=10.0, lower=True)}
+{
+  "scope": "all histories previously exposed; development only; no holdout; fixed-horizon reward relative to SGD; proxy charge only",
+  "train": 738,
+  "calibration": 265,
+  "validation": 328,
+  "evaluation": 16,
+  "splits": {
+    "BikeSharing": [
+      146,
+      195,
+      243,
+      325
+    ],
+    "Electricity": [
+      382,
+      509,
+      636,
+      849
+    ],
+    "Weather": [
+      153,
+      204,
+      255,
+      340
+    ],
+    "Occupancy": [
+      173,
+      231,
+      288,
+      385
+    ]
+  },
+  "cap_violations": 0,
+  "paired": [
+    {
+      "domain": "BikeSharing",
+      "fraction": 0.025,
+      "sgd": 547,
+      "sparse": 615,
+      "relative": -0.12431444241316271,
+      "sgd_charge": 158976,
+      "sparse_charge": 159232,
+      "sparse_monitor": 256,
+      "fulls": 0
+    },
+    {
+      "domain": "BikeSharing",
+      "fraction": 0.125,
+      "sgd": 547,
+      "sparse": 615,
+      "relative": -0.12431444241316271,
+      "sgd_charge": 158976,
+      "sparse_charge": 159488,
+      "sparse_monitor": 512,
+      "fulls": 0
+    },
+    {
+      "domain": "Electricity",
+      "fraction": 0.025,
+      "sgd": 2028,
+      "sparse": 1965,
+      "relative": 0.03106508875739645,
+      "sgd_charge": 192000,
+      "sparse_charge": 193280,
+      "sparse_monitor": 1280,
+      "fulls": 0
+    },
+    {
+      "domain": "Electricity",
+      "fraction": 0.125,
+      "sgd": 2028,
+      "sparse": 1965,
+      "relative": 0.03106508875739645,
+      "sgd_charge": 192000,
+      "sparse_charge": 193536,
+      "sparse_monitor": 1536,
+      "fulls": 0
+    },
+    {
+      "domain": "Occupancy",
+      "fraction": 0.025,
+      "sgd": 216,
+      "sparse": 207,
+      "relative": 0.041666666666666664,
+      "sgd_charge": 96768,
+      "sparse_charge": 97152,
+      "sparse_monitor": 384,
+      "fulls": 0
+    },
+    {
+      "domain": "Occupancy",
+      "fraction": 0.125,
+      "sgd": 216,
+      "sparse": 207,
+      "relative": 0.041666666666666664,
+      "sgd_charge": 96768,
+      "sparse_charge": 97408,
+      "sparse_monitor": 640,
+      "fulls": 0
+    },
+    {
+      "domain": "Weather",
+      "fraction": 0.025,
+      "sgd": 744,
+      "sparse": 731,
+      "relative": 0.01747311827956989,
+      "sgd_charge": 124416,
+      "sparse_charge": 124672,
+      "sparse_monitor": 256,
+      "fulls": 0
+    },
+    {
+      "domain": "Weather",
+      "fraction": 0.125,
+      "sgd": 744,
+      "sparse": 731,
+      "relative": 0.01747311827956989,
+      "sgd_charge": 124416,
+      "sparse_charge": 124928,
+      "sparse_monitor": 512,
+      "fulls": 0
+    }
+  ]
+}

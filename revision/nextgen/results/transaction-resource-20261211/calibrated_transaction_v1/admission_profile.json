@@ -1,0 +1,23 @@
+{
+  "scope": "development calibration only; not confirmation lock",
+  "factor": 1.5,
+  "validation": "60\u201375% of previously exposed prefix",
+  "evaluation": "75\u2013100% of previously exposed prefix",
+  "profiles": {
+    "sgd": {
+      "mandatory_per_block_ns": 429465,
+      "closing_ns": 1381167,
+      "update_ns": 100000
+    },
+    "arf": {
+      "mandatory_per_block_ns": 1631528,
+      "closing_ns": 1892879,
+      "update_ns": 10000000
+    }
+  },
+  "caps_ns_per_record": [
+    100000,
+    500000
+  ],
+  "note": "Empirical maxima do not certify hardware bounds; include all observed overruns."
+}

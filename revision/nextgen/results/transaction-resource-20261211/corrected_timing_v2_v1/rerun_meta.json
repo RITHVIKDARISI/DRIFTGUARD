@@ -1,0 +1,6 @@
+{
+  "task": "timing_v2",
+  "loader": "raw_boundary_audit.load_raw",
+  "scope": "exposed development only; original selection grid, no new holdout",
+  "elapsed_seconds": 15.879141641000388
+}

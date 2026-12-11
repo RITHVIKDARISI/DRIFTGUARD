@@ -1,0 +1,14 @@
+{
+  "scope": "development only; 32 replay trajectories; single timing repetition; measured estimates not hard caps; transaction policy timing-dependent",
+  "dependencies": {
+    "river": "0.27.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "narwhals": "2.28.0"
+  },
+  "shared_input_load_cpu_ns": 118194666,
+  "external_gzip_cpu_ns": 162544717,
+  "run_count": 32,
+  "observed_total_cap_violations": 4,
+  "ledger_sha256": "5645d052d10f4e4a2cba5dcff3f3170a9ec9ced5968d4bdb39f8a96f3648df89"
+}

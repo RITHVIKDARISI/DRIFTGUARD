@@ -1,0 +1,17 @@
+domain,cap,method,mode,records,blocks,committed_training_visits,measured_cpu_ns,observed_overrun_ns
+BikeSharing,100000,sgd,transaction,2208,69,2208,7434831,0
+BikeSharing,100000,arf,transaction,2208,69,1440,210456104,0
+BikeSharing,500000,sgd,transaction,2208,69,2208,7221033,0
+BikeSharing,500000,arf,transaction,2208,69,2208,288962387,0
+Electricity,100000,sgd,transaction,6400,200,6400,20426518,0
+Electricity,100000,arf,transaction,6400,200,4448,631835647,0
+Electricity,500000,sgd,transaction,6400,200,6400,19680689,0
+Electricity,500000,arf,transaction,6400,200,6400,788320817,0
+Weather,100000,sgd,transaction,2304,72,2304,7093663,0
+Weather,100000,arf,transaction,2304,72,1600,219274983,0
+Weather,500000,sgd,transaction,2304,72,2304,8027082,0
+Weather,500000,arf,transaction,2304,72,2304,290520585,0
+Occupancy,100000,sgd,transaction,2688,84,2688,8601707,0
+Occupancy,100000,arf,transaction,2688,84,2304,259282032,0
+Occupancy,500000,sgd,transaction,2688,84,2688,8724009,0
+Occupancy,500000,arf,transaction,2688,84,2688,288931190,0

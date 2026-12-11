@@ -1,0 +1,26 @@
+{
+  "scope": "development only; empirical mandatory reserves, no hard CPU guarantee; one timing repetition; timing-dependent policy",
+  "dependencies": {
+    "river": "0.27.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "narwhals": "2.28.0"
+  },
+  "validation_runs": 8,
+  "run_count": 16,
+  "observed_total_cap_violations": 0,
+  "ledger_sha256": "f9e11bda1f00e6615e9ab175f2f0d183cc2e3b2c7945c3670c90473c69273e57",
+  "validation_ledger_sha256": "d22e1dcf3cc83520d3191e48c5342110830cdc34a5ad234c2d0cb104e661bac5",
+  "profiles": {
+    "sgd": {
+      "mandatory_per_block_ns": 429465,
+      "closing_ns": 1381167,
+      "update_ns": 100000
+    },
+    "arf": {
+      "mandatory_per_block_ns": 1631528,
+      "closing_ns": 1892879,
+      "update_ns": 10000000
+    }
+  }
+}

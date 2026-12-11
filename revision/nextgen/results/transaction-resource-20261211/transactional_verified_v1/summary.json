@@ -1,0 +1,15 @@
+{
+  "scope": "same-machine independent artifact arithmetic; no external replication",
+  "trajectories": 32,
+  "predictions": 108800,
+  "blocks": 3400,
+  "committed_training_visits": 105472,
+  "events": 10328,
+  "observed_cap_violations": 4,
+  "outcomes": {
+    "committed": 3296,
+    "denied_budget": 97,
+    "overrun": 7
+  },
+  "ledger_sha256": "5645d052d10f4e4a2cba5dcff3f3170a9ec9ced5968d4bdb39f8a96f3648df89"
+}

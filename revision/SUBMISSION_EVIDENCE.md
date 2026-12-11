@@ -65,3 +65,7 @@ See [RAW_BOUNDARY_EVIDENCE.md](nextgen/RAW_BOUNDARY_EVIDENCE.md). Outer 32-block
 ## Official ARF, measured audit and development transfer
 
 See [ARF_RESOURCE_EVIDENCE.md](nextgen/ARF_RESOURCE_EVIDENCE.md) and [freeze readiness](nextgen/FREEZE_READINESS.json). Official River dependency recovered and docstring example exactly reproduced. 160 isolated runs, ARF +14.13% relative mistake reduction vs SGD on four exposed histories at greater CPU; no observed selected-run cap violation, not hard parity. Independent same-machine ledger checker reconstructs 27200 predictions, 27200 training visits, 850 blocks. Forty tests pass; new measured failure/deadline primitive not integrated. Two new development histories, new threshold gate loses to SGD; effectiveness and original paper reproduction, full resource and external audit remain open. No lock, confirmation, manuscript change or workflows.
+
+## Measured transaction and raw-loader continuation
+
+See [TRANSACTION_RESOURCE_EVIDENCE.md](nextgen/TRANSACTION_RESOURCE_EVIDENCE.md). Corrected 456 comparative trajectories and 160 timing runs. Transactional SGD/ARF pilot: 4/32 observed total-cap violations; calibrated admission 0/16, one rejected estimated update overrun. Independent same-machine verifier reconciles 163200 predictions, 15492 events, 43 unit tests pass. Large compressed ledgers retained locally with exact hashes; not yet committed. No hard-cap, efficacy, confirmation or external reproduction claim. Manuscript unchanged.

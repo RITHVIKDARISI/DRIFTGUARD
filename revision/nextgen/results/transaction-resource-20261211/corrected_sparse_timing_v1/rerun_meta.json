@@ -1,0 +1,6 @@
+{
+  "task": "sparse_timing",
+  "loader": "raw_boundary_audit.load_raw",
+  "scope": "exposed development only; original selection grid, no new holdout",
+  "elapsed_seconds": 2.061739384000248
+}

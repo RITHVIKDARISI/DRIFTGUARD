@@ -22,12 +22,12 @@
     {
       "gate": "full_resource_accounting_G4",
       "status": "partial",
-      "reason": "Observed online CPU eligibility and ledger reconciliation completed; full costs, measured admission integration, deadlines and external audit pending"
+      "reason": "Measured CPU transactions integrated into SGD and official ARF; calibrated development admission 0/16 observed total-cap violations, but earlier 4/32 violations retained; full-system resource parity, multi-repeat validation, all-controller integration and independent audit open."
     },
     {
       "gate": "causal_correctness_G3",
       "status": "partial",
-      "reason": "New raw boundary tests pass; affected older real-data experiments require reruns"
+      "reason": "Identified double-normalization studies rerun; raw-boundary and deterministic-clock tests pass for tested methods, broader all-policy/chronology audit open."
     },
     {
       "gate": "independent_confirmation_G6",
@@ -37,7 +37,7 @@
     {
       "gate": "external_reproduction_G10",
       "status": "open",
-      "reason": "Local same-machine verifier not independent external execution"
+      "reason": "Local ledger checks completed; compressed ledger archive retained locally and hash manifest committed; full durable artifact packaging and independent clean-machine audit open."
     }
   ],
   "manuscript_changed": false
