@@ -17,7 +17,7 @@ jobs:
   audit:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,3 +36,50 @@ jobs:
         with:
           name: driftguard-confirmatory-audit
           path: revision/results/confirmatory_revision/
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: driftguard-budget-evidence
+          run-id: 48750869021
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: revision/results/budget_revision
+      - uses: actions/download-artifact@v4
+        with:
+          name: driftguard-incremental-evidence
+          run-id: 48786604349
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: revision/results/incremental_revision
+      - run: python revision/submission_tables.py
+      - name: Compile complete manuscript
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-recommended poppler-utils
+          mkdir -p submission
+          cd revision/paper
+          for version in Blind Named; do
+            job=DriftGuard_Confirmatory_$version
+            printf '%s\n' '\def\confirmatoryversion{1}' > "$job.tex"
+            if [ "$version" = Named ]; then
+              printf '%s\n' '\def\namedversion{1}' >> "$job.tex"
+            fi
+            printf '%s\n' '\input{DriftGuard_Budget.tex}' >> "$job.tex"
+            pdflatex -interaction=nonstopmode -halt-on-error "$job.tex"
+            pdflatex -interaction=nonstopmode -halt-on-error "$job.tex"
+            if grep -E 'undefined references|Citation .* undefined|Reference .* undefined|Overfull \\hbox' "$job.log"; then exit 1; fi
+            cp "$job.pdf" "$job.log" ../../submission/
+            pdftotext -layout "$job.pdf" "../../submission/$job.txt"
+            pdfinfo "$job.pdf" > "../../submission/$job-info.txt"
+            pdftoppm -r 110 -png "$job.pdf" "../../submission/$job-page"
+            grep -q 'Locked additional evaluation' "../../submission/$job.txt"
+          done
+          grep -q 'Rithvik Darisi' ../../submission/DriftGuard_Confirmatory_Named.txt
+          grep -q 'Syed Haseena' ../../submission/DriftGuard_Confirmatory_Named.txt
+          if grep -Ei 'Rithvik Darisi|Syed Haseena|vitstudent' ../../submission/DriftGuard_Confirmatory_Blind.txt; then exit 1; fi
+          cp DriftGuard_Budget.tex confirmatory_section.tex ../../submission/
+          cp ../results/confirmatory_revision/primary_*.tex ../../submission/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: driftguard-complete-manuscript
+          path: submission/
+          if-no-files-found: warn
