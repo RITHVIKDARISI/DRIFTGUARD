@@ -1,0 +1,33 @@
+name: DriftGuard budget revision
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'revision/budget_retrain.py'
+      - 'revision/budget_report.py'
+      - '.github/workflows/budget-revision.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rolling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r revision/requirements.txt
+      - run: python revision/budget_retrain.py --self-test
+      - run: python revision/budget_retrain.py
+      - run: python revision/budget_report.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: driftguard-budget-evidence
+          path: revision/results/budget_revision/
