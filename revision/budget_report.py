@@ -58,7 +58,8 @@ def paper_tables(agg):
         matched=[d for d in a.index if b.loc[d,method] and b.loc[d,"Periodic"]]
         wins=sum(a.loc[d,method]<a.loc[d,"Periodic"] for d in matched)
         losses=sum(a.loc[d,method]>a.loc[d,"Periodic"] for d in matched)
-        messages.append(f"{method} made fewer mistakes than Periodic on {wins} of {len(matched)} streams with all origin budgets filled, and more on {losses}; {len(a)-len(matched)} streams did not meet exact matching.")
+        label = method.replace("_", "-")
+        messages.append(f"{label} made fewer mistakes than Periodic on {wins} of {len(matched)} streams with all origin budgets filled, and more on {losses}; {len(a)-len(matched)} streams did not meet exact matching.")
     text=("At the primary 12.5 percent cap, "+" ".join(messages)+
           " These descriptive comparisons do not establish superiority on unseen streams. The paired ledger and feasibility flags accompany the results.")
     (OUT/"primary_interpretation.tex").write_text(text+"\n")
@@ -83,7 +84,7 @@ def main():
             continue
         p=g.pivot(index=["fold","target_block"],columns="policy",values="errors")
         assert not p.isna().any().any()
-        for method in ("Random","DelayedF1","LiveDelayed","Full","Adaptive","Benefit","Portfolio"):
+        for method in ("Random","DelayedF1","LiveDelayed","Full","Adaptive","Benefit","Portfolio","RCCDA_cap"):
             paired=p[method]-p["Periodic"]
             diffs=[v.to_numpy() for _,v in paired.groupby(level=0)]
             a=agg
