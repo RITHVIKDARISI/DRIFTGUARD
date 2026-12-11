@@ -1,0 +1,83 @@
+\documentclass[runningheads,a4paper]{llncs}
+\usepackage{amsmath,graphicx,url}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\begin{document}
+\title{DriftGuard: Evaluating Next-Block Performance Forecasts and Budgeted Retraining under Delayed Labels}
+\titlerunning{DriftGuard: Budgeted Model Maintenance}
+\author{Anonymous authors}
+\authorrunning{Anonymous authors}
+\institute{}
+\maketitle
+\begin{abstract}
+When labels arrive late, detecting a change in inputs is not equivalent to forecasting a loss in predictive performance, and predicting a loss is not equivalent to identifying a useful retraining opportunity. We investigate these distinctions in chronological classification streams. DriftGuard predicts next-block F1 breaches from input statistics, model outputs and delayed performance; an adaptive mixture discounts unreliable forecasts using only resolved outcomes. A paced controller assigns a finite refit allowance without observing future labels. We compare the controller with validation-tuned periodic and delayed-performance policies at common budgets and report both probability quality and realized prediction mistakes. The protocol includes lagged-input sensitivity analyses, an independent timestamped occupancy stream, multiple feedback delays and auditable decision traces. The evaluation is an offline replay, not evidence of deployed financial savings.
+\keywords{Delayed supervision \and Concept drift \and Retraining budgets \and Performance forecasting}
+\end{abstract}
+\section{Introduction}
+Models can remain accurate under input shift or deteriorate under unchanged input marginals. Both mechanisms make unsupervised drift alarms imperfect proxies for performance. A maintenance decision also depends on whether a replacement model can improve predictions using the labels already available. We investigate three questions: whether next-block degradation is predictable beyond delayed performance and prevalence; whether forecasts improve refit allocation at the same cost budget; and how conclusions vary across feature timing assumptions and feedback delays.
+
+Our earlier fixed-schedule comparison exposed an important negative result. On Electricity the risk-triggered policy avoided 111 mistakes relative to an eight-block schedule but required 428 additional fits; on Weather the fixed schedule had fewer mistakes and fits. The former advantage broke even at only 0.259 equally weighted mistakes per additional fit, excluding monitoring overhead. These exploratory results motivate the revised protocol; they are not included in the new lagged-input evaluation.
+\section{Related work}
+Concept drift adaptation and the distinction between distribution change and task performance are discussed in \cite{gama,webb,rabanser}. Unlabeled performance estimation predicts target accuracy from model confidence \cite{garg}; explanation-shift monitoring tracks changes in a model's explanations \cite{mougan,mn}. Our work tests a different operational target: a future F1 breach under an explicit feedback clock. It does not claim that attributions themselves identify conditional drift. Budgeted retraining and deployment latency have also been investigated in recent preprints \cite{when,retrain}; therefore finite budgets alone are not a novelty claim. The contribution is the combination of a future-breach forecast, delayed reliability feedback, and a controlled test of realized refit allocation.
+\section{Methods}
+\subsection{Observation clock and degradation target}
+Let $B_t$ denote 32 consecutive records. At decision $t$ the inputs through $B_t$ are observed but labels are available only through $B_{t-d}$, for $d\in\{1,2,4\}$. The forecast target is
+\[
+ E_{t+1}=\mathbf{1}\{F_*-F_1(h_0,B_{t+1})>0.08\},
+\]
+where $h_0$ is a frozen logistic shadow classifier and $F_*$ its F1 on a separate reference partition. The positive-class F1 is defined as zero when its denominator is zero. The threshold is an experimental convention, not a validated service-level requirement. Predictions of the refitted live classifier are scored separately. The forecast describes the frozen model; it is not a direct forecast of the incremental benefit of retraining.
+\subsection{Feature construction and forecast reliability}
+Inputs are standardized using only the initial classifier-fit partition. Each decision uses three blocks of six signals: marginal KS and PSI, a random-feature distribution discrepancy, marginal Wasserstein distance, predictive uncertainty and linear-logit attribution drift. The attribution drift combines normalized marginal attribution Wasserstein distance and rank correlation of mean absolute attributions. A regularized logistic risk estimator ($C=0.3$) combines these 18 signals with delayed shadow F1. The NoEDS ablation removes the three attribution entries. The DelayedF1 model receives only delayed shadow F1.
+
+For each origin, the raw forecast $p_t$ and risk-training event prevalence $\pi$ form two experts. Let $J_t$ be the latest at most 48 forecast indices whose outcomes have arrived, i.e., $j+1+d\leq t$. The mixture weights are
+\[
+ w_{k,t}=\frac{\exp(-2\sum_{j\in J_t}(p_{k,j}-E_{j+1})^2)}
+ {\sum_{\ell}\exp(-2\sum_{j\in J_t}(p_{\ell,j}-E_{j+1})^2)}.
+\]
+The adaptive probability is $w_{1,t}p_t+w_{2,t}\pi$. The method starts with equal expert weights and does not guarantee calibration or future improvement.
+\subsection{Budgeted decision controller}
+For an evaluation period with $N$ eligible decisions, a fraction $q$ specifies $K=\lfloor qN\rfloor$ successful refits. At decision index $i$ (one-based), let $U$ be completed fits. No policy may exceed $K$. Score-triggered policies request a refit only when their score exceeds a validation-selected threshold (equality allowed) and $U<\min(K,\lceil Ki/N\rceil+1)$. All policies request a refit if remaining decisions equal remaining allowance. This is a known-horizon protocol, not a claim of unlimited-horizon optimality. A candidate is trained using at most the latest 32 labeled blocks through $t-d$; single-class training windows cannot yield a replacement. Failed requests do not spend a completed-fit allowance. Any unrealized budgets are retained in the results.
+
+The replacement serves $B_{t+1}$ onward. Periodic uses evenly spaced refit slots with phase selected on validation; Random uses fixed seeded uniformly sampled slots; DelayedF1 uses a logistic forecast from delayed shadow F1; LiveDelayed uses one minus the most recently available F1 of the actually served model (or the initial frozen model for unscored preceding blocks). Full and Adaptive use the probabilities above. Zero and full allowances give frozen and always-request controls. All policies share the same labeled windows, initial model and test examples.
+\section{Experimental design}
+\subsection{Streams and feature availability}
+Electricity and Weather use the pinned public streaming-data snapshots \cite{streams,harries,weather}. Electricity's target is defined from the price history, so contemporaneous prices are excluded from the primary experiment; all retained features are additionally lagged by one record. A sensitivity analysis retains prices with a one-record lag. Weather uses all features lagged by one record. These choices enforce record-order causality, not independently verified real-world publication timestamps.
+
+The third stream is UCI Occupancy Detection \cite{occupancy}, a time-stamped sensor dataset with camera-derived occupancy labels. The three original files are verified against pinned Git blobs, combined and sorted by unique timestamps. The five environmental features are lagged by one record; labels, file IDs and timestamps are excluded from input features. This creates one new stream, not three independent datasets. All replay clocks count observed records, not physical minutes, including across gaps.
+\subsection{Evaluation}
+Five disjoint test periods cover the second half of each stream. Each available prefix is divided chronologically into initial classifier fit (20 percent), reference performance (20 percent), risk training (35 percent), and policy validation (25 percent). Histories start inside each partition. The first eligible test decision is late enough for validation outcomes to arrive. Thresholds and periodic phase are chosen solely on validation mistakes, with pooled F1 as a secondary criterion after budget feasibility. We report refit fractions 5, 12.5, 25 and 50 percent, plus zero and full controls, across three delays. The primary presentation uses the conservative input modes, one-block delay and 12.5 percent allowance; this is an exploratory revision rather than a preregistered study.
+
+Forecast metrics include Brier error, calibration error, AUROC and average precision when class support permits. Decision metrics include mistakes, pooled positive-class F1, mean block F1 and completed fits. Fit CPU time excludes monitoring, preprocessing and deployment latency; reused counterfactual fits carry their recorded fitting time. Paired circular block resampling within each test period (lengths 4, 8 and 16) gives descriptive uncertainty for differences in mistakes per block. Periods share a historical stream, and intervals do not quantify cross-domain uncertainty or simultaneous inference.
+\section{Results}
+\begin{table}[ht]
+\centering
+\caption{Primary next-block forecast Brier error, weighted by scored decisions across five origins. Lower is better.}
+\label{tab:forecast}
+\small
+\input{../results/budget_revision/primary_forecast.tex}
+\end{table}
+\begin{table}[ht]
+\centering
+\caption{Primary realized retraining comparison at a 12.5 percent allowance and one-block label delay. F1 is pooled across the scored observations. Fit counts differing from their cap identify infeasible exact-budget comparisons.}
+\label{tab:primary}
+\small
+\input{../results/budget_revision/primary_retrain.tex}
+\end{table}
+\input{../results/budget_revision/primary_interpretation.tex}
+Tables~\ref{tab:forecast} and \ref{tab:primary} are generated from the decision and forecast CSVs. The supplementary evidence includes all budget fractions, delay settings, paired temporal intervals, explanation ablation and error--refit plots. No result is selected on the basis of its sign.
+\section{Limitations and conclusion}
+Each dataset supplies one observed history; rolling origins increase temporal coverage rather than independent replication. Record-order lags do not establish feature publication times. The known test horizon and fixed refit window simplify a maintenance problem that is open-ended in practice. Predicting a frozen-model F1 breach is not the same as predicting the benefit of a replacement, and the study does not yet compare continuous incremental learning or account for deployment latency and complete monitoring overhead. The evaluation is retrospective even though individual decisions obey a delayed observation clock. It cannot establish savings in deployed operations. The useful test is whether future-breach forecasts improve maintenance decisions against simpler alternatives at the same refitting allowance, not whether a complex method is invariably best.
+\begin{thebibliography}{20}
+\bibitem{gama} Gama, J. et al.: A survey on concept drift adaptation. ACM Comput. Surv. 46(4), 44 (2014). \doi{10.1145/2523813}
+\bibitem{webb} Webb, G.I. et al.: Characterizing concept drift. Data Min. Knowl. Discov. 30, 964--994 (2016). \doi{10.1007/s10618-015-0448-4}
+\bibitem{rabanser} Rabanser, S., G\"unnemann, S., Lipton, Z.C.: Failing loudly: An empirical study of methods for detecting dataset shift. NeurIPS (2019).
+\bibitem{garg} Garg, S. et al.: Leveraging unlabeled data to predict out-of-distribution performance. ICLR (2022).
+\bibitem{mougan} Mougan, C. et al.: Explanation shift: How did the distribution shift impact the model? TMLR (2025).
+\bibitem{mn} Mougan, C., Nielsen, D.S.: Monitoring model deterioration with explainable uncertainty estimation via non-parametric bootstrap. AAAI, 15037--15045 (2023). \doi{10.1609/aaai.v37i12.26755}
+\bibitem{when} When to retrain: An empirical study of retraining policies for streaming ML under concept drift, budget, and latency constraints. arXiv:2608.19488 (2026), preprint. \url{https://arxiv.org/abs/2608.19488}
+\bibitem{retrain} Retrain, alert, or rollback? A three-response decision framework for production ML under concept drift. arXiv:2611.02251 (2026), preprint. \url{https://arxiv.org/abs/2611.02251}
+\bibitem{streams} scikit-multiflow: Streaming data sets. Snapshot f1eb9f0. \url{https://github.com/scikit-multiflow/streaming-datasets}
+\bibitem{harries} Harries, M.: Splice-2 comparative evaluation: Electricity pricing. Technical Report 9905, University of New South Wales (1999).
+\bibitem{weather} Elwell, R., Polikar, R.: Incremental learning of concept drift in nonstationary environments. IEEE Trans. Neural Netw. 22(10), 1517--1531 (2011).
+\bibitem{occupancy} Candanedo, L.: Occupancy Detection [dataset]. UCI Machine Learning Repository (2016). \doi{10.24432/C5X01N}
+\end{thebibliography}
+\end{document}
