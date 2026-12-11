@@ -1,0 +1,35 @@
+name: DriftGuard incremental comparison
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'revision/incremental_compare.py'
+      - '.github/workflows/incremental-comparison.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: driftguard-incremental-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  online-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r revision/requirements.txt
+      - run: python revision/incremental_compare.py --self-test
+      - run: python revision/incremental_compare.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: driftguard-incremental-evidence
+          path: revision/results/incremental_revision/
+          if-no-files-found: warn
