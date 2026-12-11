@@ -5,7 +5,6 @@ from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
-from budget_report import bootstrap
 
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/"results"/"confirmatory_revision"
@@ -90,7 +89,39 @@ def summarize(d,a,paired,forecast):
     print(p[["domain","method","errors","budget","accepted","full_fits","sgd_steps","training_rows","total_cpu_ms","pipeline_cpu_ms","p95_wall_ms","pareto_cpu","pareto_rows"]].to_string(index=False))
     print("PRIMARY FORECASTS")
     print(forecast[forecast.delay==1].to_string(index=False))
+    paper_tables(q,verdict,paired,forecast)
     return q,verdict
+
+
+def paper_tables(q,verdict,paired,forecast):
+    """All primary methods and domains; no selected favorable cases."""
+    p=q[(q.delay==1)&(q.fraction==.125)]
+    lines=[r"\begin{tabular}{llrrrr}",r"\hline",
+           r"Stream & Method & Errors & F1 & Rows & CPU (ms) \\",r"\hline"]
+    for r in p.itertuples():
+        lines.append(f"{r.domain} & {r.method} & {int(r.errors)} & {r.pooled_f1:.3f} & {int(r.training_rows)} & {r.total_cpu_ms:.2f} "+r"\\")
+    lines.extend([r"\hline",r"\end{tabular}"])
+    (OUT/"primary_cost.tex").write_text("\n".join(lines)+"\n")
+    b=verdict.set_index("domain").loc["BikeSharing"]
+    pp=paired[(paired.domain=="BikeSharing")&(paired.delay==1)&(paired.fraction==.125)]
+    lines=[r"\begin{tabular}{lrrr}",r"\hline",
+           r"Baseline & $\Delta$ errors & Block length & 95\% interval \\",r"\hline"]
+    for r in pp.itertuples():
+        lines.append(f"{r.baseline} & {r.delta_errors} & {r.length} & [{r.ci_low:.2f}, {r.ci_high:.2f}] "+r"\\")
+    lines.extend([r"\hline",r"\end{tabular}"])
+    (OUT/"primary_bike_paired.tex").write_text("\n".join(lines)+"\n")
+    status="met" if b.primary_success else "did not meet"
+    interval="All six descriptive intervals for the two prespecified comparisons exclude zero in favor of GuardedHybrid." if b.all_descriptive_intervals_below_zero else "At least one descriptive interval does not exclude zero in favor of GuardedHybrid."
+    text=(f"On the additional Bike Sharing holdout, GuardedHybrid {status} the locked primary criterion: "
+          f"{int(b.hybrid_errors)} errors versus {int(b.periodic_errors)} for Periodic and {int(b.sgd_errors)} for OnlineSGD. "
+          +interval+" This is one additional chronological history, not a population-level significance test. "
+          "The timing medians are from three repeated local replays and are not three independent accuracy trials.")
+    (OUT/"primary_verdict.tex").write_text(text+"\n")
+    f=forecast[(forecast.domain=="BikeSharing")&(forecast.delay==1)].iloc[0]
+    (OUT/"primary_bike_forecast.tex").write_text(
+        f"The Bike Sharing risk forecast scored {int(f.n)} blocks with {int(f.events)} F1-breach events; "
+        f"its Brier error was {f.brier:.3f}, compared with {f.prior_brier:.3f} for the historical prevalence forecast.\n")
+
 
 def self_test():
     x=pd.DataFrame({"errors":[1,2,1,3,1],"cost":[3,2,4,4,3]})
