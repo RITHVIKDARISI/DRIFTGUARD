@@ -1,0 +1,36 @@
+name: DriftGuard locked additional evaluation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'revision/confirmatory_compare.py'
+      - 'revision/CONFIRMATORY_PROTOCOL.md'
+      - '.github/workflows/confirmatory-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: driftguard-confirmatory-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r revision/requirements.txt
+      - run: python revision/confirmatory_compare.py --self-test
+      - run: python revision/confirmatory_compare.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: driftguard-confirmatory-evidence
+          path: revision/results/confirmatory_revision/
+          if-no-files-found: warn
