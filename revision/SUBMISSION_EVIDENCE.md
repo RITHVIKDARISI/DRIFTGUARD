@@ -45,3 +45,7 @@
 ## Immediate local E03 continuation — 11 December 2026
 
 - Commit [e51ffa2](https://github.com/RITHVIKDARISI/DRIFTGUARD/commit/e51ffa2dd80a09291c328b88a98ad64c7ea965ca) contains the tested preliminary per-record clock, deterministic work ledger, and exploratory Occupancy-only action-benefit pilots. All five Python blob hashes match locally executed files. 12 perturbation checks and 10 unit tests passed; 24,936 overlapping counterfactual rows from 385 development blocks, no independent test. Ridge lost against a zero predictor in all 18 cells; validation selection gave 16 ties and two losses, zero wins; residual uncertainty unreliable. See [E03 report](nextgen/E03_PILOT.md). No algorithm efficacy, full cost parity or phase-completion claim. Actual metrics and hashes are in that report; exact results are regenerated locally from the archived input. Phase A source transfer remains blocked. No GitHub workflow launched or retried.
+
+## Phase A exact historical replay closure
+
+See [E02 report](nextgen/E02_PHASE_A_COMPLETE.md) and [exact replay checks](nextgen/e02_exact_replay.json). All original sources available; 3760 historical blocks exactly reproduced, zero prediction/action/error mismatches, 2768 candidate-horizon records. Historical ledger audit unchanged. No novel confirmation and no workflow dispatched; Phase B next.

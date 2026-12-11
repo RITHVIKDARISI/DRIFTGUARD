@@ -1,0 +1,160 @@
+{
+  "scope": "Historical GuardedHybrid exact Python replay, 12.5% opportunities, repeat 0, delays 1/2/4; all datasets already inspected, development only",
+  "archive_sha256": "64153d12a1736d3c343eab3345c95bf601a99b07dbf86edd26c102d3d48aba13",
+  "results": [
+    {
+      "domain": "BikeSharing",
+      "source_rows": 17379,
+      "source_sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+      "source_blob": "1592203bdf41d855ec8d254524df32e52cc2a11a",
+      "checks": [
+        {
+          "delay": 1,
+          "blocks": 215,
+          "opportunities": 26,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        },
+        {
+          "delay": 2,
+          "blocks": 215,
+          "opportunities": 26,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        },
+        {
+          "delay": 4,
+          "blocks": 213,
+          "opportunities": 26,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        }
+      ],
+      "candidate_horizon_rows": 466,
+      "output_sha256": {
+        "candidate_counterfactuals_csv": "7a41e215c48d4971b36f821c30fa35c07097004d2d0499e4833b13826489d198",
+        "candidate_summary_csv": "ffd62191ca3b9fd11ab31ec18d042097c007c9ad2dc686054833be647481caf8",
+        "legacy_reproduction_json": "36436ab97202847192107429ce371c68c74e036c8190fe5a8e0c811eba1a28f4"
+      }
+    },
+    {
+      "domain": "Electricity",
+      "source_rows": 45312,
+      "source_sha256": "cdf901433885f29eca6911f70c0eeafb50d90596c879c30c5b99f5a2e8e734ff",
+      "source_blob": "575a243311a31bc1bfdc4b8c0c003082fa9a215f",
+      "checks": [
+        {
+          "delay": 1,
+          "blocks": 563,
+          "opportunities": 70,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        },
+        {
+          "delay": 2,
+          "blocks": 563,
+          "opportunities": 70,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        },
+        {
+          "delay": 4,
+          "blocks": 561,
+          "opportunities": 70,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        }
+      ],
+      "candidate_horizon_rows": 1258,
+      "output_sha256": {
+        "candidate_counterfactuals_csv": "3b1eb671ab6ddc9a1b28816f3563368e450934839fa9aefc2028ef887058a9e9",
+        "candidate_summary_csv": "92c28158ead404e91dac275c0f621da6162e6f3c018be125e406df993b1c80e6",
+        "legacy_reproduction_json": "c8ee09336372a438bab3453aaa8ed59b9cea7b81d763f8ee0bf6c7d01db03005"
+      }
+    },
+    {
+      "domain": "Weather",
+      "source_rows": 18159,
+      "source_sha256": "3c38f05bdc5c4cb115f122414c66976e3662c875d96d7199d9e47fc46aff150e",
+      "source_blob": "670545928c96fe9bd09f419497c98ee181228b5a",
+      "checks": [
+        {
+          "delay": 1,
+          "blocks": 224,
+          "opportunities": 28,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        },
+        {
+          "delay": 2,
+          "blocks": 224,
+          "opportunities": 28,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        },
+        {
+          "delay": 4,
+          "blocks": 222,
+          "opportunities": 27,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        }
+      ],
+      "candidate_horizon_rows": 492,
+      "output_sha256": {
+        "candidate_counterfactuals_csv": "65ee35c9437d117d852afcbacb54804c6212f88466184aac21bac874c2e65ac1",
+        "candidate_summary_csv": "f07fc117af492f56e53e71ade79682788d76ac39b2a2eab4ee1a50bb9393bdcd",
+        "legacy_reproduction_json": "63da0e5e8a26fc35412aefec8b8673f27cfd50a0a8a88af474d7bdf3434d178d"
+      }
+    },
+    {
+      "domain": "Occupancy",
+      "source_rows": 20560,
+      "source_sha256": null,
+      "source_blob": null,
+      "checks": [
+        {
+          "delay": 1,
+          "blocks": 254,
+          "opportunities": 31,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        },
+        {
+          "delay": 2,
+          "blocks": 254,
+          "opportunities": 31,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        },
+        {
+          "delay": 4,
+          "blocks": 252,
+          "opportunities": 31,
+          "prediction_mismatch": 0,
+          "choice_mismatch": 0,
+          "error_mismatch": 0
+        }
+      ],
+      "candidate_horizon_rows": 552,
+      "output_sha256": {
+        "candidate_counterfactuals_csv": "c9195559f3ee62321ebe622071a689481d6dee4b6b5600cdf6816da7c843d5c9",
+        "candidate_summary_csv": "41394cf470c1f47c0ae3f8962f92c87a0ded3114d227faf47cc368a5ce0808fe",
+        "legacy_reproduction_json": "8aed0e10cb14a14910ed841bc2ced158cdd92d659020913b22bd1c4cc104600d"
+      }
+    }
+  ],
+  "total_blocks": 3760,
+  "total_candidate_horizon_rows": 2768
+}

@@ -1,0 +1,13 @@
+domain,horizon,selected,positive,zero,negative
+BikeSharing,1,52,22,14,16
+BikeSharing,4,52,29,6,17
+BikeSharing,8,51,33,2,16
+Electricity,1,175,56,78,41
+Electricity,4,175,74,44,57
+Electricity,8,174,89,33,52
+Occupancy,1,74,9,64,1
+Occupancy,4,74,11,61,2
+Occupancy,8,71,18,51,2
+Weather,1,62,15,33,14
+Weather,4,62,18,19,25
+Weather,8,61,27,9,25
