@@ -165,3 +165,23 @@ check all actual matched-budget outcomes, evaluate stronger resource-aware
 and incremental-learning comparators, audit deployment timing, review the PDF
 layout and confirm the target venue and final author metadata. The current
 revision makes no claim of universal superiority or verified deployment savings.
+
+
+### Benefit-aware follow-up
+
+The earlier three-stream budget run (Actions run 48741386120) is retained as
+historical evidence. Its risk-based policies did not consistently outperform
+periodic refitting; Occupancy also exposed infeasible budgets caused by
+single-class windows. The follow-up implements a ridge-regression predictor
+of one-block refit benefit, trained exclusively on historical counterfactuals
+with known label availability. It includes model age and a frozen-model
+indicator, then scores deployment decisions without an extra candidate fit.
+A validation-only Portfolio can select the periodic baseline. All policies
+share a past-only minority-class anchor (at most 32 earlier labeled records)
+when the recent training window contains one class.
+
+This follow-up is exploratory, not an independently confirmed result. The
+updated workflow must complete before its numerical results or generated PDF
+are considered verified. The artifact records per-origin exact-budget flags,
+anchor counts, offline benefit-training time, and policy selection. See the
+manuscript for the remaining limitations.
