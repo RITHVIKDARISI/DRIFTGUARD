@@ -1,0 +1,23 @@
+\section{Locked additional evaluation}
+\label{sec:locked}
+The follow-up protocol was committed before examining the additional test outcomes. Bike Sharing \cite{bike} provides hourly environmental and rental observations. We sort the 17,379 hourly records, predict whether rental count is at least 200 (an illustrative fixed cutoff), remove all rental-count-derived inputs, record IDs and date/year, and lag the remaining calendar and weather covariates one record. The first 60 percent of complete blocks supplies development data with the earlier four-way split; the final 40 percent is a single chronological holdout. The original three streams use the same split for exploratory context. All methods score the same eligible blocks. The additional experiment uses four update fractions and three feedback delays; the locked endpoint is 12.5 percent and one-block delay.
+
+GuardedHybrid selects the incumbent, a full refit, or one gradient step at validation-selected periodic opportunities. Each new candidate is trained before the two most recent arrived blocks. The full candidate uses the earlier 32-block window and the common minority anchor; the gradient candidate uses the block immediately preceding the two evaluation blocks. The choice minimizes log loss on those two arrived blocks, retaining the incumbent on ties. Candidate generation and selection can consume more work than a single accepted update. We count all candidates including rejected ones. This heuristic has no guaranteed next-block improvement. We compare it with Periodic, OnlineSGD and Adaptive; the comparison is matched in opportunities rather than compute or accepted replacements. The criterion fixed in advance is fewer errors than both Periodic and OnlineSGD on Bike Sharing.
+
+\begin{table}[ht]
+\centering
+\caption{Additional evaluation: all primary methods and streams. CPU is the sum of measured monitoring, adaptation and serving CPU times, median across three identical prediction replays. Rows counts training examples presented.}
+\small
+\input{../results/confirmatory_revision/primary_cost.tex}
+\end{table}
+\input{../results/confirmatory_revision/primary_verdict.tex}
+\input{../results/confirmatory_revision/primary_bike_forecast.tex}
+\begin{table}[ht]
+\centering
+\caption{Bike Sharing paired GuardedHybrid minus baseline errors. Intervals concern differences in mistakes per block, not total errors. Circular block bootstrap sensitivity is descriptive, not simultaneous or cross-domain inference.}
+\small
+\input{../results/confirmatory_revision/primary_bike_paired.tex}
+\end{table}
+
+\paragraph{Resource accounting.}
+The decision ledger includes CPU and wall time for monitoring, candidate generation and selection, and prediction with serving standardization. For Adaptive the risk monitor is evaluated online rather than precomputed; its forecasts are checked against the batch replay. Setup and validation costs, gradient steps, completed full fits, rows processed, accepted updates, latency median and 95th percentile, and process high-water RSS are recorded separately. The latter is a process-level measure, not incremental per-policy memory. Timing excludes data loading, network, deployment and operating-system service latency; repeats are not independent accuracy observations. The supplementary cost audit reports nondominated configurations by errors and measured CPU, total pipeline CPU, or training rows, plus sensitivity for objectives $E+\lambda C$ with fixed illustrative cost multipliers. These are retrospective trade-off descriptions rather than test-selected deployment policies or financial savings. Equal maintenance opportunities are not equal computational budgets.
