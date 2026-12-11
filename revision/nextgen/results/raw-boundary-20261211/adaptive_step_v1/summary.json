@@ -1,0 +1,63 @@
+{
+  "scope": "exposed historical development episodes; no confirmation; declared work proxy",
+  "selection": [
+    {
+      "fraction": 0.025,
+      "train_rows": 738,
+      "calibration_rows": 265,
+      "selected": {
+        "sgd": "Spec(mode='sgd', eta=0.05, param=0.9, margin=0.0)",
+        "adagrad": "Spec(mode='adagrad', eta=0.2, param=0.9, margin=0.0)",
+        "rms": "Spec(mode='rms', eta=0.005, param=0.99, margin=0.0)",
+        "momentum": "Spec(mode='momentum', eta=0.1, param=0.5, margin=0.0)",
+        "gate": "Spec(mode='gate', eta=0.05, param=0.0, margin=0.0)"
+      },
+      "validation_rates": {
+        "sgd": 0.2278861215538847,
+        "adagrad": 0.23058427318295738,
+        "rms": 0.22870653195488722,
+        "momentum": 0.22843436716791982,
+        "gate": 0.22891212406015038
+      },
+      "practical_gate": false
+    },
+    {
+      "fraction": 0.125,
+      "train_rows": 738,
+      "calibration_rows": 265,
+      "selected": {
+        "sgd": "Spec(mode='sgd', eta=0.05, param=0.9, margin=0.0)",
+        "adagrad": "Spec(mode='adagrad', eta=0.2, param=0.9, margin=0.0)",
+        "rms": "Spec(mode='rms', eta=0.005, param=0.99, margin=0.0)",
+        "momentum": "Spec(mode='momentum', eta=0.1, param=0.5, margin=0.0)",
+        "gate": "Spec(mode='gate', eta=0.05, param=0.0, margin=0.0)"
+      },
+      "validation_rates": {
+        "sgd": 0.2278861215538847,
+        "adagrad": 0.23058427318295738,
+        "rms": 0.22870653195488722,
+        "momentum": 0.22843436716791982,
+        "gate": 0.22891212406015038
+      },
+      "practical_gate": false
+    }
+  ],
+  "validation": 256,
+  "evaluation": 40,
+  "ledger_reconciliations": 40,
+  "cap_violations": 0,
+  "means": {
+    "adagrad": -0.0020930452335567477,
+    "gate": -0.08171073282769836,
+    "momentum": -0.03569956856167793,
+    "rms": -0.053123008193327464,
+    "sgd": 0.0
+  },
+  "worst": {
+    "adagrad": -0.14990859232175502,
+    "gate": -0.33796296296296297,
+    "momentum": -0.1574074074074074,
+    "rms": -0.18055555555555555,
+    "sgd": 0.0
+  }
+}

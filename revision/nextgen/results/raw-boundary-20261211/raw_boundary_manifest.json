@@ -1,0 +1,84 @@
+{
+  "scope": "exposed development only, no confirmation",
+  "runtime": {
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "threads": 1
+  },
+  "files": {
+    "raw_boundary_audit.py": {
+      "bytes": 3120,
+      "sha256": "64b6df61e7bc23cdf9935cb6b111a3170ae923728504a78ee477d9950db67db9",
+      "git_blob": "17f4eb0f163b431f4ad05de19d3dfe8b01679ad0"
+    },
+    "adaptive_step.py": {
+      "bytes": 10409,
+      "sha256": "f9a1fcc64ecc3fb50ecb8eb0ad6b113902c7bbae70d6a7ed149bcf4bd9b0be5e",
+      "git_blob": "5d660da91172fa73a21e557aaee31125e2d0b1d8"
+    },
+    "test_adaptive_step.py": {
+      "bytes": 3456,
+      "sha256": "525b3a9c91efc6864a8743fd0169b3ae8b3873f5e7f3a68b9e759ed611162c67",
+      "git_blob": "248da023e1d143c7e5a21f4cc29997bf5bb05701"
+    },
+    "adaptive_step_tests.log": {
+      "bytes": 2561,
+      "sha256": "8a901240df1e17843e8d870075aead8b6c4975f9e937fc334bd125eff5238eae",
+      "git_blob": "ff69061079eccc2a7000b4f2b5ed5ef212f31427"
+    },
+    "raw_boundary_v3.log": {
+      "bytes": 4305,
+      "sha256": "aaaa4aa20ff089e431319062c5e2649e0d83247778992f58aa198c78a39fc31a",
+      "git_blob": "af4a3413cd743c34f201a332d4bde2a557d55463"
+    },
+    "adaptive_step_v1.log": {
+      "bytes": 2038,
+      "sha256": "99359602b4fabbacaf85adae09b9d3ba46d2fa7e98b4759a8a6d77f34433d6e5",
+      "git_blob": "6e6f83063964b91defe9b2285a9c6efa757d3c1b"
+    },
+    "raw_boundary_v3/audit.json": {
+      "bytes": 2370,
+      "sha256": "5d4c08ad4d40d9c78ef56a37a4597ae12a92af1f22bcbd36d75e3e1aea2dd5e2",
+      "git_blob": "95721addfbead27f37bd8692de47d79e21dcb8e6"
+    },
+    "raw_boundary_v3/boundary_checks.csv": {
+      "bytes": 529,
+      "sha256": "fb797e03f675e76e5ebadd6c5df9d26694b240fa8cf558b1bf1b4e57f407f5c7",
+      "git_blob": "b8d7cba0ba74983b3fb8f728a0aa9edd377d0427"
+    },
+    "raw_boundary_v3/raw_matched/summary.json": {
+      "bytes": 1935,
+      "sha256": "ead68e9bff8eab9ab16ddae60b734125658784400761184d0b849b1d649cd596",
+      "git_blob": "e5c4c0abe853038542339cc5b6e95823907a0da6"
+    },
+    "raw_boundary_v3/raw_matched/paired.csv": {
+      "bytes": 1617,
+      "sha256": "dfcef0b39a82a5bfb70aea5009ea328c9c2cf2a429d06bddfc686f42285f61ad",
+      "git_blob": "163a950a28351444b1f05c2a3974f1c1fadbc7ba"
+    },
+    "raw_boundary_v3/raw_matched/trajectories.csv": {
+      "bytes": 76670,
+      "sha256": "cdb522dab6aa84c98191087f2ec37ff1c845d5bbb1d52e43c59b2c5b57c750c1",
+      "git_blob": "fef5cab8832b1876bd111fec0ee4b324be22f55b"
+    },
+    "adaptive_step_v1/summary.json": {
+      "bytes": 2038,
+      "sha256": "99359602b4fabbacaf85adae09b9d3ba46d2fa7e98b4759a8a6d77f34433d6e5",
+      "git_blob": "6e6f83063964b91defe9b2285a9c6efa757d3c1b"
+    },
+    "adaptive_step_v1/paired.csv": {
+      "bytes": 2656,
+      "sha256": "990679947ff2ae45150693c55bf7e709b06341a75d8bc0ca311b023c8764f6cb",
+      "git_blob": "3fe230fa6419884e8ba9feb5622bcc1e0cfe6016"
+    },
+    "adaptive_step_v1/trajectories.csv": {
+      "bytes": 51637,
+      "sha256": "90f176715be91bb884b4cad6d3314d35e3a7e9ef253d2a15c7aafa6900234ff4",
+      "git_blob": "1cf34e3bb8322914a462ed7cd100a39a578f79aa"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "scope": "known development histories; raw boundary correction",
+  "checks_passed": 8,
+  "old_noninvariant": 8,
+  "boundary_checks": [
+    {
+      "domain": "BikeSharing",
+      "warmup": 12,
+      "cutoff": 14,
+      "served_prefix_records": 64,
+      "old_max_logit_delta": 0.36778445525116044,
+      "old_prediction_mismatches": 0,
+      "raw_max_logit_delta": 0.0,
+      "raw_prediction_mismatches": 0
+    },
+    {
+      "domain": "BikeSharing",
+      "warmup": 24,
+      "cutoff": 26,
+      "served_prefix_records": 64,
+      "old_max_logit_delta": 0.5245173776505628,
+      "old_prediction_mismatches": 0,
+      "raw_max_logit_delta": 0.0,
+      "raw_prediction_mismatches": 0
+    },
+    {
+      "domain": "Electricity",
+      "warmup": 12,
+      "cutoff": 14,
+      "served_prefix_records": 64,
+      "old_max_logit_delta": 1.197777987904658e-12,
+      "old_prediction_mismatches": 0,
+      "raw_max_logit_delta": 0.0,
+      "raw_prediction_mismatches": 0
+    },
+    {
+      "domain": "Electricity",
+      "warmup": 24,
+      "cutoff": 26,
+      "served_prefix_records": 64,
+      "old_max_logit_delta": 2.9659608102861057e-13,
+      "old_prediction_mismatches": 0,
+      "raw_max_logit_delta": 0.0,
+      "raw_prediction_mismatches": 0
+    },
+    {
+      "domain": "Weather",
+      "warmup": 12,
+      "cutoff": 14,
+      "served_prefix_records": 64,
+      "old_max_logit_delta": 7.105427357601002e-15,
+      "old_prediction_mismatches": 0,
+      "raw_max_logit_delta": 0.0,
+      "raw_prediction_mismatches": 0
+    },
+    {
+      "domain": "Weather",
+      "warmup": 24,
+      "cutoff": 26,
+      "served_prefix_records": 64,
+      "old_max_logit_delta": 1.1102230246251565e-14,
+      "old_prediction_mismatches": 0,
+      "raw_max_logit_delta": 0.0,
+      "raw_prediction_mismatches": 0
+    },
+    {
+      "domain": "Occupancy",
+      "warmup": 12,
+      "cutoff": 14,
+      "served_prefix_records": 64,
+      "old_max_logit_delta": 6.690203946391193e-12,
+      "old_prediction_mismatches": 0,
+      "raw_max_logit_delta": 0.0,
+      "raw_prediction_mismatches": 0
+    },
+    {
+      "domain": "Occupancy",
+      "warmup": 24,
+      "cutoff": 26,
+      "served_prefix_records": 64,
+      "old_max_logit_delta": 2.3312463071079037e-12,
+      "old_prediction_mismatches": 0,
+      "raw_max_logit_delta": 0.0,
+      "raw_prediction_mismatches": 0
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+domain,warmup,cutoff,served_prefix_records,old_max_logit_delta,old_prediction_mismatches,raw_max_logit_delta,raw_prediction_mismatches
+BikeSharing,12,14,64,0.36778445525116044,0,0.0,0
+BikeSharing,24,26,64,0.5245173776505628,0,0.0,0
+Electricity,12,14,64,1.197777987904658e-12,0,0.0,0
+Electricity,24,26,64,2.9659608102861057e-13,0,0.0,0
+Weather,12,14,64,7.105427357601002e-15,0,0.0,0
+Weather,24,26,64,1.1102230246251565e-14,0,0.0,0
+Occupancy,12,14,64,6.690203946391193e-12,0,0.0,0
+Occupancy,24,26,64,2.3312463071079037e-12,0,0.0,0

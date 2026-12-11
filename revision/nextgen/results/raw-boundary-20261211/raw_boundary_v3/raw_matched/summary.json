@@ -1,0 +1,64 @@
+{
+  "scope": "exploratory: previously exposed chronological histories; equal SGD step size; proxy cost not measured parity",
+  "selection": [
+    {
+      "fraction": 0.025,
+      "eta": 0.05,
+      "train_rows": 738,
+      "calibration_rows": 265,
+      "validation_rates": {
+        "sgd": 0.2278861215538847,
+        "sparse": 0.2278861215538847,
+        "periodic_override": 0.23062734962406017
+      },
+      "validation_relative_by_domain": {
+        "BikeSharing": 0.0,
+        "Electricity": 0.0,
+        "Weather": 0.0,
+        "Occupancy": 0.0
+      },
+      "sparse_passes_gate": false,
+      "selected": {
+        "sgd": "Spec(interval=8, threshold=0.02, eta=0.05, alpha=10.0, lower=False)",
+        "sparse": "Spec(interval=16, threshold=0.0, eta=0.05, alpha=10.0, lower=False)",
+        "periodic_override": "Spec(interval=4, threshold=0.0, eta=0.05, alpha=10.0, lower=False)"
+      }
+    },
+    {
+      "fraction": 0.125,
+      "eta": 0.05,
+      "train_rows": 738,
+      "calibration_rows": 265,
+      "validation_rates": {
+        "sgd": 0.2278861215538847,
+        "sparse": 0.2278861215538847,
+        "periodic_override": 0.23302592418546367
+      },
+      "validation_relative_by_domain": {
+        "BikeSharing": 0.0,
+        "Electricity": 0.0,
+        "Weather": 0.0,
+        "Occupancy": 0.0
+      },
+      "sparse_passes_gate": false,
+      "selected": {
+        "sgd": "Spec(interval=8, threshold=0.02, eta=0.05, alpha=10.0, lower=False)",
+        "sparse": "Spec(interval=16, threshold=0.0, eta=0.05, alpha=10.0, lower=True)",
+        "periodic_override": "Spec(interval=32, threshold=0.0, eta=0.05, alpha=10.0, lower=False)"
+      }
+    }
+  ],
+  "validation": 360,
+  "evaluation": 24,
+  "cap_violations": 0,
+  "means": {
+    "periodic_override": -0.053590391927520686,
+    "sgd": 0.0,
+    "sparse": 0.0
+  },
+  "worst": {
+    "periodic_override": -0.2916666666666667,
+    "sgd": 0.0,
+    "sparse": 0.0
+  }
+}

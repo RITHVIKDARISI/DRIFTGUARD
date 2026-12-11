@@ -57,3 +57,7 @@ See [E02 report](nextgen/E02_PHASE_A_COMPLETE.md) and [exact replay checks](next
 ## Baseline-reserved sparse and DWM-cap continuation
 
 See [continuation evidence](nextgen/CONTINUATION_EVIDENCE.md). Matched sparse controller -2.1953% average reduction vs tuned SGD, both validation gates fail; DWM-cap ties at higher work. 25 local tests, 384 exact same-machine non-timing trajectory matches and 80 isolated timing runs. No protocol lock, independent confirmation or full measured-cost guarantee. Prior results and manuscript unchanged.
+
+## Raw-input boundary correction and adaptive step comparison
+
+See [RAW_BOUNDARY_EVIDENCE.md](nextgen/RAW_BOUNDARY_EVIDENCE.md). Outer 32-block scaling/clipping can alter earlier logits in 12/24-block warmup checks; corrected raw path is exactly invariant in all 8 cases. Prior results preserved, affected real-data evidence requires reruns. Corrected sparse: 384 trajectories, ties SGD with extra monitoring. Incremental comparison: 296 trajectories, 40 charge reconciliations, learned gate -8.17% mean relative mistake reduction. 31 tests pass, no declared cap violations. No external reproduction, hard measured resource bound, superiority, protocol lock or confirmation. Manuscript unchanged.
