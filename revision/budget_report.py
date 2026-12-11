@@ -27,6 +27,41 @@ def bootstrap(diffs, length, seed=902, draws=2000):
     return np.quantile(total/count,[.025,.975])
 
 
+
+def paper_tables(agg):
+    """Report every primary policy; never select only winning cases."""
+    main=agg[(agg.delay==1)&(agg.budget_fraction==.125)].copy()
+    main=main[~((main.domain=="Electricity")&(main["mode"]=="lag1_all"))]
+    lines=[r"\begin{tabular}{llrrr}",r"\hline",
+           r"Stream & Policy & Errors & Fits / cap & F1 \\",r"\hline"]
+    for _,r in main.iterrows():
+        lines.append(f"{r.domain} & {r.policy} & {r.errors} & {r.fits}/{r.budget} & {r.pooled_f1:.3f} "+r"\\")
+    lines += [r"\hline",r"\end{tabular}"]
+    (OUT/"primary_retrain.tex").write_text("\n".join(lines)+"\n")
+    f=pd.read_csv(OUT/"forecast.csv")
+    f=f[(f.delay==1)&~((f.domain=="Electricity")&(f["mode"]=="lag1_all"))].copy()
+    f["weighted"]=f.brier*f.n
+    f=f.groupby(["domain","method"])[["weighted","n"]].sum().reset_index()
+    f["brier"]=f.weighted/f.n
+    p=f.pivot(index="domain",columns="method",values="brier")
+    methods=["Prior","DelayedF1","NoEDS","Full","Adaptive"]
+    lines=[r"\begin{tabular}{lrrrrr}",r"\hline",
+           "Stream & "+" & ".join(methods)+r" \\",r"\hline"]
+    for domain,r in p.iterrows():
+        lines.append(domain+" & "+" & ".join(f"{r[m]:.3f}" for m in methods)+r" \\")
+    lines += [r"\hline",r"\end{tabular}"]
+    (OUT/"primary_forecast.tex").write_text("\n".join(lines)+"\n")
+    a=main.pivot(index="domain",columns="policy",values="errors")
+    b=main.pivot(index="domain",columns="policy",values="fits")
+    wins=[d for d in a.index if a.loc[d,"Adaptive"]<a.loc[d,"Periodic"] and b.loc[d,"Adaptive"]==b.loc[d,"Periodic"]]
+    losses=[d for d in a.index if a.loc[d,"Adaptive"]>a.loc[d,"Periodic"] and b.loc[d,"Adaptive"]==b.loc[d,"Periodic"]]
+    unmatched=[d for d in a.index if b.loc[d,"Adaptive"]!=b.loc[d,"Periodic"]]
+    text=(f"At the primary 12.5 percent cap, Adaptive made fewer mistakes than Periodic at equal realized refit counts on {len(wins)} of {len(a)} streams, and more on {len(losses)}. "
+          f"The aggregate counts differed on {len(unmatched)} streams; these comparisons cannot be interpreted as equal-budget improvements. "
+          "The paired ledger and per-origin feasibility flags accompany the aggregate results. "
+          "These descriptive comparisons do not establish superiority on unseen streams.")
+    (OUT/"primary_interpretation.tex").write_text(text+"\n")
+
 def main():
     d = pd.read_csv(OUT/"decisions.csv")
     s = pd.read_csv(OUT/"retrain.csv")
@@ -38,13 +73,14 @@ def main():
         fit_cpu_ms=("fit_cpu_ms","sum"),all_origins_exact=("exact_budget","all")).reset_index()
     agg["pooled_f1"] = 2*agg.tp/np.maximum(1,2*agg.tp+agg.fp+agg.fn)
     agg.to_csv(OUT/"aggregate.csv",index=False)
+    paper_tables(agg)
     comparisons=[]
     for key, g in d.groupby(KEYS):
         if key[-1] in (0.,1.):
             continue
         p=g.pivot(index=["fold","target_block"],columns="policy",values="errors")
         assert not p.isna().any().any()
-        for method in ("Random","DelayedF1","Full","Adaptive"):
+        for method in ("Random","DelayedF1","LiveDelayed","Full","Adaptive"):
             paired=p[method]-p["Periodic"]
             diffs=[v.to_numpy() for _,v in paired.groupby(level=0)]
             a=agg
