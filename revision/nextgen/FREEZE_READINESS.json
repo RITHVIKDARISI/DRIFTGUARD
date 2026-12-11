@@ -17,12 +17,12 @@
     {
       "gate": "scientific_effectiveness_G5",
       "status": "failed_or_open",
-      "reason": "Latest proposed threshold gate fails 3% validation improvement; prior learned gates lose or tie SGD; official ARF is a stronger comparator"
+      "reason": "Residual and official HAT shadow gates failed practical and worst-history downside criteria on six exposed development histories. Best mean vs SGD +0.99%/+1.13%, corresponding vs ARF -12.83%/-11.80%. HAT oracle headroom is not deployable evidence."
     },
     {
       "gate": "full_resource_accounting_G4",
       "status": "partial",
-      "reason": "Measured CPU transactions integrated into SGD and official ARF; calibrated development admission 0/16 observed total-cap violations, but earlier 4/32 violations retained; full-system resource parity, multi-repeat validation, all-controller integration and independent audit open."
+      "reason": "Measured transactions tested on SGD/ARF and new hybrid experts. One unselected HAT validation cap violation retained, zero selected evaluation total-cap violations; six always-HAT block deadline misses; measured overhead substantial. Full system parity and external audit still open."
     },
     {
       "gate": "causal_correctness_G3",

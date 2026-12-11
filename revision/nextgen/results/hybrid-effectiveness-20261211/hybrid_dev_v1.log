@@ -1,0 +1,174 @@
+selection {'selected': [{'mode': 'sgd', 'eta': 0.05, 'rate': 0.2, 'margin': 0.0, 'interval': 1}, {'mode': 'arf', 'eta': 0.05, 'rate': 0.2, 'margin': 0.0, 'interval': 1}, {'mode': 'always', 'eta': 0.05, 'rate': 0.2, 'margin': 0, 'interval': 1}, {'mode': 'gate', 'eta': 0.05, 'rate': 0.8, 'margin': 0, 'interval': 4}], 'validation_rates': {"Spec(mode='sgd', eta=0.025, rate=0.2, margin=0.0, interval=1)": 0.22989113408521306, "Spec(mode='sgd', eta=0.05, rate=0.2, margin=0.0, interval=1)": 0.2278861215538847, "Spec(mode='sgd', eta=0.1, rate=0.2, margin=0.0, interval=1)": 0.2351170895989975, "Spec(mode='sgd', eta=0.2, rate=0.2, margin=0.0, interval=1)": 0.24606633771929826, "Spec(mode='sgd', eta=0.4, rate=0.2, margin=0.0, interval=1)": 0.24259281015037593, "Spec(mode='arf', eta=0.05, rate=0.2, margin=0.0, interval=1)": 0.19853735902255637, "Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)": 0.22761004072681704, "Spec(mode='always', eta=0.05, rate=0.8, margin=0, interval=1)": 0.24107730263157895, "Spec(mode='gate', eta=0.05, rate=0.2, margin=0, interval=1)": 0.23153391290726816, "Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=1)": 0.23592575187969927, "Spec(mode='gate', eta=0.05, rate=0.2, margin=0.02, interval=1)": 0.23198034147869673, "Spec(mode='gate', eta=0.05, rate=0.8, margin=0.02, interval=1)": 0.23608043546365914, "Spec(mode='gate', eta=0.05, rate=0.2, margin=0, interval=4)": 0.2316220238095238, "Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)": 0.2306978383458647}, 'profiles': {"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)": {'mandatory': 1066120, 'closing': 1722142, 'optional': 500000}, "Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)": {'mandatory': 5531210, 'closing': 1649542, 'optional': 500000}}, 'validation_cpu_eligible': {"Spec(mode='sgd', eta=0.05, rate=0.2, margin=0.0, interval=1)": True, "Spec(mode='arf', eta=0.05, rate=0.2, margin=0.0, interval=1)": True, "Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)": True, "Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)": True}}
+evaluation BikeSharing
+evaluation Electricity
+evaluation Weather
+evaluation Occupancy
+evaluation SP500Direction
+evaluation WaterFlowDirection
+{
+  "scope": "all six histories already exposed development only",
+  "dependencies": {
+    "river": "0.27.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "narwhals": "2.28.0"
+  },
+  "validation_runs": 56,
+  "evaluation_runs": 48,
+  "causal_checks": 48,
+  "ledger_sha256": "c26a66e2529b3104e21a03025b073cffd70e149393605a8be2737a98e3102b3b",
+  "selection": {
+    "selected": [
+      {
+        "mode": "sgd",
+        "eta": 0.05,
+        "rate": 0.2,
+        "margin": 0.0,
+        "interval": 1
+      },
+      {
+        "mode": "arf",
+        "eta": 0.05,
+        "rate": 0.2,
+        "margin": 0.0,
+        "interval": 1
+      },
+      {
+        "mode": "always",
+        "eta": 0.05,
+        "rate": 0.2,
+        "margin": 0,
+        "interval": 1
+      },
+      {
+        "mode": "gate",
+        "eta": 0.05,
+        "rate": 0.8,
+        "margin": 0,
+        "interval": 4
+      }
+    ],
+    "validation_rates": {
+      "Spec(mode='sgd', eta=0.025, rate=0.2, margin=0.0, interval=1)": 0.22989113408521306,
+      "Spec(mode='sgd', eta=0.05, rate=0.2, margin=0.0, interval=1)": 0.2278861215538847,
+      "Spec(mode='sgd', eta=0.1, rate=0.2, margin=0.0, interval=1)": 0.2351170895989975,
+      "Spec(mode='sgd', eta=0.2, rate=0.2, margin=0.0, interval=1)": 0.24606633771929826,
+      "Spec(mode='sgd', eta=0.4, rate=0.2, margin=0.0, interval=1)": 0.24259281015037593,
+      "Spec(mode='arf', eta=0.05, rate=0.2, margin=0.0, interval=1)": 0.19853735902255637,
+      "Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)": 0.22761004072681704,
+      "Spec(mode='always', eta=0.05, rate=0.8, margin=0, interval=1)": 0.24107730263157895,
+      "Spec(mode='gate', eta=0.05, rate=0.2, margin=0, interval=1)": 0.23153391290726816,
+      "Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=1)": 0.23592575187969927,
+      "Spec(mode='gate', eta=0.05, rate=0.2, margin=0.02, interval=1)": 0.23198034147869673,
+      "Spec(mode='gate', eta=0.05, rate=0.8, margin=0.02, interval=1)": 0.23608043546365914,
+      "Spec(mode='gate', eta=0.05, rate=0.2, margin=0, interval=4)": 0.2316220238095238,
+      "Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)": 0.2306978383458647
+    },
+    "profiles": {
+      "Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)": {
+        "mandatory": 1066120,
+        "closing": 1722142,
+        "optional": 500000
+      },
+      "Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)": {
+        "mandatory": 5531210,
+        "closing": 1649542,
+        "optional": 500000
+      }
+    },
+    "validation_cpu_eligible": {
+      "Spec(mode='sgd', eta=0.05, rate=0.2, margin=0.0, interval=1)": true,
+      "Spec(mode='arf', eta=0.05, rate=0.2, margin=0.0, interval=1)": true,
+      "Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)": true,
+      "Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)": true
+    }
+  },
+  "aggregate": [
+    {
+      "mode": "always",
+      "cap": 100000,
+      "mean_rel_sgd": 0.007200326968241618,
+      "mean_rel_arf": -0.13555820850829994,
+      "mean_rel_best": -0.1376944713311778,
+      "worst_rel_best": -0.6041666666666666,
+      "violations": 0,
+      "mean_cpu": 7693.221922434073
+    },
+    {
+      "mode": "always",
+      "cap": 500000,
+      "mean_rel_sgd": 0.007200326968241618,
+      "mean_rel_arf": -0.13555820850829994,
+      "mean_rel_best": -0.1376944713311778,
+      "worst_rel_best": -0.6041666666666666,
+      "violations": 0,
+      "mean_cpu": 8371.692796376203
+    },
+    {
+      "mode": "arf",
+      "cap": 100000,
+      "mean_rel_sgd": 0.1062333850869362,
+      "mean_rel_arf": 0.0,
+      "mean_rel_best": -0.0021150592216582064,
+      "worst_rel_best": -0.012690355329949238,
+      "violations": 0,
+      "mean_cpu": 80352.04674935936
+    },
+    {
+      "mode": "arf",
+      "cap": 500000,
+      "mean_rel_sgd": 0.1062333850869362,
+      "mean_rel_arf": 0.0,
+      "mean_rel_best": -0.0021150592216582064,
+      "worst_rel_best": -0.012690355329949238,
+      "violations": 0,
+      "mean_cpu": 81780.26614354257
+    },
+    {
+      "mode": "gate",
+      "cap": 100000,
+      "mean_rel_sgd": 0.00991900043421527,
+      "mean_rel_arf": -0.12827278961329872,
+      "mean_rel_best": -0.13036134433343236,
+      "worst_rel_best": -0.5,
+      "violations": 0,
+      "mean_cpu": 6341.323472108859
+    },
+    {
+      "mode": "gate",
+      "cap": 500000,
+      "mean_rel_sgd": -0.001500976397322211,
+      "mean_rel_arf": -0.140678004046769,
+      "mean_rel_best": -0.14277716056751247,
+      "worst_rel_best": -0.5,
+      "violations": 0,
+      "mean_cpu": 6560.040845901407
+    },
+    {
+      "mode": "sgd",
+      "cap": 100000,
+      "mean_rel_sgd": 0.0,
+      "mean_rel_arf": -0.1387893253675122,
+      "mean_rel_best": -0.14087788008764587,
+      "worst_rel_best": -0.5,
+      "violations": 0,
+      "mean_cpu": 3663.782171103856
+    },
+    {
+      "mode": "sgd",
+      "cap": 500000,
+      "mean_rel_sgd": 0.0,
+      "mean_rel_arf": -0.1387893253675122,
+      "mean_rel_best": -0.14087788008764587,
+      "worst_rel_best": -0.5,
+      "violations": 0,
+      "mean_cpu": 3668.824335144651
+    }
+  ],
+  "limitations": [
+    "one timing run per condition; actual admission timing-dependent",
+    "same observed caps not hard equality; input loading, gzip serialization and offline selection outside replay cap",
+    "both shadow predictions and optional training charged; not multi-horizon action estimator",
+    "all data exposed; short additional histories full episodes, four old tails; no independent inference"
+  ]
+}

@@ -1,0 +1,25 @@
+domain,stage,mode,spec,cap,records,errors,linear_errors,shadow_errors,oracle_block_errors,oracle_row_errors,blocks,train_visits,events,overrun_ns,cpu_ns,arf_errors,oracle_block_rel_arf,oracle_row_rel_arf
+BikeSharing,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",100000,2208,528,547,528,510,483,69,2208,279,0,21476310,493,-0.034482758620689655,0.02028397565922921
+BikeSharing,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",500000,2208,528,547,528,510,483,69,2208,279,0,19285501,493,-0.034482758620689655,0.02028397565922921
+BikeSharing,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",100000,2208,547,547,667,533,449,69,2208,228,0,13748544,493,-0.08113590263691683,0.08924949290060852
+BikeSharing,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",500000,2208,575,547,650,520,424,69,2208,228,0,14318371,493,-0.05476673427991886,0.13995943204868155
+Electricity,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",100000,6400,2042,2028,2042,1805,1645,200,6400,803,0,41341123,1870,0.034759358288770054,0.12032085561497326
+Electricity,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",500000,6400,2042,2028,2042,1805,1645,200,6400,803,0,44488635,1870,0.034759358288770054,0.12032085561497326
+Electricity,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",100000,6400,2030,2028,2237,1900,1699,200,6400,653,0,36984231,1870,-0.016042780748663103,0.09144385026737968
+Electricity,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",500000,6400,2014,2028,2213,1776,1471,200,6400,653,0,38282562,1870,0.05026737967914439,0.21336898395721926
+Weather,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",100000,2304,688,744,688,652,554,72,2304,291,0,17401338,703,0.07254623044096728,0.2119487908961593
+Weather,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",500000,2304,688,744,688,652,554,72,2304,291,0,16481930,703,0.07254623044096728,0.2119487908961593
+Weather,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",100000,2304,702,744,690,674,607,72,2304,237,0,14130031,703,0.041251778093883355,0.13655761024182078
+Weather,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",500000,2304,720,744,702,641,527,72,2304,237,0,14476607,703,0.08819345661450925,0.2503556187766714
+Occupancy,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",100000,2688,231,216,231,149,147,84,2688,339,0,17842885,144,-0.034722222222222224,-0.020833333333333332
+Occupancy,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",500000,2688,231,216,231,149,147,84,2688,339,0,17632572,144,-0.034722222222222224,-0.020833333333333332
+Occupancy,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",100000,2688,216,216,245,213,212,84,2688,276,0,15980484,144,-0.4791666666666667,-0.4722222222222222
+Occupancy,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",500000,2688,216,216,254,181,179,84,2688,276,0,16086271,144,-0.2569444444444444,-0.24305555555555555
+SP500Direction,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",100000,832,403,394,403,378,361,26,832,107,0,6451239,399,0.05263157894736842,0.09523809523809523
+SP500Direction,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",500000,832,403,394,403,378,361,26,832,107,0,6390877,399,0.05263157894736842,0.09523809523809523
+SP500Direction,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",100000,832,394,394,420,389,350,26,832,88,0,5615244,399,0.02506265664160401,0.12280701754385964
+SP500Direction,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",500000,832,396,394,399,373,314,26,832,88,0,6283838,399,0.06516290726817042,0.21303258145363407
+WaterFlowDirection,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",100000,800,239,247,239,234,230,25,800,103,0,6422925,226,-0.035398230088495575,-0.017699115044247787
+WaterFlowDirection,evaluation,always,"Spec(mode='always', eta=0.05, rate=0.2, margin=0, interval=1)",500000,800,239,247,239,234,230,25,800,103,0,10519790,226,-0.035398230088495575,-0.017699115044247787
+WaterFlowDirection,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",100000,800,246,247,244,240,237,25,800,85,0,5772337,226,-0.061946902654867256,-0.048672566371681415
+WaterFlowDirection,evaluation,gate,"Spec(mode='gate', eta=0.05, rate=0.8, margin=0, interval=4)",500000,800,245,247,240,234,231,25,800,85,0,5658728,226,-0.035398230088495575,-0.022123893805309734

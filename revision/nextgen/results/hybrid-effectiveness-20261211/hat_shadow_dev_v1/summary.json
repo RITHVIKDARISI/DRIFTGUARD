@@ -1,0 +1,191 @@
+{
+  "scope": "all six histories already exposed development only",
+  "dependencies": {
+    "river": "0.27.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "narwhals": "2.28.0"
+  },
+  "validation_runs": 40,
+  "evaluation_runs": 60,
+  "causal_checks": 60,
+  "ledger_sha256": "4359fa0fc23b59fda95b482f06f1aebdcd80dea6a032457b9080e6913a9fb84d",
+  "selection": {
+    "selected": [
+      {
+        "mode": "sgd",
+        "eta": 0.05,
+        "rate": 0.2,
+        "margin": 0.0,
+        "interval": 1
+      },
+      {
+        "mode": "arf",
+        "eta": 0.05,
+        "rate": 0.2,
+        "margin": 0.0,
+        "interval": 1
+      },
+      {
+        "mode": "hat",
+        "eta": 0.05,
+        "rate": 128,
+        "margin": 0.0,
+        "interval": 1
+      },
+      {
+        "mode": "always",
+        "eta": 0.05,
+        "rate": 128,
+        "margin": 0,
+        "interval": 1
+      },
+      {
+        "mode": "gate",
+        "eta": 0.05,
+        "rate": 32,
+        "margin": 0.02,
+        "interval": 1
+      }
+    ],
+    "validation_rates": {
+      "Spec(mode='sgd', eta=0.05, rate=0.2, margin=0.0, interval=1)": 0.2278861215538847,
+      "Spec(mode='arf', eta=0.05, rate=0.2, margin=0.0, interval=1)": 0.19853735902255637,
+      "Spec(mode='hat', eta=0.05, rate=32, margin=0.0, interval=1)": 0.2150199718045113,
+      "Spec(mode='hat', eta=0.05, rate=128, margin=0.0, interval=1)": 0.21426613408521303,
+      "Spec(mode='always', eta=0.05, rate=32, margin=0, interval=1)": 0.21774161967418545,
+      "Spec(mode='always', eta=0.05, rate=128, margin=0, interval=1)": 0.21762413847117795,
+      "Spec(mode='gate', eta=0.05, rate=32, margin=0, interval=1)": 0.22879464285714285,
+      "Spec(mode='gate', eta=0.05, rate=128, margin=0, interval=1)": 0.2293800908521303,
+      "Spec(mode='gate', eta=0.05, rate=32, margin=0.02, interval=1)": 0.2270970394736842,
+      "Spec(mode='gate', eta=0.05, rate=128, margin=0.02, interval=1)": 0.2323641134085213
+    },
+    "profiles": {
+      "Spec(mode='always', eta=0.05, rate=128, margin=0, interval=1)": {
+        "mandatory": 7850572,
+        "closing": 2180339,
+        "optional": 29562765
+      },
+      "Spec(mode='gate', eta=0.05, rate=32, margin=0.02, interval=1)": {
+        "mandatory": 2597254,
+        "closing": 2113634,
+        "optional": 18553232
+      }
+    },
+    "validation_cpu_eligible": {
+      "Spec(mode='sgd', eta=0.05, rate=0.2, margin=0.0, interval=1)": true,
+      "Spec(mode='arf', eta=0.05, rate=0.2, margin=0.0, interval=1)": true,
+      "Spec(mode='hat', eta=0.05, rate=128, margin=0.0, interval=1)": true,
+      "Spec(mode='always', eta=0.05, rate=128, margin=0, interval=1)": true,
+      "Spec(mode='gate', eta=0.05, rate=32, margin=0.02, interval=1)": true
+    }
+  },
+  "aggregate": [
+    {
+      "mode": "always",
+      "cap": 100000,
+      "mean_rel_sgd": -0.9660901350379381,
+      "mean_rel_arf": -1.5833040521953883,
+      "mean_rel_best": -1.588303631246375,
+      "worst_rel_best": -9.07638888888889,
+      "violations": 0,
+      "mean_cpu": 48549.746285218534
+    },
+    {
+      "mode": "always",
+      "cap": 500000,
+      "mean_rel_sgd": -0.10698687137303975,
+      "mean_rel_arf": -0.2922510779181274,
+      "mean_rel_best": -0.2972636092464482,
+      "worst_rel_best": -1.2916666666666667,
+      "violations": 0,
+      "mean_cpu": 171693.2072993256
+    },
+    {
+      "mode": "arf",
+      "cap": 100000,
+      "mean_rel_sgd": 0.1062333850869362,
+      "mean_rel_arf": 0.0,
+      "mean_rel_best": -0.00516795865633075,
+      "worst_rel_best": -0.031007751937984496,
+      "violations": 0,
+      "mean_cpu": 85828.91774889098
+    },
+    {
+      "mode": "arf",
+      "cap": 500000,
+      "mean_rel_sgd": 0.1062333850869362,
+      "mean_rel_arf": 0.0,
+      "mean_rel_best": -0.00516795865633075,
+      "worst_rel_best": -0.031007751937984496,
+      "violations": 0,
+      "mean_cpu": 86832.0322164573
+    },
+    {
+      "mode": "gate",
+      "cap": 100000,
+      "mean_rel_sgd": 0.005308410588411849,
+      "mean_rel_arf": -0.12824645687533523,
+      "mean_rel_best": -0.1334403200863343,
+      "worst_rel_best": -0.4027777777777778,
+      "violations": 0,
+      "mean_cpu": 86825.79607934876
+    },
+    {
+      "mode": "gate",
+      "cap": 500000,
+      "mean_rel_sgd": 0.011252592531679597,
+      "mean_rel_arf": -0.1179587807153064,
+      "mean_rel_best": -0.12315264392630547,
+      "worst_rel_best": -0.3194444444444444,
+      "violations": 0,
+      "mean_cpu": 166043.19933956306
+    },
+    {
+      "mode": "hat",
+      "cap": 100000,
+      "mean_rel_sgd": -0.10945235460775377,
+      "mean_rel_arf": -0.29492487470957124,
+      "mean_rel_best": -0.29993740603789204,
+      "worst_rel_best": -1.2916666666666667,
+      "violations": 0,
+      "mean_cpu": 48437.876508526824
+    },
+    {
+      "mode": "hat",
+      "cap": 500000,
+      "mean_rel_sgd": -0.10945235460775377,
+      "mean_rel_arf": -0.29492487470957124,
+      "mean_rel_best": -0.29993740603789204,
+      "worst_rel_best": -1.2916666666666667,
+      "violations": 0,
+      "mean_cpu": 50794.7832407117
+    },
+    {
+      "mode": "sgd",
+      "cap": 100000,
+      "mean_rel_sgd": 0.0,
+      "mean_rel_arf": -0.1387893253675122,
+      "mean_rel_best": -0.14389252263717214,
+      "worst_rel_best": -0.5,
+      "violations": 0,
+      "mean_cpu": 3515.2180292788685
+    },
+    {
+      "mode": "sgd",
+      "cap": 500000,
+      "mean_rel_sgd": 0.0,
+      "mean_rel_arf": -0.1387893253675122,
+      "mean_rel_best": -0.14389252263717214,
+      "worst_rel_best": -0.5,
+      "violations": 0,
+      "mean_cpu": 3684.402827939472
+    }
+  ],
+  "limitations": [
+    "one timing run per condition; actual admission timing-dependent",
+    "same observed caps not hard equality; input loading, gzip serialization and offline selection outside replay cap",
+    "both shadow predictions and optional cloned HAT training charged; standalone HAT/ARF are mandatory training observed-cap controls, not enforced hard caps; not multi-horizon action estimator",
+    "all data exposed; short additional histories full episodes, four old tails; no independent inference"
+  ]
+}

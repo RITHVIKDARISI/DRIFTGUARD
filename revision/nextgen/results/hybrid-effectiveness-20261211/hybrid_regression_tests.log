@@ -1,0 +1,48 @@
+test_all_missing (test_transactional_replay.TransactionalTests.test_all_missing) ... ok
+test_raw_future_perturbation (test_transactional_replay.TransactionalTests.test_raw_future_perturbation) ... ok
+test_reserve_denial (test_transactional_replay.TransactionalTests.test_reserve_denial) ... ok
+test_committed_clone (test_measured_transaction.Tests.test_committed_clone) ... ok
+test_deadline_denial (test_measured_transaction.Tests.test_deadline_denial) ... ok
+test_estimate_overrun_not_clipped (test_measured_transaction.Tests.test_estimate_overrun_not_clipped) ... ok
+test_failed_mutation_preserves_incumbent (test_measured_transaction.Tests.test_failed_mutation_preserves_incumbent) ... ok
+test_invalid_reuse (test_measured_transaction.Tests.test_invalid_reuse) ... ok
+test_late_charged (test_measured_transaction.Tests.test_late_charged) ... ok
+test_mandatory_overrun_preserved (test_measured_transaction.Tests.test_mandatory_overrun_preserved) ... ok
+test_rejected_does_not_run (test_measured_transaction.Tests.test_rejected_does_not_run) ... ok
+test_residual_reconciled (test_measured_transaction.Tests.test_residual_reconciled) ... ok
+test_accounting (test_adaptive_step.AdaptiveTests.test_accounting) ... ok
+test_causal_raw_and_release (test_adaptive_step.AdaptiveTests.test_causal_raw_and_release) ... ok
+test_metrics_recompute (test_adaptive_step.AdaptiveTests.test_metrics_recompute) ... ok
+test_missing_all (test_adaptive_step.AdaptiveTests.test_missing_all) ... ok
+test_prefix_fixed_clock (test_adaptive_step.AdaptiveTests.test_prefix_fixed_clock) ... ok
+test_reward_release (test_adaptive_step.AdaptiveTests.test_reward_release) ... ok
+test_pool_bound (test_dwm_cap.Tests.test_pool_bound) ... ok
+test_variable_missing (test_dwm_cap.Tests.test_variable_missing) ... ok
+test_accounting (test_sparse_override.SparseTests.test_accounting) ... ok
+test_causal (test_sparse_override.SparseTests.test_causal) ... ok
+test_exact_bypass (test_sparse_override.SparseTests.test_exact_bypass) ... ok
+test_missing (test_sparse_override.SparseTests.test_missing) ... ok
+test_prefix (test_sparse_override.SparseTests.test_prefix) ... ok
+test_rewards (test_sparse_override.SparseTests.test_rewards) ... ok
+test_anytime_prefix_extension (test_replay_v2.TestReplay.test_anytime_prefix_extension) ... ok
+test_bucket (test_replay_v2.TestReplay.test_bucket) ... ok
+test_causal_all_modes (test_replay_v2.TestReplay.test_causal_all_modes) ... ok
+test_clock_and_versions (test_replay_v2.TestReplay.test_clock_and_versions) ... ok
+test_seed_determinism (test_replay_v2.TestReplay.test_seed_determinism) ... ok
+test_single_class_nonlinear (test_replay_v2.TestReplay.test_single_class_nonlinear) ... ok
+test_zero_budget_and_missing (test_replay_v2.TestReplay.test_zero_budget_and_missing) ... ok
+test_failed_charge (test_primitives.BudgetTests.test_failed_charge) ... ok
+test_overrun_fails_closed (test_primitives.BudgetTests.test_overrun_fails_closed) ... ok
+test_randomized_ledger (test_primitives.BudgetTests.test_randomized_ledger) ... ok
+test_reserved_serving (test_primitives.BudgetTests.test_reserved_serving) ... ok
+test_zero_and_bad (test_primitives.BudgetTests.test_zero_and_bad) ... ok
+test_future_label_and_feature_perturbation (test_primitives.ClockTests.test_future_label_and_feature_perturbation) ... ok
+test_invalid_clock (test_primitives.ClockTests.test_invalid_clock) ... ok
+test_observation (test_primitives.ClockTests.test_observation) ... ok
+test_reward_release (test_primitives.ClockTests.test_reward_release) ... ok
+test_variable_release (test_primitives.ClockTests.test_variable_release) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 1.758s
+
+OK

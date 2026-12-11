@@ -1,0 +1,31 @@
+{
+  "trajectories": 100,
+  "predictions": 226240,
+  "blocks": 7070,
+  "train_visits": 226240,
+  "resource_events": 24848,
+  "observed_total_cap_violations": 1,
+  "oracle_block_relative_vs_arf": [
+    {
+      "mode": "always",
+      "cap": 100000,
+      "oracle_block_rel_arf": -0.02988931413019083
+    },
+    {
+      "mode": "always",
+      "cap": 500000,
+      "oracle_block_rel_arf": 0.05044425216573886
+    },
+    {
+      "mode": "gate",
+      "cap": 100000,
+      "oracle_block_rel_arf": 0.028923967827466365
+    },
+    {
+      "mode": "gate",
+      "cap": 500000,
+      "oracle_block_rel_arf": 0.07654032103564141
+    }
+  ],
+  "note": "Oracle selects after observing target labels; diagnostic unattainable best block selection on fixed expert traces, not a deployable policy, not a theoretical bound for different expert training; same-machine arithmetic audit only."
+}

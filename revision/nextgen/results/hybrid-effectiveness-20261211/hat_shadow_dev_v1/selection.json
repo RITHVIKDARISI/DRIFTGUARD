@@ -1,0 +1,70 @@
+{
+  "selected": [
+    {
+      "mode": "sgd",
+      "eta": 0.05,
+      "rate": 0.2,
+      "margin": 0.0,
+      "interval": 1
+    },
+    {
+      "mode": "arf",
+      "eta": 0.05,
+      "rate": 0.2,
+      "margin": 0.0,
+      "interval": 1
+    },
+    {
+      "mode": "hat",
+      "eta": 0.05,
+      "rate": 128,
+      "margin": 0.0,
+      "interval": 1
+    },
+    {
+      "mode": "always",
+      "eta": 0.05,
+      "rate": 128,
+      "margin": 0,
+      "interval": 1
+    },
+    {
+      "mode": "gate",
+      "eta": 0.05,
+      "rate": 32,
+      "margin": 0.02,
+      "interval": 1
+    }
+  ],
+  "validation_rates": {
+    "Spec(mode='sgd', eta=0.05, rate=0.2, margin=0.0, interval=1)": 0.2278861215538847,
+    "Spec(mode='arf', eta=0.05, rate=0.2, margin=0.0, interval=1)": 0.19853735902255637,
+    "Spec(mode='hat', eta=0.05, rate=32, margin=0.0, interval=1)": 0.2150199718045113,
+    "Spec(mode='hat', eta=0.05, rate=128, margin=0.0, interval=1)": 0.21426613408521303,
+    "Spec(mode='always', eta=0.05, rate=32, margin=0, interval=1)": 0.21774161967418545,
+    "Spec(mode='always', eta=0.05, rate=128, margin=0, interval=1)": 0.21762413847117795,
+    "Spec(mode='gate', eta=0.05, rate=32, margin=0, interval=1)": 0.22879464285714285,
+    "Spec(mode='gate', eta=0.05, rate=128, margin=0, interval=1)": 0.2293800908521303,
+    "Spec(mode='gate', eta=0.05, rate=32, margin=0.02, interval=1)": 0.2270970394736842,
+    "Spec(mode='gate', eta=0.05, rate=128, margin=0.02, interval=1)": 0.2323641134085213
+  },
+  "profiles": {
+    "Spec(mode='always', eta=0.05, rate=128, margin=0, interval=1)": {
+      "mandatory": 7850572,
+      "closing": 2180339,
+      "optional": 29562765
+    },
+    "Spec(mode='gate', eta=0.05, rate=32, margin=0.02, interval=1)": {
+      "mandatory": 2597254,
+      "closing": 2113634,
+      "optional": 18553232
+    }
+  },
+  "validation_cpu_eligible": {
+    "Spec(mode='sgd', eta=0.05, rate=0.2, margin=0.0, interval=1)": true,
+    "Spec(mode='arf', eta=0.05, rate=0.2, margin=0.0, interval=1)": true,
+    "Spec(mode='hat', eta=0.05, rate=128, margin=0.0, interval=1)": true,
+    "Spec(mode='always', eta=0.05, rate=128, margin=0, interval=1)": true,
+    "Spec(mode='gate', eta=0.05, rate=32, margin=0.02, interval=1)": true
+  }
+}

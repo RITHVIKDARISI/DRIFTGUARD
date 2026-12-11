@@ -1,0 +1,105 @@
+{
+  "scope": "all six histories already exposed development only",
+  "caps": [
+    100000,
+    500000
+  ],
+  "block": 32,
+  "warmup": 12,
+  "delay": 1,
+  "base": [
+    {
+      "mode": "sgd",
+      "eta": 0.05,
+      "rate": 0.2,
+      "margin": 0.0,
+      "interval": 1
+    }
+  ],
+  "tree_grid": [
+    {
+      "mode": "hat",
+      "eta": 0.05,
+      "rate": 32,
+      "margin": 0.0,
+      "interval": 1
+    },
+    {
+      "mode": "hat",
+      "eta": 0.05,
+      "rate": 128,
+      "margin": 0.0,
+      "interval": 1
+    }
+  ],
+  "grid": [
+    {
+      "mode": "always",
+      "eta": 0.05,
+      "rate": 32,
+      "margin": 0,
+      "interval": 1
+    },
+    {
+      "mode": "always",
+      "eta": 0.05,
+      "rate": 128,
+      "margin": 0,
+      "interval": 1
+    },
+    {
+      "mode": "gate",
+      "eta": 0.05,
+      "rate": 32,
+      "margin": 0,
+      "interval": 1
+    },
+    {
+      "mode": "gate",
+      "eta": 0.05,
+      "rate": 128,
+      "margin": 0,
+      "interval": 1
+    },
+    {
+      "mode": "gate",
+      "eta": 0.05,
+      "rate": 32,
+      "margin": 0.02,
+      "interval": 1
+    },
+    {
+      "mode": "gate",
+      "eta": 0.05,
+      "rate": 128,
+      "margin": 0.02,
+      "interval": 1
+    }
+  ],
+  "arf": {
+    "trees": 10,
+    "depth": 8,
+    "seed": 11
+  },
+  "gate": ">=3% equal-history mean relative reduction against best feasible reference, no >5% worse single history, all observed caps respected",
+  "selection": "fixed prior validation-selected SGD and ARF; standalone HAT, gate and always selected by mean validation error; same measured cap; reserve calibrated on validation; no retuning on evaluation",
+  "source": {
+    "SP500Direction": {
+      "file": "sp500.csv.gz",
+      "sha256": "ba241c10ca76383f5b75961e50b8f232939834b9f8e6c3f1bcccb92277be545c",
+      "rows": 1257,
+      "task": "next trading-day equal-weight portfolio return >0, features same-day ten returns",
+      "date_min": "2013-02-11 00:00:00",
+      "date_max": "2018-02-06 00:00:00"
+    },
+    "WaterFlowDirection": {
+      "file": "water-flow.csv",
+      "sha256": "6c84efeb8b148dd2ace656f11f5bd90de22dad014b094e3baafd8dbca69c83dc",
+      "rows": 1243,
+      "task": "next observed flow value strictly greater than current, causal past 24 observations",
+      "date_min": "2022-03-20 10:00:00+00:00",
+      "date_max": "2022-05-16 20:00:00+00:00",
+      "nonhourly_gaps": 10
+    }
+  }
+}

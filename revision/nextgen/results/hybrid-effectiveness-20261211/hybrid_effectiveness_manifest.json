@@ -1,0 +1,118 @@
+{
+  "hybrid_benefit.py": {
+    "sha256": "369f7890ca8be77d85e8332986171f92064ee37b85864f7175f056a5c0493732",
+    "bytes": 12874
+  },
+  "hat_shadow_benefit.py": {
+    "sha256": "139764aeddcbf2c37a0718b18bbb980a9b5c4990e0e7007cc20cd94e73b49930",
+    "bytes": 13456
+  },
+  "verify_hybrid_benefit.py": {
+    "sha256": "aeb5cc1420ed5b6dbdb66847bf365cb3c95056cafc4ef5a273f7682c29a8e27e",
+    "bytes": 6160
+  },
+  "hybrid_dev_v1.log": {
+    "sha256": "480fd390bdb50bf6abca8aa99b14ef21fc7c410af10ccf46d373fa608bdce949",
+    "bytes": 7800
+  },
+  "hat_shadow_dev_v1.log": {
+    "sha256": "a54b1f1750039834a396ebce20fa5b2120d35b6ae6162dea600503d35e29463a",
+    "bytes": 8166
+  },
+  "hybrid_dev_verified.log": {
+    "sha256": "7e105168603f44acd02ec971ee9f832a2272bda0a6e158252f3e73b3d69f3490",
+    "bytes": 875
+  },
+  "hat_shadow_verified.log": {
+    "sha256": "cc0259f4fcbb462a3faf485f004ba91939fb644d3983e85a883c76344dbedabf",
+    "bytes": 875
+  },
+  "hybrid_regression_tests.log": {
+    "sha256": "809ced55e7290abd7ba93fc7cf9013623b086e7b72e5618f0bd31d654cf8edf7",
+    "bytes": 3702
+  },
+  "HYBRID_EFFECTIVENESS_EVIDENCE.md": {
+    "sha256": "f2cac65f0a24b5eb89b309c208aa2a0a65c207ce629a026e54493c1198ef82c2",
+    "bytes": 7792
+  },
+  "hybrid_dev_v1/aggregate.csv": {
+    "sha256": "933fa0982696b145e756a907d56d29a74ff839d903260d5283f4b494a71520ad",
+    "bytes": 874
+  },
+  "hybrid_dev_v1/ledgers.jsonl.gz": {
+    "sha256": "c26a66e2529b3104e21a03025b073cffd70e149393605a8be2737a98e3102b3b",
+    "bytes": 1349171
+  },
+  "hybrid_dev_v1/paired.csv": {
+    "sha256": "2b12d40794ea5f26015fc22c60b253c6c930ae4385ebd56b6c40a863b12d44ff",
+    "bytes": 5849
+  },
+  "hybrid_dev_v1/protocol.json": {
+    "sha256": "407e582c16137083778efded423a11ee080107829b4eb8f165a32028d3298e89",
+    "bytes": 2813
+  },
+  "hybrid_dev_v1/runs.csv": {
+    "sha256": "2e40f43d1d52a98923c31d874219840f46a26e194375f645428ecc7e4c4d804a",
+    "bytes": 24003
+  },
+  "hybrid_dev_v1/selection.json": {
+    "sha256": "d5e03703bd1cd4df4b99f639d1eb65a269a9786f7d9dbb7e19fea6fd4b7e57c9",
+    "bytes": 2408
+  },
+  "hybrid_dev_v1/summary.json": {
+    "sha256": "d4a8505d2c16759070b63c2199ea42d81c71fc00d6397e5db17bbe2bd7fd4d75",
+    "bytes": 5554
+  },
+  "hat_shadow_dev_v1/aggregate.csv": {
+    "sha256": "97c6a609487db39f696c2660a690702ec725c4e6f5c5958b4abcc221baa6f096",
+    "bytes": 1124
+  },
+  "hat_shadow_dev_v1/ledgers.jsonl.gz": {
+    "sha256": "4359fa0fc23b59fda95b482f06f1aebdcd80dea6a032457b9080e6913a9fb84d",
+    "bytes": 1388138
+  },
+  "hat_shadow_dev_v1/paired.csv": {
+    "sha256": "c1fbfe61a72b985267f35e48307ccf5c24b8c8c1fb79397f32764b6fabe3586b",
+    "bytes": 7578
+  },
+  "hat_shadow_dev_v1/protocol.json": {
+    "sha256": "b73ea223739fae0843833c0423b3295bbaa0c3afb1bd7245a3c5052c88726667",
+    "bytes": 2397
+  },
+  "hat_shadow_dev_v1/runs.csv": {
+    "sha256": "bd9beffc819ad425a8f506a6552518233cce951c70933af2a189361fc7d46bb0",
+    "bytes": 23193
+  },
+  "hat_shadow_dev_v1/selection.json": {
+    "sha256": "fdcb10fca92f44c7a798655dc967feaf8e80645ff8ecdd2dbc6a621dea243e22",
+    "bytes": 2248
+  },
+  "hat_shadow_dev_v1/summary.json": {
+    "sha256": "205173662866f48b531327f4b14658b9b5d409e0cf65a1c8db46b37e925393b9",
+    "bytes": 6108
+  },
+  "hybrid_dev_verified/oracle_headroom.csv": {
+    "sha256": "62b5983e40873c39e601f2fd0e1cb998d5730685cfc0b363ab7d4e0b763d2e18",
+    "bytes": 4838
+  },
+  "hybrid_dev_verified/reconstructed.csv": {
+    "sha256": "d01ea074d5661f3511215ff01108300253aa79ea50e4c36264fba5c37153c901",
+    "bytes": 15170
+  },
+  "hybrid_dev_verified/summary.json": {
+    "sha256": "7e105168603f44acd02ec971ee9f832a2272bda0a6e158252f3e73b3d69f3490",
+    "bytes": 875
+  },
+  "hat_shadow_verified/oracle_headroom.csv": {
+    "sha256": "aec510d475c5c6a102f386a8cb59863b6dc37eff03e4cdee70a72d2cc804a57d",
+    "bytes": 4868
+  },
+  "hat_shadow_verified/reconstructed.csv": {
+    "sha256": "ec12185588a9a3bd0d551d83270a95b0010f782a097e311c5b23429aa02a2b79",
+    "bytes": 14748
+  },
+  "hat_shadow_verified/summary.json": {
+    "sha256": "cc0259f4fcbb462a3faf485f004ba91939fb644d3983e85a883c76344dbedabf",
+    "bytes": 875
+  }
+}
