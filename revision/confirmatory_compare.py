@@ -57,7 +57,7 @@ def candidate(x,y,end):
     return vector(LogisticRegression(max_iter=1000).fit(x[ids],y[ids])),len(ids)
 
 def replay(x,y,frozen,times,delay,k,method,eta=.1,phase=.5,scores=None,threshold=.5,
-           monitor=None):
+           monitor=None,serve=None):
     b,c=vector(frozen); n=len(times); used=0
     slots=fixed_slots(n,k,phase)
     rows=[]
@@ -98,7 +98,8 @@ def replay(x,y,frozen,times,delay,k,method,eta=.1,phase=.5,scores=None,threshold
         ac,aw=elapsed(at)
         pt=clock()
         target=slice((t+1)*W,(t+2)*W)
-        pred=(x[target]@b+c>=0).astype(int)
+        features=x[target] if serve is None else serve(target)
+        pred=(features@b+c>=0).astype(int)
         pc,pw=elapsed(pt)
         truth=y[target]
         tp=int(((pred==1)&(truth==1)).sum());fp=int(((pred==1)&(truth==0)).sum())
@@ -116,11 +117,13 @@ class OnlineRisk:
     def __init__(self,raw,scaler,y,shadow,predictor,prior,ref_f1,lo,delay):
         self.raw,self.scaler,self.y,self.shadow=raw,scaler,y,shadow
         self.predictor,self.prior,self.ref_f1=predictor,prior,ref_f1
-        self.delay=delay;self.lo=lo;self.signals={};self.forecasts={}
+        self.delay=delay;self.lo=lo;self.signals={};self.forecasts={};self.arrived_f1={}
         self.background=scaler.transform(raw[:256])
     def f1(self,t):
-        s=slice(t*W,(t+1)*W)
-        return block_f1(self.shadow.predict(self.scaler.transform(self.raw[s]))[None,:],self.y[s][None,:])[0]
+        if t not in self.arrived_f1:
+            s=slice(t*W,(t+1)*W)
+            self.arrived_f1[t]=block_f1(self.shadow.predict(self.scaler.transform(self.raw[s]))[None,:],self.y[s][None,:])[0]
+        return self.arrived_f1[t]
     def __call__(self,t):
         for j in range(t-2,t+1):
             if j not in self.signals:
@@ -140,6 +143,8 @@ class OnlineRisk:
             if j<t-2:del self.signals[j]
         for j in list(self.forecasts):
             if j<t-self.delay-48:del self.forecasts[j]
+        for j in list(self.arrived_f1):
+            if j<t-self.delay-48:del self.arrived_f1[j]
         return float(w@np.array([p,self.prior]))
 
 def choose(x,y,frozen,vt,delay,k,method,scores):
@@ -183,7 +188,8 @@ def evaluate(domain,raw,y,delay):
     for frac,kt,method,eta,phase,threshold,vc,vw in settings:
         for repeat in range(3):
             monitor=OnlineRisk(raw,scaler,y,frozen,predictor,prior,ref_f1,origin,delay) if method=="Adaptive" else None
-            r=replay(x,y,frozen,qt,delay,kt,method,eta,phase,threshold=threshold,monitor=monitor)
+            r=replay(x,y,frozen,qt,delay,kt,method,eta,phase,threshold=threshold,monitor=monitor,
+                     serve=lambda s:scaler.transform(raw[s]))
             r=r.assign(domain=domain,delay=delay,fraction=frac,method=method,repeat=repeat,
                 budget=kt,eta=eta,phase=phase,threshold=threshold,setup_cpu_ms=setup_cpu,
                 setup_wall_ms=setup_wall,validation_cpu_ms=vc,validation_wall_ms=vw,
