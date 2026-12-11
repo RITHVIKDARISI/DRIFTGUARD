@@ -118,3 +118,50 @@ Run `python revision/rolling_retrain.py` from the project root. For single-threa
 Choose the risk threshold from 0, .25, .5, .75 and 1 by minimizing validation replay mistakes, breaking ties by fewer completed fits and then higher threshold. Always requests a fit on every decision, Periodic8 on every eighth decision starting with the first, and Never retains the initial classifier. At decision t a successful refit uses the latest 32 labeled blocks through t−1 and replaces the live model for t+1 onward. If the training slice has one class, keep the current classifier. The CPU timer covers each downstream logistic fit only. These offline experiments measure prediction changes on observed examples. Business outcomes, operational overhead and effects on future inputs require deployment records.
 
 The results directory contains rolling_forecast.csv (per-origin risk metrics), rolling_retrain.csv (errors, mean block F1, completed fits and fitting CPU time), and rolling_retrain_decisions.csv (target index, forecast, fit decision, timing and observed prediction outcomes). Divide errors avoided relative to Never by additional successful fits to obtain the break-even cost per fit in units of an equally weighted mistake.
+
+
+## Budget-aware conference revision (11 December 2026)
+
+**Status:** new prospective experiment and anonymous conference draft. The original
+`paper/DriftGuard.pdf` remains the prior revision, not the budget-revised paper.
+Do not submit it as the new version.
+
+```bash
+python -m pip install -r revision/requirements.txt
+python revision/budget_retrain.py --self-test
+python revision/budget_retrain.py
+python revision/budget_report.py
+cd revision/paper
+pdflatex -halt-on-error DriftGuard_Budget.tex
+pdflatex -halt-on-error DriftGuard_Budget.tex
+```
+
+The new experiment compares conservative one-record-lagged Electricity without
+prices, lagged Electricity with prices as a sensitivity check, lagged Weather,
+and a third independent time-stamped UCI Occupancy Detection stream.
+The latter is reconstructed from pinned and blob-hash-verified original author
+files (20,560 records; CC BY 4.0; DOI 10.24432/C5X01N). Its download requires
+network access. All clocks are record-order replay clocks. The lag does not
+establish actual publication times of the Electricity or Weather features.
+
+Six policies (validation-tuned Periodic, seeded Random, DelayedF1, LiveDelayed,
+Full, Adaptive) share a refit allowance of 5%, 12.5%, 25% or 50% of available
+decisions, plus zero/full controls, with feedback delays of one, two and four
+blocks. Each uses the same historical prefix and label cutoff. Successful
+refits never exceed their cap; infeasible exact budgets are flagged rather
+than hidden. The two Electricity modes are not independent datasets.
+
+The workflow [DriftGuard budget revision](../.github/workflows/budget-revision.yml)
+runs tests, experiments, evidence generation and PDF compilation. Retrieve
+the `driftguard-budget-evidence` artifact from a successful run in GitHub
+Actions. Its files include the decision ledger, forecast metrics, pooled F1,
+error-versus-refit plots, paired block-bootstrap comparisons and the anonymous
+`DriftGuard_Budget.pdf`. Results are generated, not hand entered.
+
+The draft explicitly distinguishes a frozen-model performance forecast from
+the incremental benefit of refitting, and discusses related budgeted model
+maintenance research. Before submission, inspect the completed workflow,
+check all actual matched-budget outcomes, evaluate stronger resource-aware
+and incremental-learning comparators, audit deployment timing, review the PDF
+layout and confirm the target venue and final author metadata. The current
+revision makes no claim of universal superiority or verified deployment savings.
