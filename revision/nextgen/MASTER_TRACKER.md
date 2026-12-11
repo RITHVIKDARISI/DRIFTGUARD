@@ -4,7 +4,7 @@ Authoritative plan: [DriftGuard_Top_Conference_Master_Revision_Plan.md](DriftGua
 
 | Phase | Status | Evidence / exit blocker |
 |---|---|---|
-| A | In progress | Five archives hash/CRC verified, 472630 ledger rows audited, old primary failure reconstructed; class/age/delay diagnostics available from historical_audit.py. Candidate validation/future transfer and plots pending. |
+| A | In progress | Five archives hash/CRC verified, 472630 ledger rows audited, old primary failure reconstructed; class/age/delay diagnostics available from historical_audit.py. Three local diagnostic plots generated; Occupancy candidate replay matches all 760 blocks, 552 candidate-horizon rows. Bike/Electricity candidate validation/future transfer still pending. |
 | B | Not closed | Formal live-state delayed action utility, budget definition, hypotheses, verified prior-art matrix; complete after A. |
 | C | Not started | Clock/action/benefit/uncertainty/budget/replay/test implementation and passing causal/resource checks. |
 | D | Not started | Development E02–E08 including strong equal-resource baselines, ablations and nonlinear learner. |
@@ -13,6 +13,6 @@ Authoritative plan: [DriftGuard_Top_Conference_Master_Revision_Plan.md](DriftGua
 | G | Not started for nextgen | Historical 11-page PDFs exist; new claims and tables require new verified evidence and visual check. |
 | H | Blocked | Clean-machine independent reproduction, venue-specific rules, author approvals; no submission. |
 
-P0: archive and current SHA checked; timestamp reconciled; diagnostics partially done. Every remaining P0/P1/P2 checkbox in section 9 of the plan stays open until independently supported. G5 previously failed; no superiority claim. E00 reconstructs saved ledgers but does not reproduce training. E02 is a partial observed diagnosis; no action-specific counterfactual evidence yet. E01/E03–E11 pending for the nextgen protocol.
+P0: archive and current SHA checked; timestamp reconciled; diagnostics partially done. Every remaining P0/P1/P2 checkbox in section 9 of the plan stays open until independently supported. G5 previously failed; no superiority claim. E00 reconstructs saved ledgers but does not reproduce training. E02 is partial: Occupancy fixed-action counterfactual diagnosis completed; Bike Sharing and Electricity pending. E01/E03–E11 pending for the nextgen protocol.
 
-Next executable work: generate age/support/delay plots from the local outputs; add development-only candidate audit (logged validation scores, future retain/SGD/refit predictions and fixed horizons), and verify available source/dataset hashes. Complete literature/method spec before implementing the new controller. For each new phase record files, commands, outputs, tests and decision; no automatic submission. 
+Next executable work: run the committed hash-gated candidate_diagnosis.py on Bike Sharing and Electricity with the verified original data; preserve any mismatch, then finish Phase A gate review. See E02_OCCUPANCY.md. Complete literature/method spec before implementing the new controller. For each new phase record files, commands, outputs, tests and decision; no automatic submission. 

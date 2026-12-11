@@ -1,0 +1,26 @@
+[
+  {
+    "delay": 1,
+    "blocks": 254,
+    "opportunities": 31,
+    "prediction_mismatch": 0,
+    "choice_mismatch": 0,
+    "error_mismatch": 0
+  },
+  {
+    "delay": 2,
+    "blocks": 254,
+    "opportunities": 31,
+    "prediction_mismatch": 0,
+    "choice_mismatch": 0,
+    "error_mismatch": 0
+  },
+  {
+    "delay": 4,
+    "blocks": 252,
+    "opportunities": 31,
+    "prediction_mismatch": 0,
+    "choice_mismatch": 0,
+    "error_mismatch": 0
+  }
+]
