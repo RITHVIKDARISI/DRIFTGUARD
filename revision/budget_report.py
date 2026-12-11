@@ -52,25 +52,28 @@ def paper_tables(agg):
     lines += [r"\hline",r"\end{tabular}"]
     (OUT/"primary_forecast.tex").write_text("\n".join(lines)+"\n")
     a=main.pivot(index="domain",columns="policy",values="errors")
-    b=main.pivot(index="domain",columns="policy",values="fits")
-    wins=[d for d in a.index if a.loc[d,"Adaptive"]<a.loc[d,"Periodic"] and b.loc[d,"Adaptive"]==b.loc[d,"Periodic"]]
-    losses=[d for d in a.index if a.loc[d,"Adaptive"]>a.loc[d,"Periodic"] and b.loc[d,"Adaptive"]==b.loc[d,"Periodic"]]
-    unmatched=[d for d in a.index if b.loc[d,"Adaptive"]!=b.loc[d,"Periodic"]]
-    text=(f"At the primary 12.5 percent cap, Adaptive made fewer mistakes than Periodic at equal realized refit counts on {len(wins)} of {len(a)} streams, and more on {len(losses)}. "
-          f"The aggregate counts differed on {len(unmatched)} streams; these comparisons cannot be interpreted as equal-budget improvements. "
-          "The paired ledger and per-origin feasibility flags accompany the aggregate results. "
-          "These descriptive comparisons do not establish superiority on unseen streams.")
+    b=main.pivot(index="domain",columns="policy",values="all_origins_exact")
+    messages=[]
+    for method in ("Adaptive","Benefit","Portfolio"):
+        matched=[d for d in a.index if b.loc[d,method] and b.loc[d,"Periodic"]]
+        wins=sum(a.loc[d,method]<a.loc[d,"Periodic"] for d in matched)
+        losses=sum(a.loc[d,method]>a.loc[d,"Periodic"] for d in matched)
+        messages.append(f"{method} made fewer mistakes than Periodic on {wins} of {len(matched)} streams with all origin budgets filled, and more on {losses}; {len(a)-len(matched)} streams did not meet exact matching.")
+    text=("At the primary 12.5 percent cap, "+" ".join(messages)+
+          " These descriptive comparisons do not establish superiority on unseen streams. The paired ledger and feasibility flags accompany the results.")
     (OUT/"primary_interpretation.tex").write_text(text+"\n")
 
 def main():
     d = pd.read_csv(OUT/"decisions.csv")
+    d[["domain","mode","delay","fold","budget_fraction","policy","selected_policy"]].drop_duplicates().to_csv(OUT/"policy_selection.csv",index=False)
     s = pd.read_csv(OUT/"retrain.csv")
     assert not d.duplicated(KEYS+["fold","policy","target_block"]).any()
     assert (s.fits<=s.budget).all()
     agg = s.groupby(KEYS+["policy"]).agg(blocks=("blocks","sum"),
         errors=("errors","sum"),fits=("fits","sum"),budget=("budget","sum"),
         tp=("tp","sum"),fp=("fp","sum"),fn=("fn","sum"),
-        fit_cpu_ms=("fit_cpu_ms","sum"),all_origins_exact=("exact_budget","all")).reset_index()
+        fit_cpu_ms=("fit_cpu_ms","sum"),rescue_rows=("rescue_rows","sum"),
+        offline_benefit_ms=("offline_benefit_ms","sum"),all_origins_exact=("exact_budget","all")).reset_index()
     agg["pooled_f1"] = 2*agg.tp/np.maximum(1,2*agg.tp+agg.fp+agg.fn)
     agg.to_csv(OUT/"aggregate.csv",index=False)
     paper_tables(agg)
@@ -80,7 +83,7 @@ def main():
             continue
         p=g.pivot(index=["fold","target_block"],columns="policy",values="errors")
         assert not p.isna().any().any()
-        for method in ("Random","DelayedF1","LiveDelayed","Full","Adaptive"):
+        for method in ("Random","DelayedF1","LiveDelayed","Full","Adaptive","Benefit","Portfolio"):
             paired=p[method]-p["Periodic"]
             diffs=[v.to_numpy() for _,v in paired.groupby(level=0)]
             a=agg
