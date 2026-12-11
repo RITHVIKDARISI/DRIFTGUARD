@@ -1,0 +1,38 @@
+name: DriftGuard confirmatory audit
+on:
+  workflow_run:
+    workflows: ['DriftGuard locked additional evaluation']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'Successful locked evaluation run ID'
+        required: true
+        default: '48788570613'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r revision/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: driftguard-confirmatory-evidence
+          run-id: ${{ github.event.inputs.source_run || github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: revision/results/confirmatory_revision
+      - run: python revision/confirmatory_audit.py --self-test
+      - run: python revision/confirmatory_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: driftguard-confirmatory-audit
+          path: revision/results/confirmatory_revision/
