@@ -18,7 +18,7 @@ from evaluate import ROOT, W, DELTA, measure, block_f1, estim, metrics
 
 OUT = ROOT / "results" / "budget_revision"
 FRACTIONS = (.05, .125, .25, .5)
-POLICIES = ("Periodic", "Random", "DelayedF1", "LiveDelayed", "Full", "Adaptive", "Benefit")
+POLICIES = ("Periodic", "Random", "DelayedF1", "LiveDelayed", "Full", "Adaptive", "Benefit", "RCCDA_cap")
 
 
 def lagged(data, mode):
@@ -95,6 +95,9 @@ class Replay:
         live = self.frozen
         rows = []
         observed = {}
+        loss_history = {}
+        queue = 0.
+        best_loss = prev_loss = None
         last_fit = None
         used = 0
         for i, t in enumerate(self.times):
@@ -111,9 +114,24 @@ class Replay:
                 else:
                     prev = slice(available*W,(available+1)*W)
                     current_score = 1-block_f1(self.frozen.predict(self.x[prev])[None,:],self.y[prev][None,:])[0]
+            if policy == "RCCDA_cap":
+                available = int(t-self.delay)
+                if available in loss_history:
+                    loss = loss_history[available]
+                else:
+                    prev = slice(available*W,(available+1)*W)
+                    pp = np.clip(self.frozen.predict_proba(self.x[prev])[:,1],1e-7,1-1e-7)
+                    yy = self.y[prev]
+                    loss = float(-np.mean(yy*np.log(pp)+(1-yy)*np.log(1-pp)))
+                best_loss = loss if best_loss is None else min(best_loss,loss)
+                delta = 0. if prev_loss is None else loss-prev_loss
+                # Delayed served-loss adaptation of RCCDA with common hard cap.
+                current_score = threshold*((loss-best_loss)+delta) - (queue+.5-k/n)
+                prev_loss = loss
+            trigger = current_score > 0 if policy == "RCCDA_cap" else current_score >= threshold
             request = remaining > 0 and (n-i <= remaining or
                       (i in slots if policy in ("Periodic", "Random") else
-                       used < allowance and current_score >= threshold))
+                       used < allowance and trigger))
             fitted, cpu = False, 0.
             if request:
                 candidate, cpu = self.fit_at(int(t))
@@ -122,8 +140,13 @@ class Replay:
                     used += 1
                     last_fit = int(t)
                     fitted = True
+            if policy == "RCCDA_cap":
+                queue = max(0.,queue+int(fitted)-k/n)
             target = slice((t+1)*W, (t+2)*W)
             pred, truth = live.predict(self.x[target]), self.y[target]
+            if policy == "RCCDA_cap":
+                pp=np.clip(live.predict_proba(self.x[target])[:,1],1e-7,1-1e-7)
+                loss_history[int(t+1)]=float(-np.mean(truth*np.log(pp)+(1-truth)*np.log(1-pp)))
             tp = int(((pred==1)&(truth==1)).sum())
             fp = int(((pred==1)&(truth==0)).sum())
             fn = int(((pred==0)&(truth==1)).sum())
@@ -146,6 +169,8 @@ def tune(val, policy, scores, k, seed):
         options = [(q,.5) for q in (0.,.25,.5,.75,.9,1.,1.01)]
     elif policy == "Benefit":
         options = [(q,.5) for q in (-1.,-.1,0.,.025,.05,.1,.2,1.01)]
+    elif policy == "RCCDA_cap":
+        options = [(q,.5) for q in (.01,.1,.5,1.,5.,10.,50.,100.)]
     else:
         options = [(float(q), .5) for q in np.unique(np.r_[0., np.quantile(scores, [.25,.5,.75,.9,.95]), 1.01])]
     trials = []
@@ -255,7 +280,7 @@ def evaluate(domain, mode, x, y, delay, stream_id):
                                policy=policy, selected_policy=policy, threshold=threshold, phase=phase,
                                offline_benefit_ms=offline_benefit_ms if policy=="Benefit" else 0.)
                 ledgers.append(entry)
-                if 0 < frac < 1 and policy!="Random":
+                if 0 < frac < 1 and policy not in ("Random","RCCDA_cap"):
                     v=val.run(policy,a,kv,threshold,phase,seed=1000+fold)
                     tp,fp,fn=v[["tp","fp","fn"]].sum()
                     candidates.append((kv-int(v.fits.sum()),int(v.errors.sum()),-2*tp/max(1,2*tp+fp+fn),policy,entry))

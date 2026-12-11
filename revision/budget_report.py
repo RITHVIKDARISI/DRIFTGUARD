@@ -35,7 +35,7 @@ def paper_tables(agg):
     lines=[r"\begin{tabular}{llrrr}",r"\hline",
            r"Stream & Policy & Errors & Fits / cap & F1 \\",r"\hline"]
     for _,r in main.iterrows():
-        lines.append(f"{r.domain} & {r.policy} & {r.errors} & {r.fits}/{r.budget} & {r.pooled_f1:.3f} "+r"\\")
+        lines.append(f"{r.domain} & {r.policy.replace(chr(95),chr(92)+chr(95))} & {r.errors} & {r.fits}/{r.budget} & {r.pooled_f1:.3f} "+r"\\")
     lines += [r"\hline",r"\end{tabular}"]
     (OUT/"primary_retrain.tex").write_text("\n".join(lines)+"\n")
     f=pd.read_csv(OUT/"forecast.csv")
@@ -54,7 +54,7 @@ def paper_tables(agg):
     a=main.pivot(index="domain",columns="policy",values="errors")
     b=main.pivot(index="domain",columns="policy",values="all_origins_exact")
     messages=[]
-    for method in ("Adaptive","Benefit","Portfolio"):
+    for method in ("Adaptive","Benefit","Portfolio","RCCDA_cap"):
         matched=[d for d in a.index if b.loc[d,method] and b.loc[d,"Periodic"]]
         wins=sum(a.loc[d,method]<a.loc[d,"Periodic"] for d in matched)
         losses=sum(a.loc[d,method]>a.loc[d,"Periodic"] for d in matched)
