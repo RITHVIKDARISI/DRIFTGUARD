@@ -1,0 +1,93 @@
+{
+  "scope": "controlled synthetic development, not confirmation",
+  "mechanisms": [
+    "stationary",
+    "benign_covariate",
+    "harmful_covariate_conditional",
+    "pure_conditional",
+    "abrupt",
+    "gradual",
+    "recurring",
+    "mixed"
+  ],
+  "seeds_per_mechanism": 4,
+  "split_counts": {
+    "train": 8,
+    "calibration": 8,
+    "validation": 8,
+    "eval": 8
+  },
+  "training_cf_rows": 3776,
+  "calibration_cf_rows": 3776,
+  "evaluation_benefit_rows": 3776,
+  "benefit_mean_mae": 0.033576890491057054,
+  "benefit_zero_mae": 0.05550061242055085,
+  "benefit_coverage_mean": 0.8969809322033899,
+  "benefit_harm": 36,
+  "benefit_positive_lcb": 522,
+  "reference": [
+    "cusum",
+    0.3
+  ],
+  "bypass": [
+    "cusum",
+    0.3
+  ],
+  "validation_trajectories": 72,
+  "evaluation_trajectories": 72,
+  "cap_violations": 0,
+  "methods": [
+    {
+      "method": "fallback",
+      "n": 8,
+      "wins": 2,
+      "ties": 4,
+      "losses": 2,
+      "equal_regime_mean": 0.002377024954487243,
+      "descriptive_seed_bootstrap_95": [
+        0.002377024954487243,
+        0.002377024954487243
+      ],
+      "worst_seed": -0.06768558951965066
+    },
+    {
+      "method": "lcb",
+      "n": 8,
+      "wins": 3,
+      "ties": 0,
+      "losses": 5,
+      "equal_regime_mean": -0.02644869997084873,
+      "descriptive_seed_bootstrap_95": [
+        -0.02644869997084873,
+        -0.02644869997084873
+      ],
+      "worst_seed": -0.1402002861230329
+    },
+    {
+      "method": "point",
+      "n": 8,
+      "wins": 4,
+      "ties": 0,
+      "losses": 4,
+      "equal_regime_mean": 0.02141473708315013,
+      "descriptive_seed_bootstrap_95": [
+        0.021414737083150132,
+        0.021414737083150132
+      ],
+      "worst_seed": -0.036231884057971016
+    },
+    {
+      "method": "validation_bypass",
+      "n": 8,
+      "wins": 0,
+      "ties": 8,
+      "losses": 0,
+      "equal_regime_mean": 0.0,
+      "descriptive_seed_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "worst_seed": 0.0
+    }
+  ]
+}
