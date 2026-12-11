@@ -17,7 +17,7 @@ from evaluate import ROOT, W, DELTA, measure, block_f1, estim, metrics
 
 OUT = ROOT / "results" / "budget_revision"
 FRACTIONS = (.05, .125, .25, .5)
-POLICIES = ("Periodic", "Random", "DelayedF1", "Full", "Adaptive")
+POLICIES = ("Periodic", "Random", "DelayedF1", "LiveDelayed", "Full", "Adaptive")
 
 
 def lagged(data, mode):
@@ -85,15 +85,24 @@ class Replay:
                  set(np.random.default_rng(seed).choice(n, k, replace=False)) if policy == "Random" else set())
         live = self.frozen
         rows = []
+        observed = {}
         used = 0
         for i, t in enumerate(self.times):
             remaining = k-used
             # Strict online budget. Force a request when all remaining slots are needed.
             # Adaptive rules may spend at most one fit ahead of uniform pacing.
             allowance = min(k, int(np.ceil(k*(i+1)/n))+1)
+            current_score = score[i]
+            if policy == "LiveDelayed":
+                available = int(t-self.delay)
+                if available in observed:
+                    current_score = 1-observed[available]
+                else:
+                    prev = slice(available*W,(available+1)*W)
+                    current_score = 1-block_f1(self.frozen.predict(self.x[prev])[None,:],self.y[prev][None,:])[0]
             request = remaining > 0 and (n-i <= remaining or
                       (i in slots if policy in ("Periodic", "Random") else
-                       used < allowance and score[i] >= threshold))
+                       used < allowance and current_score >= threshold))
             fitted, cpu = False, 0.
             if request:
                 candidate, cpu = self.fit_at(int(t))
@@ -106,6 +115,7 @@ class Replay:
             tp = int(((pred==1)&(truth==1)).sum())
             fp = int(((pred==1)&(truth==0)).sum())
             fn = int(((pred==0)&(truth==1)).sum())
+            observed[int(t+1)] = 2*tp/max(1,2*tp+fp+fn)
             rows.append(dict(target_block=int(t+1), latest_label_block=int(t-self.delay),
                              requested=int(request), fits=int(fitted), fit_cpu_ms=cpu,
                              errors=fp+fn, tp=tp, fp=fp, fn=fn,
@@ -119,6 +129,8 @@ def tune(val, policy, scores, k, seed):
         options = [(0., p) for p in (0., .25, .5, .75)]
     elif policy == "Random":
         options = [(0., .5)]
+    elif policy == "LiveDelayed":
+        options = [(q,.5) for q in (0.,.25,.5,.75,.9,1.,1.01)]
     else:
         options = [(float(q), .5) for q in np.unique(np.r_[0., np.quantile(scores, [.25,.5,.75,.9,.95]), 1.01])]
     trials = []
@@ -149,11 +161,14 @@ def evaluate(domain, mode, x, y, delay, stream_id):
         qx, qy, qf, qt = d(origin,end)
         predictor = estim(tx,ty)
         delayed = estim(tx[:,-1:],ty)
+        noeds_idx = [i for i in range(tx.shape[1]) if i not in (5,11,17)]
+        noeds = estim(tx[:,noeds_idx],ty)
         prior = float(ty.mean())
         def scores(a,b,f):
             raw = predictor(a)
             return {"Full":raw, "Prior":np.full(len(b),prior),
                     "DelayedF1":delayed(a[:,-1:]),
+                    "NoEDS":noeds(a[:,noeds_idx]),
                     "Adaptive":adaptive_scores(raw,prior,b,delay)}
         vs, qs = scores(vx,vy,vf), scores(qx,qy,qf)
         meta = dict(domain=domain, mode=mode, delay=delay, stream_id=stream_id, fold=fold)
@@ -226,11 +241,15 @@ def main():
     if args.self_test:
         return
     OUT.mkdir(parents=True,exist_ok=True)
+    from occupancy_stream import prepare
+    occupancy = OUT/"occupancy.csv"
+    source = prepare(occupancy)
     datasets=[("Electricity","elec.csv","lag1_no_price"),
-              ("Electricity","elec.csv","lag1_all"),("Weather","weather.csv","lag1_all")]
+              ("Electricity","elec.csv","lag1_all"),("Weather","weather.csv","lag1_all"),
+              ("Occupancy","occupancy.csv","lag1_all")]
     ledgers,forecasts,provenance=[],[],[]
     for domain,filename,mode in datasets:
-        path=ROOT/"data"/filename
+        path=occupancy if domain=="Occupancy" else ROOT/"data"/filename
         x,y=lagged(pd.read_csv(path),mode)
         provenance.append(dict(domain=domain,mode=mode,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),rows=len(y)))
         for delay in (1,2,4):
@@ -241,7 +260,7 @@ def main():
     ledger.to_csv(OUT/"decisions.csv",index=False)
     summary.to_csv(OUT/"retrain.csv",index=False)
     pd.concat(forecasts,ignore_index=True).to_csv(OUT/"forecast.csv",index=False)
-    (OUT/"provenance.json").write_text(json.dumps(provenance,indent=2))
+    (OUT/"provenance.json").write_text(json.dumps({"streams":provenance,"occupancy_source":source},indent=2))
     print(summary.groupby(["domain","mode","delay","budget_fraction","policy"])[["errors","fits","budget"]].sum().to_string())
 
 
