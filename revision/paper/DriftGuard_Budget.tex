@@ -17,7 +17,7 @@ Models can remain accurate under input shift or deteriorate under unchanged inpu
 
 Our earlier fixed-schedule comparison exposed an important negative result. On Electricity the risk-triggered policy avoided 111 mistakes relative to an eight-block schedule but required 428 additional fits; on Weather the fixed schedule had fewer mistakes and fits. The former advantage broke even at only 0.259 equally weighted mistakes per additional fit, excluding monitoring overhead. These exploratory results motivate the revised protocol; they are not included in the new lagged-input evaluation.
 \section{Related work}
-Concept drift adaptation and the distinction between distribution change and task performance are discussed in \cite{gama,webb,rabanser}. Unlabeled performance estimation predicts target accuracy from model confidence \cite{garg}; explanation-shift monitoring tracks changes in a model's explanations \cite{mougan,mn}. Our work tests a different operational target: a future F1 breach under an explicit feedback clock. It does not claim that attributions themselves identify conditional drift. Budgeted retraining and deployment latency have also been investigated in recent preprints \cite{when,retrain}; therefore finite budgets alone are not a novelty claim. The contribution is the combination of a future-breach forecast, delayed reliability feedback, and a controlled test of realized refit allocation.
+Concept drift adaptation and the distinction between distribution change and task performance are discussed in \cite{gama,webb,rabanser}. Unlabeled performance estimation predicts target accuracy from model confidence \cite{garg}; explanation-shift monitoring tracks changes in a model's explanations \cite{mougan,mn}. Our work tests a different operational target: a future F1 breach under an explicit feedback clock. It does not claim that attributions themselves identify conditional drift. Cost-sensitive adaptation frames updating as an investment decision \cite{costadapt}. RCCDA derives a resource-constrained policy from past losses \cite{rccda}, while recent preprints study retraining under deployment latency and broader intervention choices \cite{when,retrain}. Therefore finite budgets alone are not a novelty claim; a direct RCCDA comparison and incremental-learning evaluation remain necessary. The contribution is the combination of a future-breach forecast, delayed reliability feedback, and a controlled test of realized refit allocation.
 \section{Methods}
 \subsection{Observation clock and degradation target}
 Let $B_t$ denote 32 consecutive records. At decision $t$ the inputs through $B_t$ are observed but labels are available only through $B_{t-d}$, for $d\in\{1,2,4\}$. The forecast target is
@@ -64,6 +64,13 @@ Forecast metrics include Brier error, calibration error, AUROC and average preci
 \end{table}
 \input{../results/budget_revision/primary_interpretation.tex}
 Tables~\ref{tab:forecast} and \ref{tab:primary} are generated from the decision and forecast CSVs. The supplementary evidence includes all budget fractions, delay settings, paired temporal intervals, explanation ablation and error--refit plots. No result is selected on the basis of its sign.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.49\textwidth]{../results/budget_revision/pareto_Electricity_lag1_no_price_d1.png}
+\includegraphics[width=.49\textwidth]{../results/budget_revision/pareto_Weather_lag1_all_d1.png}\\
+\includegraphics[width=.65\textwidth]{../results/budget_revision/pareto_Occupancy_lag1_all_d1.png}
+\caption{Prediction mistakes versus realized refits on the three primary streams at one-block feedback delay. Different points on each curve represent different budgets, not independent replications.}
+\end{figure}
 \section{Limitations and conclusion}
 Each dataset supplies one observed history; rolling origins increase temporal coverage rather than independent replication. Record-order lags do not establish feature publication times. The known test horizon and fixed refit window simplify a maintenance problem that is open-ended in practice. Predicting a frozen-model F1 breach is not the same as predicting the benefit of a replacement, and the study does not yet compare continuous incremental learning or account for deployment latency and complete monitoring overhead. The evaluation is retrospective even though individual decisions obey a delayed observation clock. It cannot establish savings in deployed operations. The useful test is whether future-breach forecasts improve maintenance decisions against simpler alternatives at the same refitting allowance, not whether a complex method is invariably best.
 \begin{thebibliography}{20}
@@ -73,8 +80,10 @@ Each dataset supplies one observed history; rolling origins increase temporal co
 \bibitem{garg} Garg, S. et al.: Leveraging unlabeled data to predict out-of-distribution performance. ICLR (2022).
 \bibitem{mougan} Mougan, C. et al.: Explanation shift: How did the distribution shift impact the model? TMLR (2025).
 \bibitem{mn} Mougan, C., Nielsen, D.S.: Monitoring model deterioration with explainable uncertainty estimation via non-parametric bootstrap. AAAI, 15037--15045 (2023). \doi{10.1609/aaai.v37i12.26755}
-\bibitem{when} When to retrain: An empirical study of retraining policies for streaming ML under concept drift, budget, and latency constraints. arXiv:2608.19488 (2026), preprint. \url{https://arxiv.org/abs/2608.19488}
-\bibitem{retrain} Retrain, alert, or rollback? A three-response decision framework for production ML under concept drift. arXiv:2611.02251 (2026), preprint. \url{https://arxiv.org/abs/2611.02251}
+\bibitem{costadapt} \v{Z}liobait\.e, I., Budka, M., Stahl, F.: Towards cost-sensitive adaptation: When is it worth updating your predictive model? Neurocomputing 150 (2015). \doi{10.1016/j.neucom.2014.05.084}
+\bibitem{rccda} Piaseczny, A., Shisher, M.K.C., Wang, S., Brinton, C.: RCCDA: Adaptive model updates in the presence of concept drift under a constrained resource budget. NeurIPS (2025). \url{https://arxiv.org/abs/2505.24149}
+\bibitem{when} Dasari, S.: When to retrain: An empirical study of retraining policies for streaming ML under concept drift, budget, and latency constraints. arXiv:2608.19488 (2026), preprint. \url{https://arxiv.org/abs/2608.19488}
+\bibitem{retrain} Sadeghian, A., Shafaei, A., Hadibeik, H., Khalaj, B.H.: Retrain, alert, or rollback? A three-response decision framework for production ML under concept drift. arXiv:2611.02251 (2026), preprint. \url{https://arxiv.org/abs/2611.02251}
 \bibitem{streams} scikit-multiflow: Streaming data sets. Snapshot f1eb9f0. \url{https://github.com/scikit-multiflow/streaming-datasets}
 \bibitem{harries} Harries, M.: Splice-2 comparative evaluation: Electricity pricing. Technical Report 9905, University of New South Wales (1999).
 \bibitem{weather} Elwell, R., Polikar, R.: Incremental learning of concept drift in nonstationary environments. IEEE Trans. Neural Netw. 22(10), 1517--1531 (2011).
