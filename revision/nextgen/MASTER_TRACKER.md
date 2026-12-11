@@ -5,9 +5,9 @@ Authoritative plan: [DriftGuard_Top_Conference_Master_Revision_Plan.md](DriftGua
 | Phase | Status | Evidence / exit blocker |
 |---|---|---|
 | A | Complete (historical scope) | Five archives verified; 472630 rows audited; all four exact historical candidate replays: 3760 blocks, zero mismatches, 2768 candidate-horizon rows. Age/support/delay figures and validation-transfer diagnostics complete. See E02_PHASE_A_COMPLETE.md. |
-| B | Not closed | Formal live-state delayed action utility, budget definition, hypotheses, verified prior-art matrix; complete after A. |
-| C | Not started | Clock/action/benefit/uncertainty/budget/replay/test implementation and passing causal/resource checks. |
-| D | Not started | Development E02–E08 including strong equal-resource baselines, ablations and nonlinear learner. |
+| B | In progress | Formal estimand, scoped propositions, pilot charges/hypotheses, 15-source differential matrix. Full-text method/novelty and faithful comparator audit open. |
+| C | Pilot integrated | Clock/budget primitives; multi-stream benefit heads and deterministic-charge replay; 48+72 causal checks. Complete variable/missing delays and resource accounting/ledger tests open. |
+| D | In progress (negative pilot) | E03 125592 rows; E05 184 validation/72 evaluation trajectories, zero declared cap violations; all controllers lose on average. E04/E06–E08 and published comparators pending. |
 | E | Blocked | Freeze primary algorithm, comparator search, resource cap, data/seeds, outcomes, margins and analysis before any confirmation; never reuse prior locked Bike test. |
 | F | Blocked | One-shot independent confirmation and full timing; preserve all results. |
 | G | Not started for nextgen | Historical 11-page PDFs exist; new claims and tables require new verified evidence and visual check. |
@@ -24,3 +24,7 @@ See [E03_PILOT.md](E03_PILOT.md). 24,936 offline counterfactual rows, 12 causal 
 ## Exact Phase A replay completion
 
 All four historical streams are available in the local environment, with original input bytes verified. All 3760 legacy prediction blocks and action choices exactly reproduced; 2768 fixed-horizon candidate records. Prior transfer blocker resolved. Earlier alternative JavaScript numerical mismatch and failed Electricity fit retained in the report. Phase A historical scope complete; Phase B is next. The earlier pilot's negative results remain unchanged. No new workflow launched.
+
+## Scientific design and integrated pilot
+
+See [method_spec.md](method_spec.md), [literature_matrix.md](literature_matrix.md), [E03_E05_MULTISTREAM.md](E03_E05_MULTISTREAM.md). Tested source and all small output tables committed. No new holdout or workflow. Do not freeze primary method; address monitoring cost/downside, test controlled drift and robustness. G2/G3/G4/G5/G6/G7 remain open for new method. No superiority claim.

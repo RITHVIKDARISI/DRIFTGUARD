@@ -1,0 +1,30 @@
+{
+  "scope": "historical development only; deterministic declared work charges, no CPU parity claim",
+  "causal_policy_checks": 72,
+  "eval_trajectories": 72,
+  "validation_trajectories": 184,
+  "budget_violations": 0,
+  "per_method": [
+    {
+      "method": "fallback",
+      "wins": 3,
+      "ties": 3,
+      "losses": 2,
+      "mean_relative_reduction": -0.018102715834485167
+    },
+    {
+      "method": "lcb",
+      "wins": 5,
+      "ties": 0,
+      "losses": 3,
+      "mean_relative_reduction": -0.07555416763284722
+    },
+    {
+      "method": "point",
+      "wins": 3,
+      "ties": 0,
+      "losses": 5,
+      "mean_relative_reduction": -0.09508629481732347
+    }
+  ]
+}

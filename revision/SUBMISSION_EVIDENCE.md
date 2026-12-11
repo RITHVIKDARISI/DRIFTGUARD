@@ -49,3 +49,7 @@
 ## Phase A exact historical replay closure
 
 See [E02 report](nextgen/E02_PHASE_A_COMPLETE.md) and [exact replay checks](nextgen/e02_exact_replay.json). All original sources available; 3760 historical blocks exactly reproduced, zero prediction/action/error mismatches, 2768 candidate-horizon records. Historical ledger audit unchanged. No novel confirmation and no workflow dispatched; Phase B next.
+
+## Next-generation four-stream E03/E05 exploratory pilot
+
+125592 offline rows; 48+72 causal checks; 184 validation/72 evaluation trajectories; zero declared charge-cap violations. All learned controllers lose on mean error reduction: fallback -1.81%, LCB -7.56%, point -9.51%. Not full compute parity or confirmation. See [E03/E05 report](nextgen/E03_E05_MULTISTREAM.md), [method](nextgen/method_spec.md), [literature](nextgen/literature_matrix.md) and versioned result tables. No workflow triggered or submission.

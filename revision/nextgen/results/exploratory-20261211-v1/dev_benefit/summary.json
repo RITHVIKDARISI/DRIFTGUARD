@@ -1,0 +1,17 @@
+{
+  "scope": "historical development prefixes only, not confirmation",
+  "counterfactual_rows": 125592,
+  "perturbation_checks": 48,
+  "selected_cells": 72,
+  "wins": 10,
+  "ties": 36,
+  "losses": 26,
+  "mean_mae": 0.067837233677071,
+  "mean_zero_mae": 0.06741839405632276,
+  "coverage_range": [
+    0.6666666666666666,
+    1.0
+  ],
+  "positive_lcb": 515,
+  "positive_lcb_harm": 21
+}
