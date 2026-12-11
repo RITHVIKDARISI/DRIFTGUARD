@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/data/driftguard_nextgen/threshold_benefit_v1.py", line 106, in <module>
+    p=argparse.ArgumentParser();p.add_argument('inputs',type=Path);p.add_argument('archive',type=Path);p.add_argument('dataset_dir',type=Path);p.add_argument('out',type=Path);a=p.parse_args();run(a.inputs,a.archive,a.dataset_dir,a.out)
+                                                                                                                                                                                                ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/driftguard_nextgen/threshold_benefit_v1.py", line 101, in run
+    r,_=replay(x,y,ct,s);rows.append(dict(domain=k,stage='new_development_transfer',spec=str(s),method=s.mode,**r));causal(x,y,ct,s);causal(x,y,Config(block=8,warmup=12,delay=2,variable=True,missing=.3),s);checks+=2
+                                                                                                                    ~~~~~~^^^^^^^^^^
+  File "/mnt/data/driftguard_nextgen/threshold_benefit_v1.py", line 80, in causal
+    cl=feedback(len(y),c,11);t=c.warmup+6;_,a=replay(raw,y,c,s,cl,trace=True);xx=raw.copy();yy=y.copy();xx[cl.feature_time>t]+=5000;yy[cl.label_time>t]=1-yy[cl.label_time>t];_,b=replay(xx,yy,c,s,cl,trace=True);assert [z for z in a if z[0]<t]==[z for z in b if z[0]<t]
+                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

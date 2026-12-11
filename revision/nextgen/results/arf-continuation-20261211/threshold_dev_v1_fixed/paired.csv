@@ -1,0 +1,7 @@
+domain,method,errors,sgd_errors,records,relative,monitor_proxy,selected_blocks
+SP500Direction,sgd,548,548,1152,0.0,0,0
+SP500Direction,always,576,548,1152,-0.051094890510948905,110944,142
+SP500Direction,paired,549,548,1152,-0.0018248175182481751,110944,9
+WaterFlowDirection,sgd,357,357,1136,0.0,0,0
+WaterFlowDirection,always,405,357,1136,-0.13445378151260504,109344,140
+WaterFlowDirection,paired,362,357,1136,-0.014005602240896359,109344,3

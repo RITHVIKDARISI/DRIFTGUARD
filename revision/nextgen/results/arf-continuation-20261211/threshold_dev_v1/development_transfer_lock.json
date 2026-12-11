@@ -1,0 +1,23 @@
+{
+  "scope": "development-only transfer study; never confirmation",
+  "sgd": "Spec(mode='sgd', eta=0.05, margin=0.02, support=32, window_blocks=8)",
+  "always": "Spec(mode='always', eta=0.05, margin=0.02, support=32, window_blocks=8)",
+  "paired": "Spec(mode='paired', eta=0.05, margin=0.05, support=32, window_blocks=8)",
+  "old_validation_rates": {
+    "Spec(mode='sgd', eta=0.05, margin=0.02, support=32, window_blocks=8)": 0.2278861215538847,
+    "Spec(mode='always', eta=0.05, margin=0.02, support=32, window_blocks=8)": 0.23116580513784463,
+    "Spec(mode='paired', eta=0.05, margin=0.0, support=32, window_blocks=8)": 0.2336485745614035,
+    "Spec(mode='paired', eta=0.05, margin=0.02, support=32, window_blocks=8)": 0.22982260338345867,
+    "Spec(mode='paired', eta=0.05, margin=0.05, support=32, window_blocks=8)": 0.2278861215538847,
+    "Spec(mode='paired', eta=0.05, margin=0.02, support=64, window_blocks=8)": 0.22982260338345867
+  },
+  "new_sources": [
+    "SP500Direction",
+    "WaterFlowDirection"
+  ],
+  "transfer_block": 8,
+  "transfer_warmup": 12,
+  "delay": 1,
+  "seed": 11,
+  "practical_gate": false
+}

@@ -1,0 +1,4 @@
+River 0.27.0
+result Accuracy: 73.47% expected Accuracy: 73.47%
+warnings/drifts 4 3 expected 4 3
+tree 2 1 0 expected 1 0

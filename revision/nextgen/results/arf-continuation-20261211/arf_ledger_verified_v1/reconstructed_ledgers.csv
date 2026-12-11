@@ -1,0 +1,9 @@
+domain,spec,blocks,records,errors,train_calls,skipped_calls,stage_sum_cpu_ns,online_cpu_ns,residual_cpu_ns,step_sum_cpu_ns
+Occupancy,"Spec(method='sgd', eta=0.05, trees=3, stride=1, depth=8)",84,2688,216,2688,0,3174694,3468019,293325,3385384
+Occupancy,"Spec(method='arf', eta=0.05, trees=10, stride=1, depth=8)",84,2688,144,2688,0,152548921,153130611,581690,152999240
+Weather,"Spec(method='sgd', eta=0.05, trees=3, stride=1, depth=8)",72,2304,744,2304,0,2708643,2978291,269648,2901785
+Weather,"Spec(method='arf', eta=0.05, trees=10, stride=1, depth=8)",72,2304,703,2304,0,156059303,156693331,634028,156538454
+Electricity,"Spec(method='arf', eta=0.05, trees=10, stride=1, depth=8)",200,6400,1870,6400,0,413218393,414661810,1443417,414312424
+BikeSharing,"Spec(method='arf', eta=0.05, trees=10, stride=1, depth=8)",69,2208,493,2208,0,154427099,154951150,524051,154818299
+BikeSharing,"Spec(method='sgd', eta=0.05, trees=3, stride=1, depth=8)",69,2208,547,2208,0,2632376,2923018,290642,2837364
+Electricity,"Spec(method='sgd', eta=0.05, trees=3, stride=1, depth=8)",200,6400,2028,6400,0,7840993,8559153,718160,8363599

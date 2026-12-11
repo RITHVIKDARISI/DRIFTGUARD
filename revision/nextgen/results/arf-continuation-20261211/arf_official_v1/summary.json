@@ -1,0 +1,142 @@
+{
+  "scope": "exposed historical development, official River ARF delayed-wrapper comparison, not original paper replication; observed CPU eligibility only",
+  "dependencies": {
+    "river": "0.27.0",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "narwhals": "2.28.0"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "load_cpu_ns": 150163457,
+  "load_wall_ns": 156634761,
+  "validation_runs": 120,
+  "evaluation_runs": 40,
+  "causal_checks": 16,
+  "ledger_count": 8,
+  "selection": [
+    {
+      "cap_ns_per_record": 100000,
+      "method": "sgd",
+      "eligible": true,
+      "spec": "Spec(method='sgd', eta=0.05, trees=3, stride=1, depth=8)",
+      "validation_error_rate": 0.2278861215538847,
+      "validation_worst_cpu_ns_per_record": 1509.3764204545455
+    },
+    {
+      "cap_ns_per_record": 100000,
+      "method": "arf",
+      "eligible": true,
+      "spec": "Spec(method='arf', eta=0.05, trees=10, stride=1, depth=8)",
+      "validation_error_rate": 0.19853735902255637,
+      "validation_worst_cpu_ns_per_record": 77736.6677631579
+    },
+    {
+      "cap_ns_per_record": 500000,
+      "method": "sgd",
+      "eligible": true,
+      "spec": "Spec(method='sgd', eta=0.05, trees=3, stride=1, depth=8)",
+      "validation_error_rate": 0.2278861215538847,
+      "validation_worst_cpu_ns_per_record": 1509.3764204545455
+    },
+    {
+      "cap_ns_per_record": 500000,
+      "method": "arf",
+      "eligible": true,
+      "spec": "Spec(method='arf', eta=0.05, trees=10, stride=1, depth=8)",
+      "validation_error_rate": 0.19853735902255637,
+      "validation_worst_cpu_ns_per_record": 77736.6677631579
+    }
+  ],
+  "paired": [
+    {
+      "domain": "BikeSharing",
+      "cap_ns_per_record": 100000,
+      "arf_errors": 493,
+      "sgd_errors": 547,
+      "relative": 0.09872029250457039,
+      "arf_median_cpu_ns_per_record": 68728.1295289855,
+      "sgd_median_cpu_ns_per_record": 1323.830615942029,
+      "arf_repeat_violations": 0,
+      "sgd_repeat_violations": 0
+    },
+    {
+      "domain": "Electricity",
+      "cap_ns_per_record": 100000,
+      "arf_errors": 1870,
+      "sgd_errors": 2028,
+      "relative": 0.07790927021696252,
+      "arf_median_cpu_ns_per_record": 64997.64203125,
+      "sgd_median_cpu_ns_per_record": 1337.36765625,
+      "arf_repeat_violations": 0,
+      "sgd_repeat_violations": 0
+    },
+    {
+      "domain": "Weather",
+      "cap_ns_per_record": 100000,
+      "arf_errors": 703,
+      "sgd_errors": 744,
+      "relative": 0.05510752688172043,
+      "arf_median_cpu_ns_per_record": 69275.83246527778,
+      "sgd_median_cpu_ns_per_record": 1292.6610243055557,
+      "arf_repeat_violations": 0,
+      "sgd_repeat_violations": 0
+    },
+    {
+      "domain": "Occupancy",
+      "cap_ns_per_record": 100000,
+      "arf_errors": 144,
+      "sgd_errors": 216,
+      "relative": 0.3333333333333333,
+      "arf_median_cpu_ns_per_record": 56558.84821428572,
+      "sgd_median_cpu_ns_per_record": 1444.857886904762,
+      "arf_repeat_violations": 0,
+      "sgd_repeat_violations": 0
+    },
+    {
+      "domain": "BikeSharing",
+      "cap_ns_per_record": 500000,
+      "arf_errors": 493,
+      "sgd_errors": 547,
+      "relative": 0.09872029250457039,
+      "arf_median_cpu_ns_per_record": 68728.1295289855,
+      "sgd_median_cpu_ns_per_record": 1323.830615942029,
+      "arf_repeat_violations": 0,
+      "sgd_repeat_violations": 0
+    },
+    {
+      "domain": "Electricity",
+      "cap_ns_per_record": 500000,
+      "arf_errors": 1870,
+      "sgd_errors": 2028,
+      "relative": 0.07790927021696252,
+      "arf_median_cpu_ns_per_record": 64997.64203125,
+      "sgd_median_cpu_ns_per_record": 1337.36765625,
+      "arf_repeat_violations": 0,
+      "sgd_repeat_violations": 0
+    },
+    {
+      "domain": "Weather",
+      "cap_ns_per_record": 500000,
+      "arf_errors": 703,
+      "sgd_errors": 744,
+      "relative": 0.05510752688172043,
+      "arf_median_cpu_ns_per_record": 69275.83246527778,
+      "sgd_median_cpu_ns_per_record": 1292.6610243055557,
+      "arf_repeat_violations": 0,
+      "sgd_repeat_violations": 0
+    },
+    {
+      "domain": "Occupancy",
+      "cap_ns_per_record": 500000,
+      "arf_errors": 144,
+      "sgd_errors": 216,
+      "relative": 0.3333333333333333,
+      "arf_median_cpu_ns_per_record": 56558.84821428572,
+      "sgd_median_cpu_ns_per_record": 1444.857886904762,
+      "arf_repeat_violations": 0,
+      "sgd_repeat_violations": 0
+    }
+  ],
+  "mean_relative": 0.14126760573414665
+}

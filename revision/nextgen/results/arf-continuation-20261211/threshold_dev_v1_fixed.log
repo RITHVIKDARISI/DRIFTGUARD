@@ -1,0 +1,118 @@
+{
+  "scope": "development-only transfer study; never confirmation",
+  "source_provenance": {
+    "SP500Direction": {
+      "file": "sp500.csv.gz",
+      "sha256": "ba241c10ca76383f5b75961e50b8f232939834b9f8e6c3f1bcccb92277be545c",
+      "rows": 1257,
+      "task": "next trading-day equal-weight portfolio return >0, features same-day ten returns",
+      "date_min": "2013-02-11 00:00:00",
+      "date_max": "2018-02-06 00:00:00"
+    },
+    "WaterFlowDirection": {
+      "file": "water-flow.csv",
+      "sha256": "6c84efeb8b148dd2ace656f11f5bd90de22dad014b094e3baafd8dbca69c83dc",
+      "rows": 1243,
+      "task": "next observed flow value strictly greater than current, causal past 24 observations",
+      "date_min": "2022-03-20 10:00:00+00:00",
+      "date_max": "2022-05-16 20:00:00+00:00",
+      "nonhourly_gaps": 10
+    }
+  },
+  "old_validation_trajectories": 40,
+  "new_development_trajectories": 6,
+  "causal_checks": 12,
+  "selection": {
+    "scope": "development-only transfer study; never confirmation",
+    "sgd": "Spec(mode='sgd', eta=0.05, margin=0.02, support=32, window_blocks=8)",
+    "always": "Spec(mode='always', eta=0.05, margin=0.02, support=32, window_blocks=8)",
+    "paired": "Spec(mode='paired', eta=0.05, margin=0.05, support=32, window_blocks=8)",
+    "old_validation_rates": {
+      "Spec(mode='sgd', eta=0.05, margin=0.02, support=32, window_blocks=8)": 0.2278861215538847,
+      "Spec(mode='always', eta=0.05, margin=0.02, support=32, window_blocks=8)": 0.23116580513784463,
+      "Spec(mode='paired', eta=0.05, margin=0.0, support=32, window_blocks=8)": 0.2336485745614035,
+      "Spec(mode='paired', eta=0.05, margin=0.02, support=32, window_blocks=8)": 0.22982260338345867,
+      "Spec(mode='paired', eta=0.05, margin=0.05, support=32, window_blocks=8)": 0.2278861215538847,
+      "Spec(mode='paired', eta=0.05, margin=0.02, support=64, window_blocks=8)": 0.22982260338345867
+    },
+    "new_sources": [
+      "SP500Direction",
+      "WaterFlowDirection"
+    ],
+    "transfer_block": 8,
+    "transfer_warmup": 12,
+    "delay": 1,
+    "seed": 11,
+    "practical_gate": false
+  },
+  "paired": [
+    {
+      "domain": "SP500Direction",
+      "method": "sgd",
+      "errors": 548,
+      "sgd_errors": 548,
+      "records": 1152,
+      "relative": 0.0,
+      "monitor_proxy": 0,
+      "selected_blocks": 0
+    },
+    {
+      "domain": "SP500Direction",
+      "method": "always",
+      "errors": 576,
+      "sgd_errors": 548,
+      "records": 1152,
+      "relative": -0.051094890510948905,
+      "monitor_proxy": 110944,
+      "selected_blocks": 142
+    },
+    {
+      "domain": "SP500Direction",
+      "method": "paired",
+      "errors": 549,
+      "sgd_errors": 548,
+      "records": 1152,
+      "relative": -0.0018248175182481751,
+      "monitor_proxy": 110944,
+      "selected_blocks": 9
+    },
+    {
+      "domain": "WaterFlowDirection",
+      "method": "sgd",
+      "errors": 357,
+      "sgd_errors": 357,
+      "records": 1136,
+      "relative": 0.0,
+      "monitor_proxy": 0,
+      "selected_blocks": 0
+    },
+    {
+      "domain": "WaterFlowDirection",
+      "method": "always",
+      "errors": 405,
+      "sgd_errors": 357,
+      "records": 1136,
+      "relative": -0.13445378151260504,
+      "monitor_proxy": 109344,
+      "selected_blocks": 140
+    },
+    {
+      "domain": "WaterFlowDirection",
+      "method": "paired",
+      "errors": 362,
+      "sgd_errors": 357,
+      "records": 1136,
+      "relative": -0.014005602240896359,
+      "monitor_proxy": 109344,
+      "selected_blocks": 3
+    }
+  ],
+  "limitations": [
+    "new threshold action exploratory; not claimed novel or final",
+    "two short real chronological histories permanently designated development; no confirmation",
+    "different block size for short histories; no pooling with old streams",
+    "no equal actual resource cap guarantee; measured timing descriptive",
+    "always and paired compute same candidate even when bypassed; SGD avoids candidate cost",
+    "historical comparison uses middle validation only; new transfer rates cannot be used to lock a superior method without further development evidence"
+  ]
+}

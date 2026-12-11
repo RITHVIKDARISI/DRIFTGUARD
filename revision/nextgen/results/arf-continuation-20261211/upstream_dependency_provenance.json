@@ -1,0 +1,32 @@
+{
+  "scope": "official upstream build artifacts, existing runs only; no workflow triggered",
+  "python": "3.13.5",
+  "river": {
+    "version": "0.27.0",
+    "repository": "online-ml/river",
+    "source_commit": "b608493ca1f6cb5462b09817c78021ff74d16b81",
+    "tag": "0.27.0",
+    "upstream_run_id": 43492754875,
+    "artifact_id": 14071818192,
+    "artifact_name": "cibw-wheels-manylinux-313-2",
+    "artifact_sha256": "c67575b64784ba0420cbe4256c3d227cc3b595ba7e8eede9af3766fc45b7b0da",
+    "wheel": "river-0.27.0-cp313-cp313-manylinux_2_28_x86_64.whl",
+    "wheel_sha256": "04506b979a23c5a190b39f64a7adb3f152fb14a4a1c7edcae5796245e49a9399",
+    "license": "BSD-3-Clause"
+  },
+  "narwhals": {
+    "version": "2.28.0",
+    "repository": "narwhals-dev/narwhals",
+    "source_commit": "49fea3c622cc20e1a8485a5cc5a207bed8e80474",
+    "tag": "v2.28.0",
+    "artifact_id": 12733462384,
+    "artifact_name": "python-package-distributions",
+    "artifact_sha256": "84880937bdc85a70dd728e23f3f7f238b8431f04dab4a0dbff72d65a9e972771",
+    "wheel": "narwhals-2.28.0-py3-none-any.whl",
+    "wheel_sha256": "1f69d6385ec30e2fa6e1fdeb37c562ecabd0f713f6f3e3b58a668c5c9df9567f"
+  },
+  "required_dependency_versions": {"scipy": "1.17.0", "numpy": "2.3.5", "narwhals": "2.28.0"},
+  "installation": "pip install --no-index --no-deps --target ISOLATED_TARGET each verified wheel; PYTHONPATH=ISOLATED_TARGET; verify declared non-optional requirements using packaging.requirements.Requirement",
+  "documented_example": {"accuracy": 0.7347, "warnings": 4, "drifts": 3, "tree_2_warnings": 1, "tree_2_drifts": 0, "matches_upstream_docstring": true},
+  "limits": ["River version changed from initially proposed 0.23.0 to available official 0.27.0; not silent replacement", "upstream artifact retention may expire; wheel hashes and source commits pinned; no binaries redistributed in repository", "docstring example reproduced, not Gomes et al. 2017 original experimental tables"]
+}

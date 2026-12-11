@@ -1,0 +1,44 @@
+{
+  "scope": "development readiness only; not a locked confirmatory protocol",
+  "as_of": "2026-12-11",
+  "primary_algorithm_frozen": false,
+  "independent_confirmation_started": false,
+  "checks": [
+    {
+      "gate": "official_arf_dependency",
+      "status": "passed",
+      "evidence": "ARF_RESOURCE_EVIDENCE.md; official doc example and delayed-wrapper benchmark"
+    },
+    {
+      "gate": "original_published_protocol",
+      "status": "open",
+      "reason": "Original MOA tables and other published protocols not faithfully reproduced"
+    },
+    {
+      "gate": "scientific_effectiveness_G5",
+      "status": "failed_or_open",
+      "reason": "Latest proposed threshold gate fails 3% validation improvement; prior learned gates lose or tie SGD; official ARF is a stronger comparator"
+    },
+    {
+      "gate": "full_resource_accounting_G4",
+      "status": "partial",
+      "reason": "Observed online CPU eligibility and ledger reconciliation completed; full costs, measured admission integration, deadlines and external audit pending"
+    },
+    {
+      "gate": "causal_correctness_G3",
+      "status": "partial",
+      "reason": "New raw boundary tests pass; affected older real-data experiments require reruns"
+    },
+    {
+      "gate": "independent_confirmation_G6",
+      "status": "blocked",
+      "reason": "Do not access any new holdout before method selection, practical efficacy, margins, resource protocol and primary analysis freeze"
+    },
+    {
+      "gate": "external_reproduction_G10",
+      "status": "open",
+      "reason": "Local same-machine verifier not independent external execution"
+    }
+  ],
+  "manuscript_changed": false
+}

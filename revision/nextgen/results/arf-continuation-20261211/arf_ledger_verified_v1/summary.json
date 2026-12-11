@@ -1,0 +1,24 @@
+{
+  "scope": "artifact arithmetic and delayed label replay verification, same machine only",
+  "runs": 160,
+  "verified_evaluation_ledgers": 8,
+  "verified_target_predictions": 27200,
+  "verified_training_record_visits": 27200,
+  "verified_blocks": 850,
+  "paired_rows": 8,
+  "observed_cap_violation_memberships": 0,
+  "artifact_sha256": {
+    "evaluation_ledgers.jsonl": "ca4f626708b6acfd9e6a3eae8b086e87cba9696576c8f0af6c826c812afeb596",
+    "paired.csv": "4b8ff760db90d77756ef29a5b7c5219b93e50dfe0c4f2f2feb700aa1398feb8f",
+    "runs.csv": "ed5ab68986aff67bfd34116de4a297c9fa3879bc21f27468ebd7ddbb52b6c6f7",
+    "summary.json": "e8ce795b398559f6270b5640081da9a577fb84af452f4eb6a92b886017ce475e",
+    "timing_summary.csv": "43f039a3f181d164dbf829922ec27c31573ba33beb6b9513845d57fda1ce583b"
+  },
+  "limitations": [
+    "one retained ledger per selected domain/config, all timing repetitions checked at summary level",
+    "CPU observed cap, no admission reservation or deadline guarantee",
+    "setup and data loading separately recorded, not inside observed online CPU cap",
+    "peak RSS is process total, not incremental model-only memory",
+    "same-machine artifact verification, not external independent reproduction"
+  ]
+}
