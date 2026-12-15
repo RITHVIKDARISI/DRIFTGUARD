@@ -1,0 +1,19 @@
+\section{Equal-gradient-work extension}
+A further locally protocol-locked study isolates optimizer choice from refit frequency. It uses two previously unused environmental histories, Mauna Loa weekly CO$_2$ (1958--2001) and monthly Ni\~no 1+2 sea surface temperature (1950--2010), from the bundled statsmodels datasets \cite{co2data,elninodata}. The illustrative label is whether the next observed value increases; features comprise calendar sine/cosine and four preceding observed differences. Missing readings are dropped before forming the observed-record clock. Past readings are treated as observed covariates, so their derived labels could in practice be computed immediately; the imposed supervised-update delay is a controlled proxy rather than an operational constraint. Twelve synthetic logistic streams (4,096 rows each, four seeds each for gradual, abrupt and recurring rotations of the coefficient vector) complement the two historical series.
+
+We use 16-record blocks, chronological 30/30/40 percent initial-fit, validation and test partitions, and standardization fitted on the initial partition. Every updating method receives the same periodic opportunities (25 percent of eligible blocks, phase 0.5), one gradient evaluation on the latest arrived block per opportunity, and the same four-rate validation grid. The comparison includes SGD, bias-corrected momentum, AdaGrad \cite{adagrad}, Adam \cite{adam}, and agreement-scaled SGD, which multiplies its learning rate by $1+0.75\cos(g_k,g_{k-1})$ (one on the first update). The frozen model is an unmatched anchor. The candidate is a heuristic, not a new optimizer guarantee. All gradient methods share training rows and gradient-call counts, but vector operations and CPU time differ. Each of the three feedback delays (one, two, four blocks) is evaluated separately. The prespecified primary criterion requires fewer mistakes than every updating baseline on both real histories and a negative mean difference versus the per-stream hindsight-best updating comparator on synthetic histories.
+
+\begin{table}[ht]
+\centering\small
+\caption{Equal-gradient-work extension, primary one-block delay. Synthetic entries are mean mistakes across four seeds; real entries are mistake counts. Lower is better.}
+\label{tab:gradwork}
+\begin{tabular}{lrrrrrr}\hline
+Stream & Frozen & SGD & Mom. & AdaGrad & Adam & Agree.\\\hline
+CO$_2$ & 257 & 257 & 255 & 255 & 256 & 256\\
+Ni\~no 1+2 & 21 & 21 & 21 & 21 & 21 & 21\\
+Gradual & 964.25 & 529.25 & 527.50 & 452.25 & 480.75 & 497.50\\
+Abrupt & 1192.25 & 1169.50 & 1183.25 & 1190.25 & 1188.50 & 1165.25\\
+Recurring & 736.75 & 636.75 & 736.50 & 734.00 & 735.50 & 665.25\\\hline
+\end{tabular}
+\end{table}
+The primary criterion failed: agreement-scaled SGD made one more mistake than the best CO$_2$ comparator, tied all Ni\~no comparators, and averaged 33.67 more mistakes than the hindsight-best updating method on the synthetic streams. On CO$_2$ the paired four-block circular bootstrap interval versus SGD was $[-0.074,0.037]$ mistakes per block; the Ni\~no comparisons were tied. Across the 252 configurations, 4,680 gradient calls and 74,880 training-row presentations were recorded; 756 sampled unavailable-label perturbations preserved the affected predictions. A second execution reproduced all 252 non-timing result rows. The real holdouts are short (864 and 256 scored records at the primary delay) and share an environmental domain; the synthetic histories are controlled stress tests, not independent field deployments. The protocol was committed before inspecting the holdouts, but the executable code was not independently preregistered. These results reinforce the need for strong incremental baselines and do not establish superiority of the candidate.

@@ -59,3 +59,7 @@
 - Local revised PDF SHA-256: blind a8e5cffec0af5f46df2802326b3b4842936e6bca5caf0ecf6df48d0e6946b83b; named 388bc227cfb719004189599b7c8c6f0a895f3cda4010d032d9fc4b3e0bad1445.
 - Locked archive SHA-256: decisions.csv 6694d7362ac18247ef8957b9a9cfb5387b82a258cac01a9e0046d9bd1efbb195; aggregate.csv 57151b80a4879112b05db006b65de1e95014a4fa9a432e6db115b2f734784ba2; paired.csv 44c19073ca28d622dfbb439855ab3d6577392089662fabb613bb9222a9058329; primary_verdict.csv 0a0dc1230f64389fb74cf68c8073374d953cfe5cbad49d6edaba678a4cff6da3.
 - Remaining scientific gate: a new policy with a locked fresh stream and resource-matched comparisons. Direct raw dataset fetching from the local container was blocked by DNS/network restrictions. External independent replication, venue-specific requirements, similarity checking and author approval remain open. No submission made.
+
+
+## Equal-gradient-work extension and submission preparation (15 December 2026)
+See [protocol](FRESH_GRADIENT_PROTOCOL.md), [results](FRESH_GRADIENT_RESULTS.md), and [executable](fresh_gradient.py). The primary endpoint failed despite equal gradient work. Both extended manuscripts compiled locally and the AI-use disclosure and blank-author blind format were added. Fresh environmental proxy data and synthetic stress tests improve scope, not proof of algorithmic superiority. No external similarity clearance, external replication, or author approval yet. No workflow dispatch or submission.
