@@ -63,3 +63,7 @@
 
 ## Equal-gradient-work extension and submission preparation (15 December 2026)
 See [protocol](FRESH_GRADIENT_PROTOCOL.md), [results](FRESH_GRADIENT_RESULTS.md), and [executable](fresh_gradient.py). The primary endpoint failed despite equal gradient work. Both extended manuscripts compiled locally and the AI-use disclosure and blank-author blind format were added. Fresh environmental proxy data and synthetic stress tests improve scope, not proof of algorithmic superiority. No external similarity clearance, external replication, or author approval yet. No workflow dispatch or submission.
+
+
+## Additional selector and submission-gate audit (15 December 2026)
+See [selector results](SELECTOR_AUDIT_RESULTS.md) and [review and approval checklist](REVIEW_AND_APPROVAL.md). All 48 configurations, 576 sampled causality checks, and 48 regret bound checks executed successfully; no win against hindsight-best fixed policy. Local citation-key and self-overlap screening completed; external similarity service report, genuine third-party reproduction and both author approvals remain pending. Existing 13-page named and blind PDFs are unchanged, and no workflow dispatch or conference submission was performed.
