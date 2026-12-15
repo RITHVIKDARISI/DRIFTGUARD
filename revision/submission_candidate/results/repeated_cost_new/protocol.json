@@ -1,0 +1,12 @@
+{
+  "scope": "exposed development, no retune",
+  "repeats": 3,
+  "seed": 20261215,
+  "profile_sha256": "bccf411a58f5e7dec23a5da5ce1ebd05ee5372ac2d6384ff2fcf3bb7709a5ef2",
+  "harnesses": [
+    "live (fixed prior profiles)",
+    "mixture (fixed selected 25% linear)"
+  ],
+  "environment": "one affinity CPU, BLAS one thread, fresh forked child, inherited imports/data/head",
+  "deadline": "observed; replay-specific cost, startup and IPC separate"
+}

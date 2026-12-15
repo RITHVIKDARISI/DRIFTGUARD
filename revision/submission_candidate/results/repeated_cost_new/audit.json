@@ -1,0 +1,9 @@
+{
+  "scope": "same-machine summary and prior-issued-prediction digest comparison, not per-repeat full event ledger or external reproduction",
+  "rows": 198,
+  "exact_reference_trace_repeats": 126,
+  "timing_dependent_live_selector_repeats": 72,
+  "cap_violations": 9,
+  "deadline_misses": 9,
+  "records": 502656
+}

@@ -1,0 +1,112 @@
+{
+  "trajectories": 198,
+  "conditions": 66,
+  "repeats": 3,
+  "cap_violations": 9,
+  "deadline_misses": 9,
+  "nonconstant_error_conditions": 9,
+  "live_ratios": [
+    {
+      "cap": 100000,
+      "pickle_to_deep": 1.0732837996747122,
+      "pickle_to_arf": 0.976740394435218
+    },
+    {
+      "cap": 500000,
+      "pickle_to_deep": 0.7222862390647675,
+      "pickle_to_arf": 1.4663401695978493
+    }
+  ],
+  "mixture_cpu_ratio_median": 1.1577781370966564,
+  "by_mode": [
+    {
+      "harness": "live",
+      "cap": 100000,
+      "mode": "arf",
+      "runs": 18,
+      "cap_violations": 8,
+      "deadline_misses": 0
+    },
+    {
+      "harness": "live",
+      "cap": 100000,
+      "mode": "ridge_deep",
+      "runs": 18,
+      "cap_violations": 0,
+      "deadline_misses": 1
+    },
+    {
+      "harness": "live",
+      "cap": 100000,
+      "mode": "ridge_pickle",
+      "runs": 18,
+      "cap_violations": 1,
+      "deadline_misses": 0
+    },
+    {
+      "harness": "live",
+      "cap": 100000,
+      "mode": "sgd",
+      "runs": 18,
+      "cap_violations": 0,
+      "deadline_misses": 0
+    },
+    {
+      "harness": "live",
+      "cap": 500000,
+      "mode": "arf",
+      "runs": 18,
+      "cap_violations": 0,
+      "deadline_misses": 2
+    },
+    {
+      "harness": "live",
+      "cap": 500000,
+      "mode": "ridge_deep",
+      "runs": 18,
+      "cap_violations": 0,
+      "deadline_misses": 4
+    },
+    {
+      "harness": "live",
+      "cap": 500000,
+      "mode": "ridge_pickle",
+      "runs": 18,
+      "cap_violations": 0,
+      "deadline_misses": 1
+    },
+    {
+      "harness": "live",
+      "cap": 500000,
+      "mode": "sgd",
+      "runs": 18,
+      "cap_violations": 0,
+      "deadline_misses": 0
+    },
+    {
+      "harness": "mixture",
+      "cap": 500000,
+      "mode": "arf",
+      "runs": 18,
+      "cap_violations": 0,
+      "deadline_misses": 1
+    },
+    {
+      "harness": "mixture",
+      "cap": 500000,
+      "mode": "mix25",
+      "runs": 18,
+      "cap_violations": 0,
+      "deadline_misses": 0
+    },
+    {
+      "harness": "mixture",
+      "cap": 500000,
+      "mode": "sgd",
+      "runs": 18,
+      "cap_violations": 0,
+      "deadline_misses": 0
+    }
+  ],
+  "scope": "same-machine, fixed prior calibration profiles, no accuracy independence or hard cap"
+}

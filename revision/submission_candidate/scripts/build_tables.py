@@ -20,3 +20,5 @@ lines=[r'\begin{tabular}{rlrrrrr}',r'\hline',r'Cap & Method & vs SGD & vs ARF & 
 for _,v in a[a['mode'].isin(labels)].iterrows():
     lines.append(f"{int(v.cap/1000)} & {labels[v['mode']]} & {100*v.mean_vs_sgd:+.2f} & {100*v.mean_vs_arf:+.2f} & {100*v.worst_vs_best:+.2f} & {v.cpu_per_record/1000:.2f} & {int(v.cap_violations)}"+r'\\')
 lines += [r'\hline',r'\end{tabular}'];(p/'live.tex').write_text('\n'.join(lines)+'\n')
+# Simple validation-selected probability mixture; preserve the source comparisons.
+a=pd.read_csv(r/'arf_mix_new/paired.csv');a=a[a.cap==500000].pivot(index='domain',columns='mode',values='errors');table('mixture.tex',['History','SGD','ARF','Mixture'],[[name[k],*map(int,row[['sgd','arf','mix25']])] for k,row in a.iterrows()],'lrrr')

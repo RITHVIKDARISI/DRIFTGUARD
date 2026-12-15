@@ -1,0 +1,20 @@
+{
+  "scope": "development only; no new holdout",
+  "modes": [
+    "sgd",
+    "arf",
+    "mix25",
+    "mix50",
+    "hedge",
+    "switch"
+  ],
+  "caps": [
+    100000,
+    500000
+  ],
+  "selection": "four original middle episodes; eligible if observed CPU/record <= cap on all; lowest equal-history error rate; grid order tie",
+  "evaluation": "six exposed histories; one trajectory per selected mode/cap",
+  "weight": "fixed .25/.5, hedge sigmoid -4 mean arrived logloss difference, switch if arrived linear error advantage >.02, window 8 blocks/support32",
+  "mandatory": "both experts updated and predicted; CPU eligibility not hard cap",
+  "deadline_ns": 20000000
+}

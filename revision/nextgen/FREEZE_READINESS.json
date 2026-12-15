@@ -17,17 +17,17 @@
     {
       "gate": "scientific_effectiveness_G5",
       "status": "failed_or_open",
-      "reason": "Integrated live ridge serialization +6.66% vs SGD at high cap but -3.98% vs ARF, -4.19% vs best observed feasible reference and worst -12.37%; low cap -5.01% vs best. Practical and downside gates fail; no independent confirmation."
+      "reason": "Learned selector remains worse than ARF. Known-style validation-selected mixture +1.7283% vs ARF, +1.5226% vs best observed feasible reference; fails 3% practical gate, ARF slightly better validation, no mixture eligible at low cap. Exposed development only."
     },
     {
       "gate": "full_resource_accounting_G4",
       "status": "partial",
-      "reason": "Live selector and clone paths measured; 0/12 serialization total-cap violations, 2 tight-cap deadline misses, 3 ARF tight-cap overruns retained. Descriptive 30.07% high-cap CPU reduction vs deepcopy with separate profiles, single-run per condition; full-system accounting and hard bound open."
+      "reason": "198 fixed-configuration isolated timing repeats: 9 aggregate cap violations, 9 deadline misses. Median serialization/deepcopy .7223 high cap, 1.0733 low cap. Full-system parity and hard admission unresolved."
     },
     {
       "gate": "causal_correctness_G3",
       "status": "partial",
-      "reason": "New live selector 60 prefix tests and 12 full clone trace checks passed; broader all-policy and chronology audit remains open."
+      "reason": "72 new corrected raw-prefix checks passed; clock-test mismatch on short history identified and retained, measured complete-block episodes unchanged. Broader causal/chronology audit remains open."
     },
     {
       "gate": "independent_confirmation_G6",
@@ -37,9 +37,9 @@
     {
       "gate": "external_reproduction_G10",
       "status": "open",
-      "reason": "All seven new compressed JSONL ledgers, source, result tables and checksum manifest committed; earlier complete archives require input access; same-machine audit not external clean-machine reproduction."
+      "reason": "All seven new compressed mixture ledgers and 198 repeated timing summaries/digests committed; 126 exact reference digests, fresh local directory and pinned dependencies verified. Same-machine not external independent reproduction; original archive access and third-party audit still required."
     }
   ],
   "manuscript_changed": true,
-  "manuscript_scope": "Ten-page empirical author-review candidate with live selector/clone study; previous version retained in Git; no submission."
+  "manuscript_scope": "Eleven-page empirical author-review candidate; added live simple comparator and repeated timing; no submission"
 }

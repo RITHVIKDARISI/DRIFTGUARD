@@ -1,0 +1,151 @@
+{
+  "scope": "same-machine ledger audit, development only",
+  "trajectories": 54,
+  "validation": 24,
+  "evaluation": 30,
+  "predictions": 120512,
+  "blocks": 3766,
+  "events": 11460,
+  "exact_previous_reference_traces": 24,
+  "causal_checks": 72,
+  "selection": {
+    "100000": {
+      "selected": null,
+      "reference": "sgd",
+      "stats": {
+        "arf": {
+          "rate": 0.19853735902255637,
+          "max_cpu": 105046.99917763157,
+          "eligible": false
+        },
+        "hedge": {
+          "rate": 0.2014176065162907,
+          "max_cpu": 109268.02796052632,
+          "eligible": false
+        },
+        "mix25": {
+          "rate": 0.19877819548872178,
+          "max_cpu": 111269.15871710527,
+          "eligible": false
+        },
+        "mix50": {
+          "rate": 0.20577224310776943,
+          "max_cpu": 113220.890625,
+          "eligible": false
+        },
+        "sgd": {
+          "rate": 0.2278861215538847,
+          "max_cpu": 4386.1858552631575,
+          "eligible": true
+        },
+        "switch": {
+          "rate": 0.2077909617794486,
+          "max_cpu": 116989.36101973684,
+          "eligible": false
+        }
+      }
+    },
+    "500000": {
+      "selected": "mix25",
+      "reference": "arf",
+      "stats": {
+        "arf": {
+          "rate": 0.19853735902255637,
+          "max_cpu": 105046.99917763157,
+          "eligible": true
+        },
+        "hedge": {
+          "rate": 0.2014176065162907,
+          "max_cpu": 109268.02796052632,
+          "eligible": true
+        },
+        "mix25": {
+          "rate": 0.19877819548872178,
+          "max_cpu": 111269.15871710527,
+          "eligible": true
+        },
+        "mix50": {
+          "rate": 0.20577224310776943,
+          "max_cpu": 113220.890625,
+          "eligible": true
+        },
+        "sgd": {
+          "rate": 0.2278861215538847,
+          "max_cpu": 4386.1858552631575,
+          "eligible": true
+        },
+        "switch": {
+          "rate": 0.2077909617794486,
+          "max_cpu": 116989.36101973684,
+          "eligible": true
+        }
+      }
+    }
+  },
+  "aggregate": [
+    {
+      "cap": 100000,
+      "mode": "arf",
+      "mean_vs_sgd": 0.1062333850869362,
+      "mean_vs_arf": 0.0,
+      "mean_vs_best": -0.0021150592216582064,
+      "worst_vs_best": -0.012690355329949238,
+      "cpu_per_record": 85354.52318836986,
+      "cap_violations": 0,
+      "deadline_misses": 0
+    },
+    {
+      "cap": 100000,
+      "mode": "sgd",
+      "mean_vs_sgd": 0.0,
+      "mean_vs_arf": -0.1387893253675122,
+      "mean_vs_best": -0.14087788008764587,
+      "worst_vs_best": -0.5,
+      "cpu_per_record": 3826.2102696336224,
+      "cap_violations": 0,
+      "deadline_misses": 0
+    },
+    {
+      "cap": 500000,
+      "mode": "arf",
+      "mean_vs_sgd": 0.1062333850869362,
+      "mean_vs_arf": 0.0,
+      "mean_vs_best": -0.0021150592216582064,
+      "worst_vs_best": -0.012690355329949238,
+      "cpu_per_record": 86280.25572550311,
+      "cap_violations": 0,
+      "deadline_misses": 0
+    },
+    {
+      "cap": 500000,
+      "mode": "mix25",
+      "mean_vs_sgd": 0.11969938465728965,
+      "mean_vs_arf": 0.01728255848986365,
+      "mean_vs_best": 0.015225809171559431,
+      "worst_vs_best": -0.006085192697768763,
+      "cpu_per_record": 98615.41546637629,
+      "cap_violations": 0,
+      "deadline_misses": 0
+    },
+    {
+      "cap": 500000,
+      "mode": "sgd",
+      "mean_vs_sgd": 0.0,
+      "mean_vs_arf": -0.1387893253675122,
+      "mean_vs_best": -0.14087788008764587,
+      "worst_vs_best": -0.5,
+      "cpu_per_record": 3969.508034167297,
+      "cap_violations": 0,
+      "deadline_misses": 0
+    }
+  ],
+  "ledger_hashes": {
+    "Occupancy.jsonl.gz": "5e554d5bac8cd9e7061c9b592df82c35981fc875e01ad8fb32ea0d11271c4089",
+    "Weather.jsonl.gz": "034f7b214421bd2c5e23ee5b1d8b4ce646bff6ca6082473672b9bce2d6784928",
+    "SP500Direction.jsonl.gz": "44e9651fce91ebeffa654e3f5f91067ea4a95621a70c27783a6747a24afa549b",
+    "validation.jsonl.gz": "846e167b5095a7288bfb80acc9d0379a1bf311fbc06da768bdfddeff69818ba6",
+    "BikeSharing.jsonl.gz": "61e4838bdf3eac9d11272648aebbd27800030c9c23630248fac06a9bfbe58ba6",
+    "WaterFlowDirection.jsonl.gz": "3f9aa2fcd5b69311e3ef552011440aa91a109e02e1a341becc913dab36046f8c",
+    "Electricity.jsonl.gz": "adc3cce08d410a2684dc06c9f34f2c3dc1c129569c8364e3e013d3710e50decf"
+  }
+}

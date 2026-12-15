@@ -41,3 +41,26 @@ python scripts/audit_live.py INPUTS ARCHIVE.zip RIVER_DATASETS_DIR NEW_LIVE_OUT
 ```
 
 The `calibrate` part must precede all domain runs. Timing changes may alter admission decisions. The old diagnostic and prior paper version remain in Git history; the complete paper source is kept in one current candidate directory. The internal package contains author metadata and must not be shared as a double-blind supplement. Review artifact anonymization and access to original input sources independently.
+
+## Stronger comparator and repeated measurement update (15 December 2026)
+
+See `CONTINUATION_EVIDENCE.md`. A simple ARF–SGD probability mixture is evaluated as a comparator, not a new algorithm. All histories remain exposed development-only. The new 54 validation/evaluation trajectories and seven measured JSONL gzip ledgers, 72 corrected causal checks, failure snapshot, selection record and audits are under `results/arf_mix_new/`. The 198 repeated timing summaries/digests and independent arithmetic audit are under `results/repeated_cost_new/`. The revised manuscript includes both. ARF still wins over the learned HAT selector; the selected simple mixture does not meet the 3% practical threshold. Repetition confirms a conditional speedup and also cap/deadline violations. Preserve both favorable and unfavorable results.
+
+From this directory, use the same hash-verified INPUTS, ARCHIVE.zip, RIVER_DATASETS_DIR and HAT_RUN as above. Use new paths under `results/` (the audit expects the existing `results/live/` reference traces). For a new timing study use the original `results/live/profiles.json` without retuning. Commands:
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python scripts/arf_linear_mix.py INPUTS ARCHIVE.zip RIVER_DATASETS_DIR results/arf_mix_replay validation
+for domain in BikeSharing Electricity Weather Occupancy SP500Direction WaterFlowDirection checks; do
+  python scripts/arf_linear_mix.py INPUTS ARCHIVE.zip RIVER_DATASETS_DIR results/arf_mix_replay "$domain"
+done
+python scripts/audit_arf_mix.py INPUTS ARCHIVE.zip RIVER_DATASETS_DIR results/arf_mix_replay
+# Reproduce the archived fixed-mode repeat experiment (new output directory).
+for domain in BikeSharing Electricity Weather Occupancy SP500Direction WaterFlowDirection summarize; do
+  python scripts/repeat_cost_study.py INPUTS ARCHIVE.zip RIVER_DATASETS_DIR HAT_RUN results/live/profiles.json results/repeated_cost_replay "$domain"
+done
+# Copy the results directory before running the audit to preserve archived evidence:
+python scripts/audit_repeat_cost.py results
+```
+
+Actual measured validation eligibility can vary with host timing. The archived selection and repeat-mode configuration are fixed evidence, not a promise that reruns make the same timing-dependent decisions. Base and mixture issued predictions are deterministic on the tested exact data/configuration. The repository manifest covers source, evidence and README files; generated PDF files are delivered separately and included in the internal package's PDF manifest. Original input archives and dependency builds are referenced by checksums, not redistributed. Do not submit the internal package as an anonymous supplement.

@@ -1,0 +1,74 @@
+{
+  "100000": {
+    "selected": null,
+    "reference": "sgd",
+    "stats": {
+      "arf": {
+        "rate": 0.19853735902255637,
+        "max_cpu": 105046.99917763157,
+        "eligible": false
+      },
+      "hedge": {
+        "rate": 0.2014176065162907,
+        "max_cpu": 109268.02796052632,
+        "eligible": false
+      },
+      "mix25": {
+        "rate": 0.19877819548872178,
+        "max_cpu": 111269.15871710527,
+        "eligible": false
+      },
+      "mix50": {
+        "rate": 0.20577224310776943,
+        "max_cpu": 113220.890625,
+        "eligible": false
+      },
+      "sgd": {
+        "rate": 0.2278861215538847,
+        "max_cpu": 4386.1858552631575,
+        "eligible": true
+      },
+      "switch": {
+        "rate": 0.2077909617794486,
+        "max_cpu": 116989.36101973684,
+        "eligible": false
+      }
+    }
+  },
+  "500000": {
+    "selected": "mix25",
+    "reference": "arf",
+    "stats": {
+      "arf": {
+        "rate": 0.19853735902255637,
+        "max_cpu": 105046.99917763157,
+        "eligible": true
+      },
+      "hedge": {
+        "rate": 0.2014176065162907,
+        "max_cpu": 109268.02796052632,
+        "eligible": true
+      },
+      "mix25": {
+        "rate": 0.19877819548872178,
+        "max_cpu": 111269.15871710527,
+        "eligible": true
+      },
+      "mix50": {
+        "rate": 0.20577224310776943,
+        "max_cpu": 113220.890625,
+        "eligible": true
+      },
+      "sgd": {
+        "rate": 0.2278861215538847,
+        "max_cpu": 4386.1858552631575,
+        "eligible": true
+      },
+      "switch": {
+        "rate": 0.2077909617794486,
+        "max_cpu": 116989.36101973684,
+        "eligible": true
+      }
+    }
+  }
+}

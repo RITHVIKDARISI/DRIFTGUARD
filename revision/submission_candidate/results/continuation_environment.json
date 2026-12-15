@@ -1,0 +1,22 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  },
+  "pinned_isolated_packages": {
+    "river": "0.27.0",
+    "narwhals": "2.28.0"
+  },
+  "upstream_artifact_sha256": {
+    "river": "c67575b64784ba0420cbe4256c3d227cc3b595ba7e8eede9af3766fc45b7b0da",
+    "narwhals": "84880937bdc85a70dd728e23f3f7f238b8431f04dab4a0dbff72d65a9e972771"
+  },
+  "wheel_sha256": {
+    "river": "04506b979a23c5a190b39f64a7adb3f152fb14a4a1c7edcae5796245e49a9399",
+    "narwhals": "1f69d6385ec30e2fa6e1fdeb37c562ecabd0f713f6f3e3b58a668c5c9df9567f"
+  }
+}
