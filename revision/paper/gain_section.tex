@@ -1,0 +1,39 @@
+\section{Gain-controlled incremental adaptation}
+The earlier studies distinguish forecasting a breach from choosing the next action. A different intervention is to adjust update magnitude while retaining the periodic schedule. Adaptive forgetting in dynamic logistic models predates this study \cite{mccormick}. We examine a specific bounded gain rule, not a first-of-kind optimizer or a guarantee of superior adaptation.
+
+\paragraph{Diagnostic and candidate.} A locally locked diagnostic compares frozen, SGD, normalized SGD, Adam, block Newton, two fixed-forgetting Hessian averages, and adaptive Hessian forgetting on five synthetic drift families (eight seeds each) and three short historical proxy series. Adaptive forgetting uses $\rho_k=0.9-0.8\max(0,\cos(g_k,g_{k-1}))$ with initial $\rho_1=0.9$. At delay one it obtains mean synthetic log loss 0.6653, versus 0.6564 for fixed $\rho=0.5$ and 0.7027 for SGD; its prespecified primary criterion fails. Low validation-selected step sizes on stable prefixes motivate a different intervention: preserve fixed curvature forgetting and increase the gain when delayed loss is unexpectedly high.
+
+Let $X,y$ denote the latest available labeled block, $p=\sigma(Xb)$, $g=X^\top(p-y)/W$ and $H=X^\top\operatorname{diag}(p(1-p))X/W$, with an intercept included in $X$. GainNewton computes
+\begin{align}
+ A_k&=0.5A_{k-1}+0.5H,\qquad A_0=0.25I,\notag\\
+ u_k&=(A_k+0.05I)^{-1}g,\qquad \bar u_k=u_k\min(1,3/(\|u_k\|_2+10^{-12})).\notag
+\end{align}
+With $\ell_k$ the incumbent's mean log loss on that arrived block before updating, let $\mu,s$ be the mean and sample standard deviation (floored at 0.02) of frozen-model calibration block losses. Starting at $z_0=0$, compute
+\begin{align}
+ z_k&=0.5z_{k-1}+0.5(\ell_k-\mu)/s,\notag\\
+ \eta_k&=\eta_0+(1-\eta_0)\operatorname{clip}((z_k-1)/2,0,1),\notag\\
+ b_k&=b_{k-1}-\eta_k\bar u_k.\notag
+\end{align}
+At target block $t$, only blocks through $t-1-d$ can supply update labels. Both $A_k$ and $H$ are positive semidefinite, so regularization makes the linear system positive definite; the update norm is at most three. This bounds a single step, not cumulative error or stability under arbitrary drift. The implementation has one model, one gradient, Hessian and linear solve per update, with extra loss-monitor computation. Its dense curvature storage is quadratic in feature dimension and a generic solve cubic; this is not an equal-compute claim against first-order SGD.
+
+\paragraph{Follow-up design.} The protocol is fixed before inspecting a fresh set of stochastic draws; the diagnostic streams inform the design and are not its confirmation. Forty synthetic streams have 8,192 rows, 12 correlated Gaussian features (adjacent correlation 0.8), and Bernoulli logistic outcomes. Eight seeds per family cover stationary, abrupt sign reversal at 60\%, gradual rotation, recurring sign changes, and a covariate scale shift with fixed label mechanism. Two additional historical proxies are hourly Victorian electricity demand (2012, statsmodels MSTL fixture) and monthly unemployment counts (plotnine economics data). The first predicts demand above the initial-prefix median from lagged loads and calendar terms; the second predicts an increase using six preceding changes. Their label delays are artificial and their results descriptive. We split complete blocks chronologically 30/30/40 percent, fitting the initial model and scaler on the first segment, calibrating on the first half of validation and selecting each method's base step from $\{0.02,0.1,0.5,1\}$ on the remaining validation data. Synthetic blocks have 32 records; real blocks have 16. Every updating method receives the same periodic 25\% of eligible blocks and one gradient evaluation per opportunity. GainSGD and GainAdam use the same gain rule to isolate curvature from monitoring. The frozen anchor is unmatched. The primary criterion at delay one is lower mean synthetic log loss than every updating comparator and a stationary-family degradation of at most 0.005 relative to fixed-forgetting Newton.
+
+\begin{table}[ht]
+\centering\small
+\caption{Gain follow-up: mean synthetic log loss (40 streams). Lower is better. All updating methods have identical gradient-call counts and rows within each configuration, not equal CPU.}
+\label{tab:gain}
+\begin{tabular}{lrrr}\hline
+Method & Delay 1 & Delay 2 & Delay 4\\\hline
+Frozen & .74772 & .74812 & .74939\\
+SGD & .70485 & .70949 & .71013\\
+Normalized SGD & .70405 & .70376 & .70822\\
+Adam & .70592 & .70671 & .71427\\
+Block Newton & .65484 & .65703 & .66445\\
+EWMA Newton ($\rho=.5$) & .65567 & .65902 & .66861\\
+EWMA Newton ($\rho=.9$) & .67528 & .68113 & .68712\\
+GainSGD & .67411 & .67622 & .67983\\
+GainAdam & .76570 & .76673 & .77281\\
+GainNewton & \textbf{.62241} & \textbf{.62598} & \textbf{.63158}\\\hline
+\end{tabular}
+\end{table}
+The primary criterion passes (Table~\ref{tab:gain}). GainNewton's mean difference relative to fixed-forgetting Newton ($\rho=.5$) is $-0.03326$, with descriptive 95\% stratified seed-bootstrap interval $[-0.04673,-0.01640]$; versus block Newton it is $-0.03243$ ($[-0.04627,-0.01547]$). Stationary degradation is $0.0000031$. The gain is concentrated in abrupt drift (log loss 0.71346 versus 0.88615); gradual drift is worse (0.66082 versus 0.65445), and recurring and covariate-shift family means equal those of fixed-forgetting Newton to five decimals. The candidate beats that comparator on 12 of 40 streams, loses on seven and ties on 21 within $10^{-12}$. On Victorian demand it has log loss 0.15073 and 82 errors versus 0.15151 and 92 for fixed-forgetting Newton; on unemployment its 0.70314 and 89 errors lose to GainAdam's 0.70055 and 88. These small histories do not establish field superiority. The second run reproduces all 1,260 non-timing aggregate rows; 3,780 sampled unavailable-label probability perturbations pass in each run. Gradient work is equal across updating methods; at the primary synthetic setting the candidate's median local replay CPU is 3.07 ms versus 2.63 ms for fixed-forgetting Newton and 1.65 ms for SGD in the repeat run, excluding initial fitting and tuning. Calibration CPU is recorded separately. These local timings are not production latency. The positive result concerns update strength at fixed opportunities, not the original learned refit-timing claim, and requires broader independent validation.
