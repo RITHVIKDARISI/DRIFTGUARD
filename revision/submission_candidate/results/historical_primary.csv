@@ -1,0 +1,17 @@
+domain,method,errors,tp,fp,fn,opportunities,accepted,full_fits,sgd_steps,training_rows
+BikeSharing,Adaptive,2669,1461,443,2226,26,26,26,0,26624
+BikeSharing,GuardedHybrid,2167,2811,1291,876,26,17,26,26,27456
+BikeSharing,OnlineSGD,2948,2324,1585,1363,26,26,0,26,832
+BikeSharing,Periodic,1870,2730,913,957,26,26,26,0,26624
+Electricity,Adaptive,6572,3535,2550,4022,70,70,70,0,71680
+Electricity,GuardedHybrid,6763,3489,2695,4068,70,60,70,70,73920
+Electricity,OnlineSGD,7012,3875,3330,3682,70,70,0,70,2240
+Electricity,Periodic,6545,3575,2563,3982,70,70,70,0,71680
+Occupancy,Adaptive,2297,1587,2294,3,31,31,31,0,31744
+Occupancy,GuardedHybrid,344,1472,226,118,31,24,31,31,33088
+Occupancy,OnlineSGD,67,1587,64,3,31,31,0,31,992
+Occupancy,Periodic,613,1474,497,116,31,31,31,0,32064
+Weather,Adaptive,2366,728,665,1701,28,28,28,0,28672
+Weather,GuardedHybrid,2398,682,651,1747,28,22,28,28,29568
+Weather,OnlineSGD,2380,573,524,1856,28,28,0,28,896
+Weather,Periodic,2364,704,639,1725,28,28,28,0,28672

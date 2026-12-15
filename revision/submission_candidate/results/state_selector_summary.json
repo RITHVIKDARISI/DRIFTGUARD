@@ -1,0 +1,23 @@
+{
+  "scope": "retrospective fixed-trace development diagnostic; no refit or live resource measurements; both expert predictions already computed; no independent confirmation",
+  "training_blocks": 231,
+  "causal_prefix_checks": 12,
+  "evaluation_blocks": 952,
+  "source_ledger_sha256": "4359fa0fc23b59fda95b482f06f1aebdcd80dea6a032457b9080e6913a9fb84d",
+  "aggregate": [
+    {
+      "cap": 100000,
+      "rel_arf": -0.062135422141500495,
+      "rel_sgd": 0.05026957353847275,
+      "ridge_mae": 0.06510401256632312,
+      "zero_mae": 0.052774910526269224
+    },
+    {
+      "cap": 500000,
+      "rel_arf": -0.039778095437656494,
+      "rel_sgd": 0.06656355942068319,
+      "ridge_mae": 0.07128244206267498,
+      "zero_mae": 0.05880964546725417
+    }
+  ]
+}

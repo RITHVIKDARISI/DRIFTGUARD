@@ -1,0 +1,10 @@
+{
+  "scope": "local clone microbenchmark; trusted internally generated objects only; not a complete model state proof or integrated policy benchmark",
+  "paired_trials": 120,
+  "state_conditions": 24,
+  "prediction_equivalence_checks": 360,
+  "median_condition_ratio": 0.43132279396416373,
+  "ratio_min": 0.19760342769945502,
+  "ratio_max": 0.6568478942504793,
+  "conditions_pickle_faster": 24
+}
