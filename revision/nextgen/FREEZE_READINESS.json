@@ -17,17 +17,17 @@
     {
       "gate": "scientific_effectiveness_G5",
       "status": "failed_or_open",
-      "reason": "New fixed-trace ridge diagnostic improves SGD by 5.03%/6.66%, trails ARF by 6.21%/3.98%; MAE worse than zero at both caps. No live efficacy or independent confirmation."
+      "reason": "Integrated live ridge serialization +6.66% vs SGD at high cap but -3.98% vs ARF, -4.19% vs best observed feasible reference and worst -12.37%; low cap -5.01% vs best. Practical and downside gates fail; no independent confirmation."
     },
     {
       "gate": "full_resource_accounting_G4",
       "status": "partial",
-      "reason": "Measured transactions tested on SGD/ARF and new hybrid experts. One unselected HAT validation cap violation retained, zero selected evaluation total-cap violations; six always-HAT block deadline misses; measured overhead substantial. Full system parity and external audit still open. New clone microbenchmark median 0.4313 serialization/deepcopy CPU ratio, not integrated or end-to-end evidence."
+      "reason": "Live selector and clone paths measured; 0/12 serialization total-cap violations, 2 tight-cap deadline misses, 3 ARF tight-cap overruns retained. Descriptive 30.07% high-cap CPU reduction vs deepcopy with separate profiles, single-run per condition; full-system accounting and hard bound open."
     },
     {
       "gate": "causal_correctness_G3",
       "status": "partial",
-      "reason": "Identified double-normalization studies rerun; raw-boundary and deterministic-clock tests pass for tested methods, broader all-policy/chronology audit open."
+      "reason": "New live selector 60 prefix tests and 12 full clone trace checks passed; broader all-policy and chronology audit remains open."
     },
     {
       "gate": "independent_confirmation_G6",
@@ -37,9 +37,9 @@
     {
       "gate": "external_reproduction_G10",
       "status": "open",
-      "reason": "Local ledger checks completed; compressed ledger archive retained locally and hash manifest committed; full durable artifact packaging and independent clean-machine audit open."
+      "reason": "All seven new compressed JSONL ledgers, source, result tables and checksum manifest committed; earlier complete archives require input access; same-machine audit not external clean-machine reproduction."
     }
   ],
   "manuscript_changed": true,
-  "manuscript_scope": "Separate empirical author-review candidate; original manuscript unchanged; no submission"
+  "manuscript_scope": "Ten-page empirical author-review candidate with live selector/clone study; previous version retained in Git; no submission."
 }

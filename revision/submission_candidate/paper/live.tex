@@ -1,0 +1,12 @@
+\begin{tabular}{rlrrrrr}
+\hline
+Cap & Method & vs SGD & vs ARF & Worst & CPU & Overruns\\
+\hline
+100 & Recent-error gate & -2.07 & -16.57 & -60.42 & 88.58 & 0\\
+100 & Ridge, deepcopy & -7.68 & -25.59 & -122.22 & 85.02 & 0\\
+100 & Ridge, serialization & +4.55 & -7.28 & -15.62 & 92.97 & 0\\
+500 & Recent-error gate & +1.14 & -11.78 & -31.94 & 223.20 & 0\\
+500 & Ridge, deepcopy & +6.80 & -3.82 & -12.37 & 220.43 & 0\\
+500 & Ridge, serialization & +6.66 & -3.98 & -12.37 & 154.14 & 0\\
+\hline
+\end{tabular}

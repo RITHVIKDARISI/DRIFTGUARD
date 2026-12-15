@@ -1,0 +1,142 @@
+{
+  "scope": "same-machine arithmetic ledger verification, not external reproduction; all histories exposed development only",
+  "trajectories": 72,
+  "calibration": 12,
+  "evaluation": 60,
+  "predictions": 174496,
+  "events": 20124,
+  "blocks": 5453,
+  "causal_checks": 60,
+  "clone_trace_equivalence_checks": 12,
+  "ledger_hashes": {
+    "BikeSharing.jsonl.gz": "5a6248aa82b2d9e0c5fa9cf74528759e6f970b080db1c5e64f2220f11d6e72c8",
+    "SP500Direction.jsonl.gz": "04840d872bc6b906dfa624d3efa69d1aaf4ee837180bff99fdd2dd11173fd947",
+    "calibrate.jsonl.gz": "7d63a81e94bc9e1daf78f59bba77810dbc182e6a9ea0e0b87bf754b263d9b38b",
+    "Electricity.jsonl.gz": "92c5ae69178a1f568b4235fced3b187b9f161a86476b823fe6e5779e3f8680a1",
+    "Occupancy.jsonl.gz": "5ba6957a0c607d2c9a08b3d2854d626b2da236938f44c97e93e5eb473872ebad",
+    "Weather.jsonl.gz": "531f8437cea83da34275113c395d43199a6580c8b3105272250c66f1767b5c17",
+    "WaterFlowDirection.jsonl.gz": "0ec96d088c0d6477aca3e40bb410680c2861962d1cfb2089078c8efb10a07cf6"
+  },
+  "aggregate": [
+    {
+      "cap": 100000,
+      "mode": "arf",
+      "mean_vs_sgd": 0.1062333850869362,
+      "mean_vs_arf": 0.0,
+      "mean_vs_best": 0.021239569077791825,
+      "worst_vs_best": -0.012690355329949238,
+      "cpu_per_record": 94607.49625376309,
+      "cap_violations": 3,
+      "deadline_misses": 0,
+      "commits": 0
+    },
+    {
+      "cap": 100000,
+      "mode": "old_deep",
+      "mean_vs_sgd": -0.020684174699045235,
+      "mean_vs_arf": -0.16573284031760102,
+      "mean_vs_best": -0.14253657042949516,
+      "worst_vs_best": -0.6041666666666666,
+      "cpu_per_record": 88577.75601360935,
+      "cap_violations": 0,
+      "deadline_misses": 0,
+      "commits": 219
+    },
+    {
+      "cap": 100000,
+      "mode": "ridge_deep",
+      "mean_vs_sgd": -0.07680261683615615,
+      "mean_vs_arf": -0.25594212084271806,
+      "mean_vs_best": -0.23367527058998586,
+      "worst_vs_best": -1.2222222222222223,
+      "cpu_per_record": 85015.61994126282,
+      "cap_violations": 0,
+      "deadline_misses": 0,
+      "commits": 185
+    },
+    {
+      "cap": 100000,
+      "mode": "ridge_pickle",
+      "mean_vs_sgd": 0.04545274981139261,
+      "mean_vs_arf": -0.07280956553623212,
+      "mean_vs_best": -0.05010382022420429,
+      "worst_vs_best": -0.15618661257606492,
+      "cpu_per_record": 92965.95374884148,
+      "cap_violations": 0,
+      "deadline_misses": 2,
+      "commits": 220
+    },
+    {
+      "cap": 100000,
+      "mode": "sgd",
+      "mean_vs_sgd": 0.0,
+      "mean_vs_arf": -0.1387893253675122,
+      "mean_vs_best": -0.11567090786157723,
+      "worst_vs_best": -0.5,
+      "cpu_per_record": 3731.599804845793,
+      "cap_violations": 0,
+      "deadline_misses": 0,
+      "commits": 0
+    },
+    {
+      "cap": 500000,
+      "mode": "arf",
+      "mean_vs_sgd": 0.1062333850869362,
+      "mean_vs_arf": 0.0,
+      "mean_vs_best": -0.0021150592216582064,
+      "worst_vs_best": -0.012690355329949238,
+      "cpu_per_record": 104570.54625201011,
+      "cap_violations": 0,
+      "deadline_misses": 1,
+      "commits": 0
+    },
+    {
+      "cap": 500000,
+      "mode": "old_deep",
+      "mean_vs_sgd": 0.011416958080660532,
+      "mean_vs_arf": -0.1177805275958768,
+      "mean_vs_best": -0.11990618861814482,
+      "worst_vs_best": -0.3194444444444444,
+      "cpu_per_record": 223202.74635256163,
+      "cap_violations": 0,
+      "deadline_misses": 8,
+      "commits": 441
+    },
+    {
+      "cap": 500000,
+      "mode": "ridge_deep",
+      "mean_vs_sgd": 0.06804284936151157,
+      "mean_vs_arf": -0.03817381736279018,
+      "mean_vs_best": -0.040246469382009126,
+      "worst_vs_best": -0.12373225152129817,
+      "cpu_per_record": 220429.53426237122,
+      "cap_violations": 0,
+      "deadline_misses": 2,
+      "commits": 474
+    },
+    {
+      "cap": 500000,
+      "mode": "ridge_pickle",
+      "mean_vs_sgd": 0.06656355942068319,
+      "mean_vs_arf": -0.039778095437656494,
+      "mean_vs_best": -0.04185074745687544,
+      "worst_vs_best": -0.12373225152129817,
+      "cpu_per_record": 154140.1028678681,
+      "cap_violations": 0,
+      "deadline_misses": 0,
+      "commits": 476
+    },
+    {
+      "cap": 500000,
+      "mode": "sgd",
+      "mean_vs_sgd": 0.0,
+      "mean_vs_arf": -0.1387893253675122,
+      "mean_vs_best": -0.14087788008764587,
+      "worst_vs_best": -0.5,
+      "cpu_per_record": 4720.987708401074,
+      "cap_violations": 0,
+      "deadline_misses": 0,
+      "commits": 0
+    }
+  ]
+}

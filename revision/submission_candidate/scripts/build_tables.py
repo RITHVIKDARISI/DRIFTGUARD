@@ -14,3 +14,9 @@ for model,f in [('Residual','residual_aggregate.csv'),('HAT','hat_aggregate.csv'
     a=pd.read_csv(r/f)
     for _,v in a[a['mode']=='gate'].iterrows(): rows.append([model,int(v.cap/1000),f'{100*v.mean_rel_sgd:+.2f}',f'{100*v.mean_rel_arf:+.2f}',f'{100*v.worst_rel_best:+.2f}',f'{v.mean_cpu/1000:.2f}'])
 table('hybrid.tex',['Gate','Cap','vs. SGD','vs. ARF','Worst','CPU'],rows,'lrrrrr')
+# The live table is regenerated from the separately audited measured replay summary.
+a=pd.read_csv(r/'live/aggregate.csv');labels={'old_deep':'Recent-error gate','ridge_deep':'Ridge, deepcopy','ridge_pickle':'Ridge, serialization'}
+lines=[r'\begin{tabular}{rlrrrrr}',r'\hline',r'Cap & Method & vs SGD & vs ARF & Worst & CPU & Overruns\\',r'\hline']
+for _,v in a[a['mode'].isin(labels)].iterrows():
+    lines.append(f"{int(v.cap/1000)} & {labels[v['mode']]} & {100*v.mean_vs_sgd:+.2f} & {100*v.mean_vs_arf:+.2f} & {100*v.worst_vs_best:+.2f} & {v.cpu_per_record/1000:.2f} & {int(v.cap_violations)}"+r'\\')
+lines += [r'\hline',r'\end{tabular}'];(p/'live.tex').write_text('\n'.join(lines)+'\n')

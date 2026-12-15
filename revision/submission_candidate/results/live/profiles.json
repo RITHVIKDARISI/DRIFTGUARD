@@ -1,0 +1,17 @@
+{
+  "old_deep": {
+    "mandatory": 4592679,
+    "closing": 2268450,
+    "optional": 14325864
+  },
+  "ridge_deep": {
+    "mandatory": 4037506,
+    "closing": 2368419,
+    "optional": 21299667
+  },
+  "ridge_pickle": {
+    "mandatory": 2857179,
+    "closing": 1994059,
+    "optional": 9475626
+  }
+}
